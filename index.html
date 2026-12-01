@@ -13,11 +13,11 @@
 <style>
     :root {
       /* Paleta Corporativa */
-      --primary: #D30617;          /* Rojo Corporativo */
+      --primary: #D30617;
       --primary-light: #E52332;    
-      --secondary: #0050A0;        /* Azul */
+      --secondary: #0050A0;
       --secondary-light: #1A69B8;  
-      --accent: #F4C430;           /* Amarillo Casco/Alertas */
+      --accent: #F4C430;
       --accent-dark: #D4A017;
       
       /* Estados */
@@ -30,17 +30,17 @@
       --info-light: #2980B9;
       
       /* Interfaz Clara / Soft Light Theme Refinada */
-      --bg-dark: #F4F6F9;          /* Fondo general suave */
-      --bg-card: #FFFFFF;          /* Blanco puro para tarjetas */
-      --bg-input: #F8FAFC;         /* Inputs sutilmente grises */
-      --text-primary: #1E293B;     /* Texto gris oscuro */
-      --text-secondary: #64748B;   /* Texto secundario */
+      --bg-dark: #F4F6F9;
+      --bg-card: #FFFFFF;
+      --bg-input: #F8FAFC;
+      --text-primary: #1E293B;
+      --text-secondary: #64748B;
       --text-muted: #94A3B8;
       
       /* Bordes y Sombras de Alto Rendimiento */
-      --border: #E2E8F0;           /* Bordes suaves */
-      --border-light: #F1F5F9;     /* Separaciones internas ultra-sutiles */
-      --border-focus: #1A69B8;     /* Anillo de enfoque de alto contraste */
+      --border: #E2E8F0;
+      --border-light: #F1F5F9;
+      --border-focus: #1A69B8;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
       --shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
       --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
@@ -826,14 +826,14 @@
     </div>
   </div>
 
-  <!-- MODAL INFORME Y ACTA DE INSPECCIÓN -->
+  <!-- MODAL INFORME Y ACTA DE INSPECCIÓN (EXCLUSIVO ROL COORDINADOR) -->
   <div class="modal-overlay" id="modalInforme">
     <div class="modal" style="max-width: 740px;">
       <h2><i class="fas fa-file-contract" style="color:var(--primary)"></i> Informe y Acta de Inspección</h2>
       <p class="modal-subtitle" id="modalInformeSubtitle">Hoja SINCELEJO — Listas desde DATOS y Evidencias</p>
 
       <!-- BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) -->
-      <div class="buscador-discreto-informe" id="bloqueBuscadorInforme">
+      <div class="buscador-discreto-informe" id="bloqueBuscadorInforme" style="display:none;">
         <div class="buscador-discreto-header">
           <span><i class="fas fa-search"></i> Buscar radicado (últimos 6 meses)</span>
           <span id="estadoBuscadorInforme" style="color:var(--text-muted); font-weight:600;">Listo</span>
@@ -1014,6 +1014,7 @@
 
     var debounceBuscadorInforme = null;
     var cacheResultadosInforme = [];
+    var cacheBusqueda6MesesPorTermino = {};
 
     if (typeof pdfjsLib !== 'undefined') {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1305,6 +1306,7 @@
         hideLoading();
         if (result && result.exito) {
           currentUser = result;
+          cacheBusqueda6MesesPorTermino = {};
 
           if (typeof registrarNotificacionesPush === 'function') {
             registrarNotificacionesPush(email);
@@ -1333,6 +1335,8 @@
       if (clockInterval) clearInterval(clockInterval);
       currentUser = null;
       allData = [];
+      listasInformeCache = null;
+      cacheBusqueda6MesesPorTermino = {};
       ultimoTimestampConocido = 0;
       cantidadRadicadosPrevios = -1;
       radicadosConocidos = new Set();
@@ -1345,7 +1349,7 @@
     function initDashboard() {
       document.getElementById('navUserName').textContent = currentUser.nombre;
       var roleBadge = document.getElementById('userRoleBadge');
-      var isCoordinador = currentUser.rol === 'coordinador';
+      var isCoordinador = esCoordinadorWeb();
       var isContratista = currentUser.rol === 'contratista';
       
       if (isCoordinador) {
@@ -1607,7 +1611,7 @@
       }
       
       var html = '';
-      var isCoordinador = currentUser && currentUser.rol === 'coordinador';
+      var isCoordinador = esCoordinadorWeb();
       
       for (var i = 0; i < filtered.length; i++) {
         var item = filtered[i];
@@ -1642,7 +1646,7 @@
       selectedFila = fila;
       selectedRadicado = radicado;
 
-      var isCoordinador = currentUser && currentUser.rol === 'coordinador';
+      var isCoordinador = esCoordinadorWeb();
       var isTecnicoOContratista = currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista');
       var tieneMaterialesActivos = Array.isArray(item.materialesDetalle) && item.materialesDetalle.length > 0;
       var esRequisicion = (item.estado === 'Requisición de materiales') || tieneMaterialesActivos;
@@ -1714,10 +1718,6 @@
           '<button type="button" class="action-tile tile-tracking" onclick="ejecutarAccionDesdeModal(\'seguimiento\')">' +
             '<i class="fas fa-box-open"></i>' +
             '<span>Ver Servicio</span>' +
-          '</button>' +
-          '<button type="button" class="action-tile tile-pdf" onclick="ejecutarAccionDesdeModal(\'informe\')">' +
-            '<i class="fas fa-file-pdf"></i>' +
-            '<span>Informe / Acta PDF</span>' +
           '</button>';
       }
 
@@ -1900,7 +1900,7 @@
 
       selectedFila = f;
       selectedRadicado = r;
-      var isCoordinador = currentUser && currentUser.rol === 'coordinador';
+      var isCoordinador = esCoordinadorWeb();
         
       document.getElementById('modalSeguimientoSubtitle').textContent = 'Radicado: ' + r;
       var estaCerrado = (item.cierre === 'CERRADO' || item.estado === 'SERVICIO DUPLICADO');
@@ -2084,43 +2084,63 @@
         lista.style.display = 'none';
       }
       if (estado) {
-        estado.textContent = radicadoActual ? 'Cargado: ' + radicadoActual : 'Listo';
+        estado.textContent = radicadoActual ? 'Radicado: ' + radicadoActual : '6 meses';
       }
       cacheResultadosInforme = [];
     }
 
+    function filtrarListaLocal6Meses(termino) {
+      var termLower = String(termino || '').toLowerCase().trim();
+      var hace6MesesMs = new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1).getTime();
+
+      return (allData || []).filter(function(d) {
+        if (!d || !d.radicado) return false;
+        if (d.fechaObj && Number(d.fechaObj) < hace6MesesMs) return false;
+        if (!termLower) return true;
+        return String(d.radicado).toLowerCase().indexOf(termLower) !== -1 ||
+               String(d.tienda || '').toLowerCase().indexOf(termLower) !== -1 ||
+               String(d.servicio || '').toLowerCase().indexOf(termLower) !== -1;
+      }).slice(0, 12);
+    }
+
     function buscarRadicadosInformeDebounced() {
+      if (!esCoordinadorWeb()) return;
+
       clearTimeout(debounceBuscadorInforme);
       var input = document.getElementById('inputBuscarRadicadoInforme');
       var estado = document.getElementById('estadoBuscadorInforme');
       var termino = input ? input.value.trim() : '';
+      var claveCache = termino.toLowerCase() + '|6m';
 
-      if (estado) estado.textContent = 'Buscando...';
-
-      debounceBuscadorInforme = setTimeout(async function() {
-        await ejecutarBusquedaRadicadosInforme(termino);
-      }, 280);
-    }
-
-    async function ejecutarBusquedaRadicadosInforme(termino) {
-      var lista = document.getElementById('resultadosBuscadorInforme');
-      var estado = document.getElementById('estadoBuscadorInforme');
-      if (!lista) return;
-
-      var termLower = String(termino || '').toLowerCase().trim();
-      var emailSolicitante = currentUser && currentUser.email ? currentUser.email : '';
-
-      var locales = (allData || []).filter(function(d) {
-        if (!termLower) return true;
-        return String(d.radicado || '').toLowerCase().indexOf(termLower) !== -1 ||
-               String(d.tienda || '').toLowerCase().indexOf(termLower) !== -1 ||
-               String(d.servicio || '').toLowerCase().indexOf(termLower) !== -1;
-      }).slice(0, 10);
-
+      // Respuesta instantánea local mientras se consulta o si ya está en caché
+      var locales = filtrarListaLocal6Meses(termino);
       if (locales.length > 0) {
         cacheResultadosInforme = locales;
         renderResultadosBuscadorInforme(locales);
       }
+
+      if (cacheBusqueda6MesesPorTermino[claveCache]) {
+        cacheResultadosInforme = cacheBusqueda6MesesPorTermino[claveCache];
+        renderResultadosBuscadorInforme(cacheResultadosInforme);
+        if (estado) estado.textContent = cacheResultadosInforme.length + ' (6m)';
+        return;
+      }
+
+      if (estado) estado.textContent = 'Buscando...';
+
+      debounceBuscadorInforme = setTimeout(async function() {
+        await ejecutarBusquedaRadicadosInforme(termino, claveCache, locales);
+      }, 220);
+    }
+
+    async function ejecutarBusquedaRadicadosInforme(termino, claveCache, localesPrevios) {
+      if (!esCoordinadorWeb()) return;
+
+      var lista = document.getElementById('resultadosBuscadorInforme');
+      var estado = document.getElementById('estadoBuscadorInforme');
+      if (!lista) return;
+
+      var emailSolicitante = currentUser && currentUser.email ? currentUser.email : '';
 
       try {
         var res = await callBackend('buscarRadicadosInformeUltimos6Meses', {
@@ -2130,18 +2150,19 @@
         });
 
         if (res && res.exito && Array.isArray(res.resultados)) {
+          cacheBusqueda6MesesPorTermino[claveCache] = res.resultados;
           cacheResultadosInforme = res.resultados;
           renderResultadosBuscadorInforme(res.resultados);
-          if (estado) estado.textContent = res.resultados.length + ' en 6 meses';
-        } else if (locales.length === 0) {
+          if (estado) estado.textContent = res.resultados.length + ' (6m)';
+        } else if ((!localesPrevios || localesPrevios.length === 0)) {
           lista.innerHTML = '<div class="buscador-discreto-opcion-sub" style="padding:8px 10px;">' +
             escapeHtml((res && res.mensaje) || 'Sin coincidencias en los últimos 6 meses.') +
           '</div>';
           lista.style.display = 'block';
-          if (estado) estado.textContent = '0 resultados';
+          if (estado) estado.textContent = '0 en 6m';
         }
       } catch (err) {
-        if (estado) estado.textContent = locales.length ? 'Filtro local' : 'Error';
+        if (estado) estado.textContent = (localesPrevios && localesPrevios.length) ? 'Local (6m)' : 'Error';
       }
     }
 
@@ -2172,6 +2193,7 @@
     }
 
     function seleccionarRadicadoEnInforme(index) {
+      if (!esCoordinadorWeb()) return;
       var item = cacheResultadosInforme[index];
       if (!item) return;
 
@@ -2193,10 +2215,15 @@
       var lista = document.getElementById('resultadosBuscadorInforme');
       var estado = document.getElementById('estadoBuscadorInforme');
       if (lista) lista.style.display = 'none';
-      if (estado) estado.textContent = 'Seleccionado: ' + item.radicado;
+      if (estado) estado.textContent = 'Listo: ' + item.radicado;
     }
 
     async function abrirModalInforme(fila, radicado) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido: Informe / Acta PDF es exclusivo para Coordinador.', 'warning');
+        return;
+      }
+
       var item = allData.find(function(d) { return String(d.radicado) === String(radicado); }) || {};
       var hojaAct = obtenerHojaInformeActual();
 
@@ -2269,7 +2296,7 @@
 
     document.addEventListener('paste', function(e) {
       var modalAbierto = document.getElementById('modalInforme').classList.contains('active');
-      if (!modalAbierto || !e.clipboardData || !e.clipboardData.items) return;
+      if (!modalAbierto || !esCoordinadorWeb() || !e.clipboardData || !e.clipboardData.items) return;
 
       for (var i = 0; i < e.clipboardData.items.length; i++) {
         var item = e.clipboardData.items[i];
@@ -2425,6 +2452,11 @@
     }
 
     async function previsualizarInformeAntesDeGenerar() {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido: solo el rol Coordinador puede generar informes.', 'warning');
+        return;
+      }
+
       showLoading('Preparando vista previa del PDF...');
       try {
         var payload = await recolectarPayloadInforme();
@@ -2462,6 +2494,11 @@
     }
 
     async function confirmarYGenerarPdfDefinitivo() {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido: solo el rol Coordinador puede confirmar informes.', 'warning');
+        return;
+      }
+
       var hojaAct = obtenerHojaInformeActual();
       showLoading('Guardando en ' + hojaAct + ' y generando PDF definitivo...');
       try {
