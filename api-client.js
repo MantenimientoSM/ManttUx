@@ -1,5 +1,9 @@
 // Constante obligatoria con la URL de despliegue de Apps Script
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
+const REQUEST_TIMEOUT_MS = 20000;
+
+let _ultimoCambioEstadoMs = 0;
+let _banderaSincroActiva = false;
 
 /**
  * Función central unificada para enviar peticiones POST al backend doPost(e)
@@ -22,6 +26,9 @@ async function callBackend(action, params = {}) {
   }
 
   // Si estamos en entorno Móvil (Capacitor / WebView / Web estándar)
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
+
   try {
     const payload = {
       action: action,
@@ -36,7 +43,8 @@ async function callBackend(action, params = {}) {
         "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(payload),
-      redirect: "follow"
+      redirect: "follow",
+      signal: controller ? controller.signal : undefined
     });
 
     const textResult = await response.text();
@@ -55,16 +63,19 @@ async function callBackend(action, params = {}) {
     return jsonResult;
 
   } catch (error) {
+    const esAbort = error && error.name === 'AbortError';
     console.error(`Error en la acción '${action}':`, error);
     return {
       exito: false,
-      mensaje: "Error de conexión: " + error.message
+      mensaje: esAbort ? "Tiempo de espera agotado en la red." : ("Error de conexión: " + error.message)
     };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 
 /* ==========================================================================
-   SINCRONIZACIÓN CONTINUA CADA 5 SEGUNDOS (GOOGLE SHEETS)
+   SINCRONIZACIÓN CONTINUA (GOOGLE SHEETS) — SIN CHOQUES EN SEGUNDO PLANO
    ========================================================================== */
 
 let syncInterval = null;
@@ -74,6 +85,10 @@ let lastSheetsTimestamp = localStorage.getItem("last_sheets_timestamp") || "0";
  * Consulta la marca de tiempo en Apps Script para verificar si la hoja cambió
  */
 async function verificarActualizacionesServidor() {
+  if (document.hidden || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+    return;
+  }
+
   const email = localStorage.getItem("usuario_email");
   if (!email) return;
 
@@ -85,7 +100,6 @@ async function verificarActualizacionesServidor() {
         lastSheetsTimestamp = res.timestamp;
         localStorage.setItem("last_sheets_timestamp", lastSheetsTimestamp);
 
-        // Si existe la función de carga/renderizado en la ventana global, se ejecuta silenciosamente
         if (typeof cargarMantenimientos === 'function') {
           cargarMantenimientos(false);
         } else if (typeof cargarDatosGrid === 'function') {
@@ -99,21 +113,38 @@ async function verificarActualizacionesServidor() {
 }
 
 /**
- * Inicia la verificación continua cada 5 segundos
+ * Inicia la verificación (delega al motor del HTML si existe para evitar duplicados)
  */
 function iniciarSincronizacionContinua() {
+  _banderaSincroActiva = true;
+
+  if (typeof window.iniciarSincronizacionAuto === 'function') {
+    if (syncInterval) {
+      clearInterval(syncInterval);
+      syncInterval = null;
+    }
+    window.iniciarSincronizacionAuto();
+    return;
+  }
+
   if (syncInterval) clearInterval(syncInterval);
-  verificarActualizacionesServidor(); // Primera ejecución inmediata
+  verificarActualizacionesServidor();
   syncInterval = setInterval(verificarActualizacionesServidor, 5000);
 }
 
 /**
- * Detiene la verificación continua cuando la app pasa a segundo plano
+ * Detiene la verificación cuando la app pasa a segundo plano o se cierra
  */
 function detenerSincronizacionContinua() {
+  _banderaSincroActiva = false;
+
   if (syncInterval) {
     clearInterval(syncInterval);
     syncInterval = null;
+  }
+  if (typeof window.temporizadorSincro !== 'undefined' && window.temporizadorSincro) {
+    clearTimeout(window.temporizadorSincro);
+    window.temporizadorSincro = null;
   }
 }
 
@@ -216,20 +247,23 @@ async function registrarNotificacionesPush(emailUsuario) {
 
     pushPlugin.addListener('registration', async (token) => {
       console.log("🔥 Token FCM obtenido exitosamente:", token.value);
+      const tokenPrevio = localStorage.getItem("fcm_token");
       localStorage.setItem("fcm_token", token.value);
 
-      try {
-        const respuesta = await callBackend("registrarTokenFCM", {
-          email: emailUsuario,
-          usuarioEmail: emailUsuario,
-          tokenFCM: token.value,
-          token: token.value,
-          dispositivo: navigator.userAgent
-        });
+      if (tokenPrevio !== token.value) {
+        try {
+          const respuesta = await callBackend("registrarTokenFCM", {
+            email: emailUsuario,
+            usuarioEmail: emailUsuario,
+            tokenFCM: token.value,
+            token: token.value,
+            dispositivo: navigator.userAgent
+          });
 
-        console.log("Respuesta de registro de Token FCM desde Apps Script:", respuesta);
-      } catch (errBackend) {
-        console.error("Error al enviar token a Apps Script:", errBackend);
+          console.log("Respuesta de registro de Token FCM desde Apps Script:", respuesta);
+        } catch (errBackend) {
+          console.error("Error al enviar token a Apps Script:", errBackend);
+        }
       }
     });
 
@@ -245,10 +279,16 @@ async function registrarNotificacionesPush(emailUsuario) {
           notification.body || "Tienes un nuevo radicado asignado o una actualización."
         );
       }
+      if (typeof cargarMantenimientos === 'function' && !document.hidden) {
+        cargarMantenimientos(false);
+      }
     });
 
     pushPlugin.addListener('pushNotificationActionPerformed', (notification) => {
       console.log("Usuario abrió la notificación:", notification);
+      if (typeof cargarMantenimientos === 'function') {
+        cargarMantenimientos(false);
+      }
     });
 
     await pushPlugin.register();
@@ -288,15 +328,11 @@ function alIniciarSesionExitosa(datosUsuario) {
    CONTROL DE NAVEGACIÓN, BOTÓN ATRÁS Y CICLO DE VIDA (INTEGRADO)
    ========================================================================== */
 
-/**
- * Configura el comportamiento del botón Atrás nativo de Android
- */
 function configurarBotonAtrasNativo() {
   const appPlugin = getCapacitorPlugin('App');
   if (!appPlugin) return;
 
   appPlugin.addListener('backButton', async (data) => {
-    // 1. Cierra un modal si está desplegado
     const modalAbierto = document.querySelector('.modal.show, .modal[style*="display: block"]');
     if (modalAbierto) {
       const btnCerrar = modalAbierto.querySelector('.btn-close, [data-bs-dismiss="modal"]');
@@ -306,24 +342,18 @@ function configurarBotonAtrasNativo() {
       }
     }
 
-    // 2. Si la sección de login está activa, evita retrocesos descontrolados
     const loginCard = document.getElementById('loginSection');
     const loginVisible = loginCard && window.getComputedStyle(loginCard).display !== 'none';
 
-    // 3. Permite navegar hacia atrás en el historial si es posible
     if (data && data.canGoBack && !loginVisible && window.history.length > 1) {
       window.history.back();
       return;
     }
 
-    // 4. Solicitud de confirmación antes de cerrar la aplicación
     await confirmarSalidaManttUx(appPlugin);
   });
 }
 
-/**
- * Muestra ventana emergente de confirmación de salida
- */
 async function confirmarSalidaManttUx(appPlugin) {
   try {
     const dialogPlugin = getCapacitorPlugin('Dialog');
@@ -352,9 +382,6 @@ async function confirmarSalidaManttUx(appPlugin) {
   }
 }
 
-/**
- * Escucha los cambios del ciclo de vida de la aplicación (Primer y Segundo plano)
- */
 function configurarCicloDeVidaNativo() {
   const appPlugin = getCapacitorPlugin('App');
 
@@ -364,20 +391,19 @@ function configurarCicloDeVidaNativo() {
     });
   }
 
-  // Respaldo para visibilidad en navegador/WebView web
   document.addEventListener("visibilitychange", () => {
     gestionarCambioDeEstadoApp(!document.hidden);
   });
 }
 
-/**
- * Centraliza la lógica de reanudación y pausa de tareas
- */
 function gestionarCambioDeEstadoApp(isActive) {
+  const ahora = Date.now();
+  if (ahora - _ultimoCambioEstadoMs < 400) return;
+  _ultimoCambioEstadoMs = ahora;
+
   if (isActive) {
-    console.log("🟢 App en primer plano: Reanudando sincronización y verficiación...");
+    console.log("🟢 App en primer plano: Reanudando sincronización y verificación...");
     
-    // Restauración de sesión si existe en el entorno global
     if (typeof verificarYRestaurarSesion === 'function') {
       verificarYRestaurarSesion();
     }
@@ -387,6 +413,10 @@ function gestionarCambioDeEstadoApp(isActive) {
 
     if (email && !tokenGuardado) {
       registrarNotificacionesPush(email);
+    }
+
+    if (!_banderaSincroActiva && typeof cargarMantenimientos === 'function') {
+      cargarMantenimientos(false);
     }
     iniciarSincronizacionContinua();
   } else {
