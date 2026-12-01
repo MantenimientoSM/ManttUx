@@ -832,7 +832,7 @@
       <h2><i class="fas fa-file-contract" style="color:var(--primary)"></i> Informe y Acta de Inspección</h2>
       <p class="modal-subtitle" id="modalInformeSubtitle">Hoja SINCELEJO — Listas desde DATOS y Evidencias</p>
 
-      <!-- PANEL DISCRETO DE BÚSQUEDA DE RADICADOS (RANGO 6 MESES) -->
+      <!-- BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) -->
       <div class="buscador-discreto-informe" id="bloqueBuscadorInforme">
         <div class="buscador-discreto-header">
           <span><i class="fas fa-search"></i> Buscar radicado (últimos 6 meses)</span>
@@ -1032,11 +1032,6 @@
     ];
 
     async function callBackend(action, params = {}) {
-      var payloadParams = Object.assign({}, params);
-      if (currentUser && currentUser.email && !payloadParams.usuarioEmail && !payloadParams.email) {
-        payloadParams.usuarioEmail = currentUser.email;
-      }
-
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         return new Promise((resolve, reject) => {
           var runner = google.script.run
@@ -1044,7 +1039,7 @@
             .withFailureHandler(function(err) { reject(err); });
           
           if (typeof runner[action] === 'function') {
-            var args = Object.values(payloadParams);
+            var args = Object.values(params);
             runner[action](...args);
           } else {
             reject(new Error("Función no definida en google.script.run: " + action));
@@ -1055,7 +1050,7 @@
           const response = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: action, ...payloadParams })
+            body: JSON.stringify({ action: action, ...params })
           });
           return await response.json();
         } catch (error) {
@@ -1797,9 +1792,7 @@
       return String(s || '')
         .replace(/&/g, '&')
         .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/>/g, '>');
     }
     
     function filterByStatus(s, btnElem) {
@@ -2075,7 +2068,7 @@
       }
     }
 
-    /* ─── LÓGICA BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) EN MODAL INFORME ─── */
+    /* ─── BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) EN MODAL INFORME ─── */
     function resetearBuscadorInforme(radicadoActual) {
       var bloque = document.getElementById('bloqueBuscadorInforme');
       var input = document.getElementById('inputBuscarRadicadoInforme');
