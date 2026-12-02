@@ -1015,6 +1015,7 @@
     var debounceBuscadorInforme = null;
     var cacheResultadosInforme = [];
     var cacheBusqueda6MesesPorTermino = {};
+    var seqBusquedaInforme = 0;
 
     if (typeof pdfjsLib !== 'undefined') {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1337,6 +1338,7 @@
       allData = [];
       listasInformeCache = null;
       cacheBusqueda6MesesPorTermino = {};
+      seqBusquedaInforme++;
       ultimoTimestampConocido = 0;
       cantidadRadicadosPrevios = -1;
       radicadosConocidos = new Set();
@@ -1449,7 +1451,7 @@
     }
 
     function escapeJsString(str) {
-      return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
     }
 
     document.addEventListener('click', function(e) {
@@ -1792,7 +1794,8 @@
       return String(s || '')
         .replace(/&/g, '&')
         .replace(/</g, '<')
-        .replace(/>/g, '>');
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
     }
     
     function filterByStatus(s, btnElem) {
@@ -2070,6 +2073,9 @@
 
     /* ─── BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) EN MODAL INFORME ─── */
     function resetearBuscadorInforme(radicadoActual) {
+      clearTimeout(debounceBuscadorInforme);
+      seqBusquedaInforme++;
+
       var bloque = document.getElementById('bloqueBuscadorInforme');
       var input = document.getElementById('inputBuscarRadicadoInforme');
       var lista = document.getElementById('resultadosBuscadorInforme');
@@ -2112,13 +2118,7 @@
       var termino = input ? input.value.trim() : '';
       var claveCache = termino.toLowerCase() + '|6m';
 
-      // Respuesta instantánea local mientras se consulta o si ya está en caché
-      var locales = filtrarListaLocal6Meses(termino);
-      if (locales.length > 0) {
-        cacheResultadosInforme = locales;
-        renderResultadosBuscadorInforme(locales);
-      }
-
+      // 1. Coincidencia exacta en caché
       if (cacheBusqueda6MesesPorTermino[claveCache]) {
         cacheResultadosInforme = cacheBusqueda6MesesPorTermino[claveCache];
         renderResultadosBuscadorInforme(cacheResultadosInforme);
@@ -2126,14 +2126,36 @@
         return;
       }
 
+      // 2. Filtrado instantáneo si ya tenemos el listado base de 6 meses en memoria
+      if (cacheBusqueda6MesesPorTermino['|6m'] && termino.length > 0) {
+        var termLower = termino.toLowerCase();
+        var filtradosBase = cacheBusqueda6MesesPorTermino['|6m'].filter(function(it) {
+          return String(it.radicado || '').toLowerCase().indexOf(termLower) !== -1 ||
+                 String(it.tienda || '').toLowerCase().indexOf(termLower) !== -1 ||
+                 String(it.servicio || '').toLowerCase().indexOf(termLower) !== -1;
+        });
+        if (filtradosBase.length > 0) {
+          cacheResultadosInforme = filtradosBase;
+          renderResultadosBuscadorInforme(filtradosBase);
+        }
+      }
+
+      // 3. Respuesta inmediata desde datos ya cargados en el tablero
+      var locales = filtrarListaLocal6Meses(termino);
+      if (locales.length > 0 && cacheResultadosInforme.length === 0) {
+        cacheResultadosInforme = locales;
+        renderResultadosBuscadorInforme(locales);
+      }
+
       if (estado) estado.textContent = 'Buscando...';
 
+      var ticket = ++seqBusquedaInforme;
       debounceBuscadorInforme = setTimeout(async function() {
-        await ejecutarBusquedaRadicadosInforme(termino, claveCache, locales);
+        await ejecutarBusquedaRadicadosInforme(termino, claveCache, locales, ticket);
       }, 220);
     }
 
-    async function ejecutarBusquedaRadicadosInforme(termino, claveCache, localesPrevios) {
+    async function ejecutarBusquedaRadicadosInforme(termino, claveCache, localesPrevios, ticket) {
       if (!esCoordinadorWeb()) return;
 
       var lista = document.getElementById('resultadosBuscadorInforme');
@@ -2149,12 +2171,15 @@
           emailSolicitante: emailSolicitante
         });
 
+        // Descartar respuesta si el usuario ya escribió una nueva consulta
+        if (ticket !== seqBusquedaInforme) return;
+
         if (res && res.exito && Array.isArray(res.resultados)) {
           cacheBusqueda6MesesPorTermino[claveCache] = res.resultados;
           cacheResultadosInforme = res.resultados;
           renderResultadosBuscadorInforme(res.resultados);
           if (estado) estado.textContent = res.resultados.length + ' (6m)';
-        } else if ((!localesPrevios || localesPrevios.length === 0)) {
+        } else if (!localesPrevios || localesPrevios.length === 0) {
           lista.innerHTML = '<div class="buscador-discreto-opcion-sub" style="padding:8px 10px;">' +
             escapeHtml((res && res.mensaje) || 'Sin coincidencias en los últimos 6 meses.') +
           '</div>';
@@ -2162,6 +2187,7 @@
           if (estado) estado.textContent = '0 en 6m';
         }
       } catch (err) {
+        if (ticket !== seqBusquedaInforme) return;
         if (estado) estado.textContent = (localesPrevios && localesPrevios.length) ? 'Local (6m)' : 'Error';
       }
     }
