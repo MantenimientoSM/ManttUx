@@ -1150,10 +1150,15 @@
         });
       } else {
         try {
+          var payload = Object.assign({ action: action }, params);
+          if (currentUser && currentUser.email) {
+            if (!payload.usuarioEmail) payload.usuarioEmail = currentUser.email;
+            if (!payload.emailSolicitante) payload.emailSolicitante = currentUser.email;
+          }
           const response = await fetch(BACKEND_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: action, ...params })
+            body: JSON.stringify(payload)
           });
           return await response.json();
         } catch (error) {
@@ -2176,6 +2181,19 @@
       }
     }
 
+    function tieneMaterialSincronizadoEnItem(item) {
+      if (!item) return false;
+      var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
+      if (listaMateriales.length > 0) return true;
+      if (Number(item.cantidadMateriales || 0) > 0) return true;
+
+      var textoMat = String(item.materiales || '').trim();
+      if (!textoMat) return false;
+      if (/sin materiales pendientes en requisici[oó]n/i.test(textoMat)) return false;
+      if (/^sin materiales/i.test(textoMat)) return false;
+      return true;
+    }
+
     function copiarDetalleSeguimiento() {
       var item = allData.find(function(i) { return String(i.radicado) === String(selectedRadicado); });
       if (!item) {
@@ -2184,24 +2202,32 @@
       }
 
       var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
-      var materialesFormateados = 'Sin materiales pendientes en requisición';
+      var tieneMaterial = tieneMaterialSincronizadoEnItem(item);
 
-      if (listaMateriales.length > 0) {
-        materialesFormateados = listaMateriales.map(function(m) {
-          return '  - ' + m.material + ' [Prov: ' + m.proveedor + ' | Sol: ' + m.fechaDia + ' | Estado: ' + m.estado + ']';
-        }).join('\n');
+      var lineas = [
+        '*SEGUIMIENTO RADICADO PIMO*',
+        '- *Radicado:* ' + (item.radicado || '—'),
+        '- *Fecha de Servicio:* ' + (item.fecha || '—'),
+        '- *Tienda:* ' + (item.tienda || '—'),
+        '- *Área:* ' + (item.area || '—'),
+        '- *Equipo:* ' + (item.equipo || '—'),
+        '- *Descripción del Servicio:* ' + (item.servicio || '—'),
+        '- *Técnico / Contratista:* ' + (item.tecnico || '—'),
+        '- *Estado del radicado:* ' + (item.estado || '—')
+      ];
+
+      if (tieneMaterial) {
+        var materialesFormateados = listaMateriales.length > 0
+          ? listaMateriales.map(function(m) {
+              return '  - ' + m.material + ' [Prov: ' + m.proveedor + ' | Sol: ' + m.fechaDia + ' | Estado: ' + m.estado + ']';
+            }).join('\n')
+          : '  - ' + String(item.materiales).trim();
+
+        lineas.push('- *Materiales Abiertos / Requisición:*');
+        lineas.push(materialesFormateados);
       }
 
-      var resumen = '*SEGUIMIENTO RADICADO PIMO*' + '\n' +
-        '• *Radicado:* ' + (item.radicado || '—') + '\n' +
-        '• *Fecha de Servicio:* ' + (item.fecha || '—') + '\n' +
-        '• *Tienda:* ' + (item.tienda || '—') + '\n' +
-        '• *Área:* ' + (item.area || '—') + '\n' +
-        '• *Equipo:* ' + (item.equipo || '—') + '\n' +
-        '• *Descripción del Servicio:* ' + (item.servicio || '—') + '\n' +
-        '• *Técnico / Contratista:* ' + (item.tecnico || '—') + '\n' +
-        '• *Estado del radicado:* ' + (item.estado || '—') + '\n' +
-        '• *Materiales Abiertos / Requisición:*\n' + materialesFormateados;
+      var resumen = lineas.join('\n');
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(resumen).then(function() {
@@ -2439,13 +2465,26 @@
 
       resetearBuscadorInforme(radicado);
 
-      if (!listasInformeCache) {
+      var listasVacias = !listasInformeCache ||
+        !Array.isArray(listasInformeCache.negocios) ||
+        listasInformeCache.negocios.length === 0;
+
+      if (listasVacias) {
         try {
+          var correoActual = currentUser && currentUser.email ? String(currentUser.email).trim() : '';
           var resListas = await callBackend('obtenerListasInformeInspeccion', {
-            emailSolicitante: currentUser && currentUser.email ? currentUser.email : ''
+            emailSolicitante: correoActual,
+            usuarioEmail: correoActual
           });
-          if (resListas && resListas.exito) listasInformeCache = resListas;
-        } catch (e) { console.error(e); }
+          if (resListas && resListas.exito) {
+            listasInformeCache = resListas;
+          } else {
+            showToast((resListas && resListas.mensaje) || 'No se pudieron cargar las listas desde DATOS.', 'warning');
+          }
+        } catch (e) {
+          console.error(e);
+          showToast('Error al cargar listas de DATOS: ' + e.message, 'error');
+        }
       }
 
       var listas = listasInformeCache || {};
