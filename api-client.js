@@ -1,9 +1,5 @@
 // Constante obligatoria con la URL de despliegue de Apps Script
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
-const REQUEST_TIMEOUT_MS = 20000;
-
-let _ultimoCambioEstadoMs = 0;
-let _banderaSincroActiva = false;
 
 /**
  * Función central unificada para enviar peticiones POST al backend doPost(e)
@@ -26,9 +22,6 @@ async function callBackend(action, params = {}) {
   }
 
   // Si estamos en entorno Móvil (Capacitor / WebView / Web estándar)
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timeoutId = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
-
   try {
     const payload = {
       action: action,
@@ -43,8 +36,7 @@ async function callBackend(action, params = {}) {
         "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(payload),
-      redirect: "follow",
-      signal: controller ? controller.signal : undefined
+      redirect: "follow"
     });
 
     const textResult = await response.text();
@@ -63,88 +55,11 @@ async function callBackend(action, params = {}) {
     return jsonResult;
 
   } catch (error) {
-    const esAbort = error && error.name === 'AbortError';
     console.error(`Error en la acción '${action}':`, error);
     return {
       exito: false,
-      mensaje: esAbort ? "Tiempo de espera agotado en la red." : ("Error de conexión: " + error.message)
+      mensaje: "Error de conexión: " + error.message
     };
-  } finally {
-    if (timeoutId) clearTimeout(timeoutId);
-  }
-}
-
-/* ==========================================================================
-   SINCRONIZACIÓN CONTINUA (GOOGLE SHEETS) — SIN CHOQUES EN SEGUNDO PLANO
-   ========================================================================== */
-
-let syncInterval = null;
-let lastSheetsTimestamp = localStorage.getItem("last_sheets_timestamp") || "0";
-
-/**
- * Consulta la marca de tiempo en Apps Script para verificar si la hoja cambió
- */
-async function verificarActualizacionesServidor() {
-  if (document.hidden || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-    return;
-  }
-
-  const email = localStorage.getItem("usuario_email");
-  if (!email) return;
-
-  try {
-    const res = await callBackend("verificarUltimoCambio");
-    if (res && res.exito && res.timestamp) {
-      if (res.timestamp !== lastSheetsTimestamp) {
-        console.log("🔄 Cambio detectado en Google Sheets. Refrescando datos...");
-        lastSheetsTimestamp = res.timestamp;
-        localStorage.setItem("last_sheets_timestamp", lastSheetsTimestamp);
-
-        if (typeof cargarMantenimientos === 'function') {
-          cargarMantenimientos(false);
-        } else if (typeof cargarDatosGrid === 'function') {
-          cargarDatosGrid(false);
-        }
-      }
-    }
-  } catch (err) {
-    console.warn("Sincronización continua suspendida temporalmente:", err);
-  }
-}
-
-/**
- * Inicia la verificación (delega al motor del HTML si existe para evitar duplicados)
- */
-function iniciarSincronizacionContinua() {
-  _banderaSincroActiva = true;
-
-  if (typeof window.iniciarSincronizacionAuto === 'function') {
-    if (syncInterval) {
-      clearInterval(syncInterval);
-      syncInterval = null;
-    }
-    window.iniciarSincronizacionAuto();
-    return;
-  }
-
-  if (syncInterval) clearInterval(syncInterval);
-  verificarActualizacionesServidor();
-  syncInterval = setInterval(verificarActualizacionesServidor, 5000);
-}
-
-/**
- * Detiene la verificación cuando la app pasa a segundo plano o se cierra
- */
-function detenerSincronizacionContinua() {
-  _banderaSincroActiva = false;
-
-  if (syncInterval) {
-    clearInterval(syncInterval);
-    syncInterval = null;
-  }
-  if (typeof window.temporizadorSincro !== 'undefined' && window.temporizadorSincro) {
-    clearTimeout(window.temporizadorSincro);
-    window.temporizadorSincro = null;
   }
 }
 
@@ -247,23 +162,20 @@ async function registrarNotificacionesPush(emailUsuario) {
 
     pushPlugin.addListener('registration', async (token) => {
       console.log("🔥 Token FCM obtenido exitosamente:", token.value);
-      const tokenPrevio = localStorage.getItem("fcm_token");
       localStorage.setItem("fcm_token", token.value);
 
-      if (tokenPrevio !== token.value) {
-        try {
-          const respuesta = await callBackend("registrarTokenFCM", {
-            email: emailUsuario,
-            usuarioEmail: emailUsuario,
-            tokenFCM: token.value,
-            token: token.value,
-            dispositivo: navigator.userAgent
-          });
+      try {
+        const respuesta = await callBackend("registrarTokenFCM", {
+          email: emailUsuario,
+          usuarioEmail: emailUsuario,
+          tokenFCM: token.value,
+          token: token.value,
+          dispositivo: navigator.userAgent
+        });
 
-          console.log("Respuesta de registro de Token FCM desde Apps Script:", respuesta);
-        } catch (errBackend) {
-          console.error("Error al enviar token a Apps Script:", errBackend);
-        }
+        console.log("Respuesta de registro de Token FCM desde Apps Script:", respuesta);
+      } catch (errBackend) {
+        console.error("Error al enviar token a Apps Script:", errBackend);
       }
     });
 
@@ -279,16 +191,10 @@ async function registrarNotificacionesPush(emailUsuario) {
           notification.body || "Tienes un nuevo radicado asignado o una actualización."
         );
       }
-      if (typeof cargarMantenimientos === 'function' && !document.hidden) {
-        cargarMantenimientos(false);
-      }
     });
 
     pushPlugin.addListener('pushNotificationActionPerformed', (notification) => {
       console.log("Usuario abrió la notificación:", notification);
-      if (typeof cargarMantenimientos === 'function') {
-        cargarMantenimientos(false);
-      }
     });
 
     await pushPlugin.register();
@@ -320,40 +226,86 @@ function alIniciarSesionExitosa(datosUsuario) {
     localStorage.setItem("usuario_email", email);
     console.log("FCM: Registrando notificaciones tras login para:", email);
     registrarNotificacionesPush(email);
-    iniciarSincronizacionContinua();
   }
 }
 
 /* ==========================================================================
-   CONTROL DE NAVEGACIÓN, BOTÓN ATRÁS Y CICLO DE VIDA (INTEGRADO)
+   BOTÓN ATRÁS: CERRAR/CANCELAR MODALES Y DOBLE PULSACIÓN PARA SALIR
    ========================================================================== */
 
+let ultimaPulsacionAtrasTs = 0;
+const VENTANA_DOBLE_ATRAS_MS = 2000;
+
+function cerrarModalActivoEnPantalla() {
+  const overlayActivo = document.querySelector('.modal-overlay.active');
+  if (overlayActivo) {
+    if (overlayActivo.id && typeof cerrarModal === 'function') {
+      cerrarModal(overlayActivo.id);
+    } else {
+      overlayActivo.classList.remove('active');
+      overlayActivo.style.display = 'none';
+    }
+    ultimaPulsacionAtrasTs = 0;
+    return true;
+  }
+
+  const modalAbierto = document.querySelector('.modal.show, .modal[style*="display: block"]');
+  if (modalAbierto) {
+    const btnCerrar = modalAbierto.querySelector('.btn-close, [data-bs-dismiss="modal"], .acciones-modal-close, .btn-modal-cancel');
+    if (btnCerrar) {
+      btnCerrar.click();
+    } else {
+      modalAbierto.classList.remove('show');
+      modalAbierto.style.display = 'none';
+    }
+    ultimaPulsacionAtrasTs = 0;
+    return true;
+  }
+
+  return false;
+}
+
+function notificarSegundaPulsacionParaSalir() {
+  const mensaje = "Presiona atrás nuevamente para salir de ManttUx";
+  if (typeof showToast === 'function') {
+    showToast(mensaje, 'info');
+  } else {
+    console.log(mensaje);
+  }
+}
+
+/**
+ * Configura el botón Atrás nativo:
+ * - Si hay un modal abierto, lo cierra o cancela sin salir de la app.
+ * - Si no hay modal, requiere pulsar atrás dos veces seguidas para pedir salida.
+ */
 function configurarBotonAtrasNativo() {
   const appPlugin = getCapacitorPlugin('App');
   if (!appPlugin) return;
 
-  appPlugin.addListener('backButton', async (data) => {
-    const modalAbierto = document.querySelector('.modal.show, .modal[style*="display: block"]');
-    if (modalAbierto) {
-      const btnCerrar = modalAbierto.querySelector('.btn-close, [data-bs-dismiss="modal"]');
-      if (btnCerrar) {
-        btnCerrar.click();
-        return;
-      }
-    }
+  if (typeof appPlugin.removeAllListeners === 'function') {
+    appPlugin.removeAllListeners('backButton').catch(() => {});
+  }
 
-    const loginCard = document.getElementById('loginSection');
-    const loginVisible = loginCard && window.getComputedStyle(loginCard).display !== 'none';
-
-    if (data && data.canGoBack && !loginVisible && window.history.length > 1) {
-      window.history.back();
+  appPlugin.addListener('backButton', async () => {
+    if (cerrarModalActivoEnPantalla()) {
       return;
     }
 
-    await confirmarSalidaManttUx(appPlugin);
+    const ahora = Date.now();
+    if (ahora - ultimaPulsacionAtrasTs <= VENTANA_DOBLE_ATRAS_MS) {
+      ultimaPulsacionAtrasTs = 0;
+      await confirmarSalidaManttUx(appPlugin);
+    } else {
+      ultimaPulsacionAtrasTs = ahora;
+      notificarSegundaPulsacionParaSalir();
+    }
   });
 }
 
+/**
+ * Muestra ventana emergente de confirmación de salida de ManttUx
+ */
 async function confirmarSalidaManttUx(appPlugin) {
   try {
     const dialogPlugin = getCapacitorPlugin('Dialog');
@@ -367,61 +319,16 @@ async function confirmarSalidaManttUx(appPlugin) {
       });
 
       if (result && result.value) {
-        detenerSincronizacionContinua();
         appPlugin.exitApp();
       }
     } else {
       const salir = window.confirm("¿Estás seguro de que deseas salir de ManttUx?");
       if (salir) {
-        detenerSincronizacionContinua();
         appPlugin.exitApp();
       }
     }
   } catch (error) {
     console.error("Error al mostrar confirmación de salida:", error);
-  }
-}
-
-function configurarCicloDeVidaNativo() {
-  const appPlugin = getCapacitorPlugin('App');
-
-  if (appPlugin) {
-    appPlugin.addListener('appStateChange', ({ isActive }) => {
-      gestionarCambioDeEstadoApp(isActive);
-    });
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    gestionarCambioDeEstadoApp(!document.hidden);
-  });
-}
-
-function gestionarCambioDeEstadoApp(isActive) {
-  const ahora = Date.now();
-  if (ahora - _ultimoCambioEstadoMs < 400) return;
-  _ultimoCambioEstadoMs = ahora;
-
-  if (isActive) {
-    console.log("🟢 App en primer plano: Reanudando sincronización y verificación...");
-    
-    if (typeof verificarYRestaurarSesion === 'function') {
-      verificarYRestaurarSesion();
-    }
-
-    const email = localStorage.getItem("usuario_email");
-    const tokenGuardado = localStorage.getItem("fcm_token");
-
-    if (email && !tokenGuardado) {
-      registrarNotificacionesPush(email);
-    }
-
-    if (!_banderaSincroActiva && typeof cargarMantenimientos === 'function') {
-      cargarMantenimientos(false);
-    }
-    iniciarSincronizacionContinua();
-  } else {
-    console.log("🟠 App en segundo plano: Pausando temporizadores...");
-    detenerSincronizacionContinua();
   }
 }
 
@@ -464,7 +371,6 @@ async function solicitarPermisosNotificaciones() {
 document.addEventListener("DOMContentLoaded", async () => {
   await solicitarPermisosNotificaciones();
   configurarBotonAtrasNativo();
-  configurarCicloDeVidaNativo();
 
   try {
     const sesionGuardada = localStorage.getItem("usuario_manttux") || localStorage.getItem("user");
@@ -479,10 +385,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       localStorage.setItem("usuario_email", email);
       console.log("Sesión activa detectada en inicio. Registrando FCM para:", email);
       await registrarNotificacionesPush(email);
-      iniciarSincronizacionContinua();
     }
   } catch (e) {
     console.error("Error leyendo sesión guardada al iniciar:", e);
   }
 });
-
