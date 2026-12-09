@@ -5,22 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ManttUx</title>
-  
+
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  
-<style>
+
+  <style>
     :root {
-      /* Paleta Corporativa */
       --primary: #D30617;
-      --primary-light: #E52332;    
+      --primary-light: #E52332;
       --secondary: #0050A0;
-      --secondary-light: #1A69B8;  
+      --secondary-light: #1A69B8;
       --accent: #F4C430;
       --accent-dark: #D4A017;
-      
-      /* Estados */
+
       --success: #27AE60;
       --success-light: #2ECC71;
       --danger: #E74C3C;
@@ -28,16 +26,14 @@
       --warning: #E67E22;
       --info: #0050A0;
       --info-light: #2980B9;
-      
-      /* Interfaz Clara / Soft Light Theme Refinada */
+
       --bg-dark: #F4F6F9;
       --bg-card: #FFFFFF;
       --bg-input: #F8FAFC;
       --text-primary: #1E293B;
       --text-secondary: #64748B;
       --text-muted: #94A3B8;
-      
-      /* Bordes y Sombras de Alto Rendimiento */
+
       --border: #E2E8F0;
       --border-light: #F1F5F9;
       --border-focus: #1A69B8;
@@ -49,11 +45,11 @@
       --radius-xs: 6px;
     }
 
-    * { 
-      margin: 0; 
-      padding: 0; 
-      box-sizing: border-box; 
-      -webkit-tap-highlight-color: transparent; 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -67,56 +63,56 @@
       overflow-x: hidden;
     }
 
-    .bg-pattern { 
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      z-index: 0; 
-      pointer-events: none; 
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
       background: radial-gradient(ellipse at 10% 20%, rgba(211, 6, 23, 0.04) 0%, transparent 40%),
-                  radial-gradient(ellipse at 90% 80%, rgba(0, 80, 160, 0.04) 0%, transparent 40%), var(--bg-dark); 
+                  radial-gradient(ellipse at 90% 80%, rgba(0, 80, 160, 0.04) 0%, transparent 40%), var(--bg-dark);
     }
-    
-    .login-container { 
-      position: fixed; 
+
+    .login-container {
+      position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 100; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      padding: 16px; 
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .login-box { 
-      background: var(--bg-card); 
-      border: 1px solid var(--border); 
-      border-radius: var(--radius); 
-      padding: 28px 20px; 
-      width: 100%; 
-      max-width: 400px; 
+    .login-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      width: 100%;
+      max-width: 400px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     }
 
     .login-logo { text-align: center; margin-bottom: 20px; }
-    
-    .login-logo .logo-icon, .nav-brand .brand-icon { 
-      width: 42px; 
-      height: 42px; 
-      background: var(--primary); 
-      border-radius: 10px; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      margin: 0 auto 10px; 
+
+    .login-logo .logo-icon, .nav-brand .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
       padding: 5px;
       box-shadow: 0 4px 10px rgba(211, 6, 23, 0.25);
     }
-    
+
     .nav-brand .brand-icon {
       margin: 0;
       width: 36px;
@@ -127,49 +123,49 @@
 
     .login-logo h1 { font-size: 22px; font-weight: 800; color: var(--text-primary); }
     .login-logo p { font-size: 11px; color: var(--text-secondary); }
-    
+
     .form-group { margin-bottom: 14px; position: relative; }
     .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; }
     .input-wrapper { position: relative; }
     .input-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
     .input-wrapper input { width: 100%; padding: 12px 14px 12px 40px; background: var(--bg-input); border: 1.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 14px; outline: none; }
-    
+
     .btn-primary { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border: none; border-radius: var(--radius-sm); color: white; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(211, 6, 23, 0.2); }
     .login-error { background: #FEE2E2; border: 1px solid #FCA5A5; color: #DC2626; padding: 10px 14px; border-radius: var(--radius-xs); font-size: 12px; margin-bottom: 14px; display: none; align-items: center; gap: 8px; }
-    
+
     .dashboard { display: none; position: relative; z-index: 10; min-height: 100vh; }
-    .top-nav { 
-      background: var(--bg-card); 
-      border-bottom: 1px solid var(--border); 
-      padding: 10px 14px; 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
-      position: sticky; 
-      top: 0; 
-      z-index: 100; 
-      gap: 10px; 
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
+    .top-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
     .nav-brand { display: flex; align-items: center; justify-content: space-between; width: 100%; }
     .nav-brand h1 { font-size: 15px; font-weight: 700; margin: 0; color: var(--text-primary); }
-    
-    .btn-logout { 
-      background: #FEE2E2; 
-      border: 1px solid #FCA5A5; 
-      color: #DC2626; 
-      padding: 3px 8px; 
-      border-radius: var(--radius-xs); 
-      font-size: 10px; 
-      font-weight: 600; 
-      cursor: pointer; 
-      white-space: nowrap; 
+
+    .btn-logout {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #DC2626;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       margin-left: 4px;
     }
-    
+
     .datetime-container {
       text-align: center;
       background: var(--bg-input);
@@ -218,18 +214,18 @@
     }
     .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; position: relative; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
     .stat-card .stat-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 6px; }
-    
+
     .stat-card.total-mes .stat-icon { background: #E0F2FE; color: var(--secondary); }
     .stat-card.abiertos .stat-icon { background: #E0F2FE; color: var(--info-light); }
     .stat-card.sin-asignar .stat-icon { background: #FEE2E2; color: var(--danger); }
     .stat-card.en-proceso .stat-icon { background: #FEF3C7; color: var(--accent-dark); }
     .stat-card.requisicion .stat-icon { background: #F3E8FF; color: #9333EA; }
     .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
-    
+
     .stat-card .stat-number { font-size: 18px; font-weight: 800; color: var(--text-primary); }
     .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; }
-    
-    .section-header { 
+
+    .section-header {
       position: sticky;
       top: 56px;
       z-index: 90;
@@ -237,10 +233,10 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding: 10px 0;
-      display: flex; 
-      flex-direction: column; 
-      gap: 8px; 
-      margin-bottom: 12px; 
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .search-toolbar {
@@ -276,7 +272,7 @@
       transform: translateY(-1px);
       box-shadow: 0 6px 14px rgba(211, 6, 23, 0.28);
     }
-    
+
     .filter-row {
       display: flex;
       gap: 6px;
@@ -297,7 +293,6 @@
     .data-table tbody tr { border-bottom: 1px solid var(--border); }
     .data-table tbody tr:hover { background: #F8FAFC; }
 
-    /* Alerta visual SOLO para radicados en proceso con material sincronizado pendiente sin pasar a requisición */
     .data-table tbody tr.row-material-en-proceso {
       background: #FAF5FF;
       box-shadow: inset 3px 0 0 #9333EA;
@@ -305,7 +300,7 @@
     .data-table tbody tr.row-material-en-proceso:hover {
       background: #F3E8FF;
     }
-    
+
     .servicio-cell {
       max-width: 175px;
       white-space: nowrap;
@@ -354,7 +349,7 @@
     .estado-badge.cerrado { background: #DCFCE7; color: #15803D; }
     .estado-badge.otra-dependencia { background: #F3E8FF; color: #7E22CE; }
     .estado-badge.duplicado { background: #F3E8FF; color: #7E22CE; }
-    
+
     .btn-action { min-height: 36px; min-width: 36px; padding: 6px 12px; border-radius: var(--radius-xs); font-size: 12px; font-weight: 600; border: 1px solid; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; margin: 2px; touch-action: manipulation; transition: all 0.15s ease; }
     .btn-assign { background: #FEF3C7; border-color: #FDE68A; color: #D97706; }
     .btn-supplier { background: #F3E8FF; border-color: #E9D5FF; color: #7E22CE; }
@@ -383,7 +378,6 @@
     .btn-modal-confirm { background: var(--primary); color: white; }
     .btn-modal-cancel { background: transparent; border: 1px solid var(--border) !important; color: var(--text-secondary); }
 
-    /* BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) DENTRO DEL MODAL INFORME */
     .buscador-discreto-informe {
       position: relative;
       background: #F8FAFC;
@@ -460,7 +454,6 @@
       margin-top: 2px;
     }
 
-    /* MODAL DE ACCIONES TRANSLÚCIDO (GLASSMORPHISM) */
     .modal.modal-glass {
       background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(14px);
@@ -655,7 +648,7 @@
     .toast-warning { border-left: 4px solid var(--accent-dark); }
     .toast-error { border-left: 4px solid var(--danger); }
     .toast-info { border-left: 4px solid var(--secondary); border-top: 2px solid var(--primary); }
-    
+
     .loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(244, 246, 249, 0.85); z-index: 3000; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
     .loading-overlay.active { display: flex; }
     .loading-spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -691,7 +684,7 @@
 
   <div class="bg-pattern"></div>
   <div class="toast-container" id="toastContainer"></div>
-  
+
   <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-spinner"></div>
     <div class="loading-text" id="loadingText" style="font-size:12px; color:var(--text-primary)">Procesando...</div>
@@ -711,12 +704,12 @@
         <h1>ManttUx</h1>
         <p>Pimo Olimpica Sucre - Córdoba</p>
       </div>
-      
+
       <div class="login-error" id="loginError">
         <i class="fas fa-exclamation-circle"></i>
         <span id="loginErrorMsg"></span>
       </div>
-      
+
       <div class="form-group">
         <label>Correo</label>
         <div class="input-wrapper">
@@ -724,7 +717,7 @@
           <i class="fas fa-envelope"></i>
         </div>
       </div>
-      
+
       <div class="form-group">
         <label>Contraseña</label>
         <div class="input-wrapper">
@@ -732,11 +725,11 @@
           <i class="fas fa-lock"></i>
         </div>
       </div>
-      
+
       <button class="btn-primary" onclick="login()"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</button>
     </div>
   </div>
-  
+
   <!-- DASHBOARD -->
   <div class="dashboard" id="dashboardSection">
     <nav class="top-nav">
@@ -765,7 +758,7 @@
         <span id="dateDisplay" class="clock-date">---, -- de ---</span>
       </div>
     </nav>
-    
+
     <div class="main-content">
       <div class="stats-grid" id="statsGrid">
         <div class="stat-card total-mes" onclick="filterByStatus('todos')">
@@ -799,7 +792,7 @@
           <div class="stat-label">Cerrados</div>
         </div>
       </div>
-      
+
       <div class="section-header">
         <div class="search-toolbar">
           <div class="search-bar">
@@ -813,18 +806,18 @@
         </div>
 
         <div class="filter-row">
-          <div class="filter-tabs">
+          <div class="filter-tabs" id="filterTabsContainer">
             <button class="filter-tab month-toggle active" id="btnFilterMonth" onclick="toggleMonthFilter()"><i class="fas fa-calendar-check"></i> Mes Actual</button>
-            <button class="filter-tab active" onclick="filterByStatus('todos', this)">Todos</button>
-            <button class="filter-tab" id="tabSinAsignar" onclick="filterByStatus('Sin asignar', this)">Sin Asignar</button>
-            <button class="filter-tab" onclick="filterByStatus('En Proceso', this)">En Proceso</button>
-            <button class="filter-tab" onclick="filterByStatus('Requisición de materiales', this)">Req. Mat.</button>
-            <button class="filter-tab" onclick="filterByStatus('CERRADO', this)">Cerrados</button>
+            <button class="filter-tab active" data-filter="todos" onclick="filterByStatus('todos', this)">Todos</button>
+            <button class="filter-tab" id="tabSinAsignar" data-filter="Sin asignar" onclick="filterByStatus('Sin asignar', this)">Sin Asignar</button>
+            <button class="filter-tab" data-filter="En Proceso" onclick="filterByStatus('En Proceso', this)">En Proceso</button>
+            <button class="filter-tab" data-filter="Requisición de materiales" onclick="filterByStatus('Requisición de materiales', this)">Req. Mat.</button>
+            <button class="filter-tab" data-filter="CERRADO" onclick="filterByStatus('CERRADO', this)">Cerrados</button>
           </div>
           <button type="button" class="btn-action btn-refresh" title="Sincronizar Datos" onclick="refreshData(true)"><i class="fas fa-sync-alt"></i></button>
         </div>
       </div>
-      
+
       <div class="table-container">
         <table class="data-table">
           <thead>
@@ -866,7 +859,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- MODAL ASIGNAR TÉCNICO -->
   <div class="modal-overlay" id="modalAsignar">
     <div class="modal modal-frosted-rgba">
@@ -900,7 +893,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- MODAL CERRAR -->
   <div class="modal-overlay" id="modalCerrar">
     <div class="modal modal-frosted-rgba">
@@ -913,7 +906,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- MODAL SEGUIMIENTO Y DETALLE DEL SERVICIO -->
   <div class="modal-overlay" id="modalSeguimiento">
     <div class="modal modal-frosted-rgba">
@@ -933,7 +926,6 @@
       <h2><i class="fas fa-file-contract" style="color:var(--primary)"></i> Informe y Acta de Inspección</h2>
       <p class="modal-subtitle" id="modalInformeSubtitle">Hoja SINCELEJO — Listas desde DATOS y Evidencias</p>
 
-      <!-- BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) -->
       <div class="buscador-discreto-informe" id="bloqueBuscadorInforme" style="display:none;">
         <div class="buscador-discreto-header">
           <span><i class="fas fa-search"></i> Buscar radicado (últimos 6 meses)</span>
@@ -1049,7 +1041,7 @@
     </div>
   </div>
 
-  <!-- MODAL PREVISUALIZACIÓN Y DESCARGA DE PDF (MEJORADO CON PDF.JS) -->
+  <!-- MODAL PREVISUALIZACIÓN Y DESCARGA DE PDF -->
   <div class="modal-overlay" id="modalPreviewPdf">
     <div class="modal" style="max-width: 820px;">
       <h2><i class="fas fa-file-pdf" style="color:var(--primary)"></i> Previsualización del Informe PDF</h2>
@@ -1082,7 +1074,7 @@
   </div>
 
   <script>
-    var BACKEND_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec"; 
+    var BACKEND_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
 
     var currentUser = null;
     var allData = [];
@@ -1111,7 +1103,6 @@
     var evidenciasInforme = { 1: "", 2: "", 3: "", 4: "" };
     var ultimoPdfGenerado = null;
     var borradorInformePendiente = null;
-    var previewBlobUrlActual = null;
 
     var debounceBuscadorInforme = null;
     var cacheResultadosInforme = [];
@@ -1134,13 +1125,27 @@
       "SOLICTAR A SISTEMAS O MESA DE AYUDA"
     ];
 
+    document.addEventListener('DOMContentLoaded', function() {
+      ['inputUser', 'inputPass'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              login();
+            }
+          });
+        }
+      });
+    });
+
     async function callBackend(action, params = {}) {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         return new Promise((resolve, reject) => {
           var runner = google.script.run
             .withSuccessHandler(function(res) { resolve(res); })
             .withFailureHandler(function(err) { reject(err); });
-          
+
           if (typeof runner[action] === 'function') {
             var args = Object.values(params);
             runner[action](...args);
@@ -1387,7 +1392,7 @@
         new Notification(titulo, opciones);
       }
     }
-    
+
     function startClock() {
       function updateClock() {
         var now = new Date();
@@ -1406,8 +1411,9 @@
       var email = document.getElementById('inputUser').value.trim();
       var clave = document.getElementById('inputPass').value.trim();
       if (!email || !clave) { showLoginError('Complete todos los campos'); return; }
+      document.getElementById('loginError').style.display = 'none';
       showLoading('Autenticando...');
-      
+
       try {
         var result = await callBackend('autenticarUsuario', { email: email, clave: clave });
         hideLoading();
@@ -1431,12 +1437,12 @@
         showLoginError('Error: ' + err.message);
       }
     }
-    
+
     function showLoginError(msg) {
       document.getElementById('loginErrorMsg').textContent = msg;
       document.getElementById('loginError').style.display = 'flex';
     }
-    
+
     function logout() {
       if (temporizadorSincro) clearTimeout(temporizadorSincro);
       if (clockInterval) clearInterval(clockInterval);
@@ -1455,14 +1461,14 @@
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('loginSection').style.display = 'flex';
     }
-    
+
     function initDashboard() {
       document.getElementById('navUserName').textContent = currentUser.nombre;
       var roleBadge = document.getElementById('userRoleBadge');
       var isCoordinador = esCoordinadorWeb();
       var isContratista = currentUser.rol === 'contratista';
       var btnInfPanel = document.getElementById('btnPanelInformePDF');
-      
+
       if (isCoordinador) {
         roleBadge.textContent = 'Coordinador';
         roleBadge.className = 'role-badge coordinador';
@@ -1489,7 +1495,7 @@
         document.getElementById('tabSinAsignar').style.display = 'none';
         solicitarPermisoNotificaciones();
       }
-      
+
       startClock();
       cargarDatalists();
       refreshData(true).then(function() {
@@ -1557,7 +1563,7 @@
       for (var i = 0; i < matches.length; i++) {
         var originalText = matches[i];
         var regex = new RegExp('(' + escapeRegExp(query) + ')', 'gi');
-        var highlighted = originalText.replace(regex, '<mark>$1</mark>');
+        var highlighted = escapeHtml(originalText).replace(regex, '<mark>$1</mark>');
 
         html += '<div class="autocomplete-item" onclick="seleccionarCoincidencia(\'' + inputId + '\', \'' + containerId + '\', \'' + escapeJsString(originalText) + '\')">' + highlighted + '</div>';
       }
@@ -1578,7 +1584,7 @@
     }
 
     function escapeJsString(str) {
-      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"');
     }
 
     document.addEventListener('click', function(e) {
@@ -1651,7 +1657,7 @@
       ultimoTimestampConocido = new Date().getTime();
       refreshData(false);
     }
-    
+
     function toggleMonthFilter() {
       filterOnlyCurrentMonth = !filterOnlyCurrentMonth;
       var btn = document.getElementById('btnFilterMonth');
@@ -1671,16 +1677,16 @@
         var result = await callBackend('busquedaAutomatica', { soloMesActual: filterOnlyCurrentMonth });
         if (mostrarCargador) hideLoading();
         if (result.error) { showToast(result.error, 'error'); return; }
-        
+
         allData = result.datos || [];
         procesarAlertasNuevosRadicados(allData);
-        
+
         if (currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista')) {
           var misServicios = getRoleFilteredData();
           if (cantidadRadicadosPrevios !== -1 && misServicios.length > cantidadRadicadosPrevios) {
             var ultimoRadicado = misServicios[misServicios.length - 1];
             enviarNotificacionMovil(
-              '¡Nuevo Servicio Asignado!', 
+              '¡Nuevo Servicio Asignado!',
               'Radicado: ' + ultimoRadicado.radicado + ' - ' + ultimoRadicado.tienda
             );
           }
@@ -1695,7 +1701,7 @@
         showToast(err.message, 'error');
       }
     }
-    
+
     function getRoleFilteredData() {
       if (currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista')) {
         return allData.filter(function(item) {
@@ -1704,11 +1710,11 @@
       }
       return allData;
     }
-    
+
     function updateStats() {
       var filtered = getRoleFilteredData();
       var totalMes = 0, abiertos = 0, sinAsignar = 0, enProceso = 0, requisicion = 0, cerrados = 0;
-      
+
       for (var i = 0; i < filtered.length; i++) {
         var item = filtered[i];
         if (item.radicado) {
@@ -1750,20 +1756,20 @@
       var pendientesSinReq = listaMat.filter(function(m) { return !m.enRequisicion; });
       return pendientesSinReq.length > 0;
     }
-    
+
     function renderTable() {
       var tbody = document.getElementById('tableBody');
       var filtered = getFilteredData();
       var isCoordinador = esCoordinadorWeb();
       var colSpanCount = isCoordinador ? 9 : 8;
-      
+
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="' + colSpanCount + '" style="text-align:center; padding:20px; color:var(--text-muted);">Sin registros</td></tr>';
         return;
       }
-      
+
       var html = '';
-      
+
       for (var i = 0; i < filtered.length; i++) {
         var item = filtered[i];
         var rad = escapeHtml(item.radicado);
@@ -1776,7 +1782,7 @@
 
         var rowClass = mostrarAlertaMaterial ? ' class="row-material-en-proceso"' : '';
         html += '<tr' + rowClass + '>';
-        html += '<td>' + item.fecha + '</td>';
+        html += '<td>' + escapeHtml(item.fecha) + '</td>';
         html += '<td>' + escapeHtml(item.tienda) + '</td>';
         html += '<td><div class="radicado-wrap"><strong>' + rad + '</strong>';
         if (mostrarAlertaMaterial) {
@@ -1789,11 +1795,11 @@
         html += '<td class="area-equipo-cell" title="' + areaVal + '">' + areaVal + '</td>';
         html += '<td class="area-equipo-cell" title="' + equipoVal + '">' + equipoVal + '</td>';
         html += '<td><span class="estado-badge ' + getEstadoClass(item.estado) + '">' + escapeHtml(item.estado) + '</span></td>';
-        
+
         if (isCoordinador) {
           html += '<td style="font-size:11px; color:var(--secondary)">' + escapeHtml(item.tecnico || '—') + '</td>';
         }
-        
+
         html += '<td><div class="acciones-cell">';
         html += '<button type="button" class="btn-action btn-tracking" title="Gestionar Radicado" onclick="abrirModalAcciones(' + item.fila + ',\'' + radJs + '\')">Acciones <i class="fas fa-ellipsis-v"></i></button>';
         html += '</div></td></tr>';
@@ -1903,7 +1909,7 @@
       if (accion === 'cerrar') return abrirModalCerrar(fila, rad);
       if (accion === 'reabrir') return reabrirRadicadoJS(fila, rad);
     }
-    
+
     function filterTableDebounced() {
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(async function() {
@@ -1912,7 +1918,7 @@
 
         if (filteredLocal.length === 0 && searchTerm.length >= 3) {
           try {
-            var res = await callBackend('buscarRadicadoGlobal', { término: searchTerm });
+            var res = await callBackend('buscarRadicadoGlobal', { "término": searchTerm });
             if (res && res.hallado && res.item) {
               var existe = allData.some(function(d) { return String(d.radicado) === String(res.item.radicado); });
               if (!existe) allData.push(res.item);
@@ -1932,21 +1938,23 @@
     function getFilteredData() {
       var filtered = getRoleFilteredData();
       var searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
-      
+
       if (currentFilter === 'abiertos') filtered = filtered.filter(function(i) { return i.estado !== 'CERRADO' && i.cierre !== 'CERRADO' && i.estado !== 'SERVICIO DUPLICADO'; });
       else if (currentFilter !== 'todos') filtered = filtered.filter(function(i) { return i.estado === currentFilter; });
-      
+
       if (searchTerm) {
         filtered = filtered.filter(function(i) {
           return String(i.radicado || '').toLowerCase().indexOf(searchTerm) !== -1 ||
                  String(i.tienda || '').toLowerCase().indexOf(searchTerm) !== -1 ||
                  String(i.area || '').toLowerCase().indexOf(searchTerm) !== -1 ||
-                 String(i.equipo || '').toLowerCase().indexOf(searchTerm) !== -1;
+                 String(i.equipo || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(i.servicio || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(i.tecnico || '').toLowerCase().indexOf(searchTerm) !== -1;
         });
       }
       return filtered;
     }
-    
+
     function getEstadoClass(e) {
       if (e === 'Sin asignar') return 'sin-asignar';
       if (e === 'En Proceso') return 'en-proceso';
@@ -1956,19 +1964,25 @@
       if (e === 'SERVICIO DUPLICADO') return 'duplicado';
       return 'sin-asignar';
     }
-    
+
     function escapeHtml(s) {
       return String(s || '')
         .replace(/&/g, '&')
         .replace(/</g, '<')
         .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/"/g, '"')
+        .replace(/'/g, ",");
     }
-    
+
     function filterByStatus(s, btnElem) {
       currentFilter = s;
       var tabs = document.querySelectorAll('.filter-tab:not(.month-toggle)');
-      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+        if (!btnElem && tabs[i].getAttribute('data-filter') === s) {
+          tabs[i].classList.add('active');
+        }
+      }
       if (btnElem) btnElem.classList.add('active');
       renderTable();
     }
@@ -1980,14 +1994,14 @@
       document.getElementById('resultsTecnico').style.display = 'none';
       document.getElementById('modalAsignar').classList.add('active');
     }
-    
+
     async function confirmarAsignacion() {
       var t = document.getElementById('inputTecnico').value.trim();
       if (!t) { showToast('Escriba o seleccione un técnico/dependencia', 'warning'); return; }
-        
+
       cerrarModal('modalAsignar');
       showLoading('Guardando Asignación y Sincronizando...');
-        
+
       try {
         var res = await callBackend('asignarRadicado', { fila: selectedFila, tecnico: t });
         hideLoading();
@@ -2048,7 +2062,7 @@
     async function confirmarCierre() {
       cerrarModal('modalCerrar');
       showLoading('Verificando radicado y sincronizando para Cerrar...');
-        
+
       try {
         var res = await callBackend('cerrarRadicado', { fila: selectedFila });
         hideLoading();
@@ -2083,7 +2097,7 @@
       selectedFila = f;
       selectedRadicado = r;
       var isCoordinador = esCoordinadorWeb();
-        
+
       document.getElementById('modalSeguimientoSubtitle').textContent = 'Radicado: ' + r;
       var estaCerrado = (item.cierre === 'CERRADO' || item.estado === 'SERVICIO DUPLICADO');
       var colorCierre = estaCerrado ? 'var(--success)' : 'var(--accent-dark)';
@@ -2151,7 +2165,7 @@
         }
       }
       info += '</div>';
-        
+
       document.getElementById('seguimientoInfo').innerHTML = info;
       document.getElementById('modalSeguimiento').classList.add('active');
     }
@@ -2275,7 +2289,6 @@
       }
     }
 
-    /* ─── BUSCADOR DISCRETO DE RADICADOS (ÚLTIMOS 6 MESES) EN MODAL INFORME ─── */
     function resetearBuscadorInforme(radicadoActual) {
       clearTimeout(debounceBuscadorInforme);
       seqBusquedaInforme++;
@@ -2488,11 +2501,11 @@
       }
 
       var listas = listasInformeCache || {};
-      poblarSelectInforme('infNegocioTienda', listas.negocios, item.tienda);
-      poblarSelectInforme('infSeccionEquipo', listas.seccionesAreas, '');
-      poblarSelectInforme('infArea', listas.seccionesAreas, item.area && item.area !== '—' ? item.area : '');
-      poblarSelectInforme('infEquipo', listas.equipos, item.equipo && item.equipo !== '—' ? item.equipo : '');
-      poblarSelectInforme('infCorreoDestino', listas.correos, '');
+      poblarSelectInforme('infNegocioTienda', listas.negocios || [], item.tienda || '');
+      poblarSelectInforme('infSeccionEquipo', listas.seccionesAreas || [], '');
+      poblarSelectInforme('infArea', listas.seccionesAreas || [], (item.area && item.area !== '—') ? item.area : '');
+      poblarSelectInforme('infEquipo', listas.equipos || [], (item.equipo && item.equipo !== '—') ? item.equipo : '');
+      poblarSelectInforme('infCorreoDestino', listas.correos || [], '');
 
       document.getElementById('modalInformeSubtitle').textContent = 'Radicado: ' + (radicado || '') + ' — Hoja ' + hojaAct;
       document.getElementById('infRadicado').value = radicado || '';
@@ -2501,29 +2514,24 @@
       inicializarInventarioInforme(item.materiales || '');
       document.getElementById('infEnviarCorreo').checked = false;
 
-      [1, 2, 3, 4].forEach(function(n) { limpiarSlotEvidencia(n); });
+      [1, 2, 3, 4].forEach(function(s) { limpiarSlotEvidencia(s); });
       activarSlotEvidencia(1);
 
       document.getElementById('modalInforme').classList.add('active');
     }
 
     function activarSlotEvidencia(slot) {
+      if (!esCoordinadorWeb()) return;
       slotEvidenciaActivo = slot;
-      document.querySelectorAll('.evidencia-box').forEach(function(box) {
-        var esActivo = Number(box.getAttribute('data-slot')) === Number(slot);
-        box.style.borderColor = esActivo ? 'var(--primary)' : 'var(--secondary)';
-        box.style.boxShadow = esActivo ? '0 0 0 2px rgba(211,6,23,0.15)' : 'none';
+      document.querySelectorAll('#gridEvidenciasInforme .evidencia-box').forEach(function(box) {
+        var isSel = Number(box.getAttribute('data-slot')) === Number(slot);
+        box.style.borderColor = isSel ? 'var(--primary)' : 'var(--secondary)';
+        box.style.boxShadow = isSel ? '0 0 0 2px rgba(211,6,23,0.15)' : 'none';
       });
     }
 
-    function handleArchivoSlot(slot, input) {
-      if (!input.files || !input.files[0]) return;
-      var reader = new FileReader();
-      reader.onload = function(ev) { setEvidenciaSlot(slot, ev.target.result); };
-      reader.readAsDataURL(input.files[0]);
-    }
-
-    function setEvidenciaSlot(slot, dataUrl) {
+    function setImagenEnSlot(slot, dataUrl) {
+      if (!esCoordinadorWeb()) return;
       evidenciasInforme[slot] = dataUrl;
       var img = document.getElementById('imgEvid' + slot);
       if (img) {
@@ -2539,201 +2547,120 @@
         img.src = "";
         img.style.display = 'none';
       }
-      var box = document.querySelector('.evidencia-box[data-slot="' + slot + '"] input[type="file"]');
-      if (box) box.value = "";
+      var box = document.querySelector('#gridEvidenciasInforme .evidencia-box[data-slot="' + slot + '"]');
+      if (box) {
+        var fileInp = box.querySelector('input[type="file"]');
+        if (fileInp) fileInp.value = '';
+      }
+    }
+
+    function handleArchivoSlot(slot, inputEl) {
+      if (!esCoordinadorWeb()) return;
+      var file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        setImagenEnSlot(slot, ev.target.result);
+      };
+      reader.readAsDataURL(file);
     }
 
     document.addEventListener('paste', function(e) {
-      var modalAbierto = document.getElementById('modalInforme').classList.contains('active');
-      if (!modalAbierto || !esCoordinadorWeb() || !e.clipboardData || !e.clipboardData.items) return;
+      if (!esCoordinadorWeb()) return;
+      var modalInf = document.getElementById('modalInforme');
+      if (!modalInf || !modalInf.classList.contains('active')) return;
 
-      for (var i = 0; i < e.clipboardData.items.length; i++) {
-        var item = e.clipboardData.items[i];
-        if (item.type && item.type.indexOf('image/') === 0) {
-          e.preventDefault();
-          var blob = item.getAsFile();
-          var reader = new FileReader();
-          reader.onload = function(ev) {
-            setEvidenciaSlot(slotEvidenciaActivo, ev.target.result);
-            showToast('Foto #' + slotEvidenciaActivo + ' pegada desde el portapapeles', 'success');
-          };
-          reader.readAsDataURL(blob);
-          break;
+      var items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf('image/') === 0) {
+          var blob = items[i].getAsFile();
+          if (blob) {
+            var reader = new FileReader();
+            var slotDestino = slotEvidenciaActivo || 1;
+            reader.onload = function(ev) {
+              setImagenEnSlot(slotDestino, ev.target.result);
+              showToast('Imagen pegada en Foto #' + slotDestino, 'success');
+            };
+            reader.readAsDataURL(blob);
+            e.preventDefault();
+            break;
+          }
         }
       }
     });
 
-    function comprimirImagenDataUrl(dataUrl, maxAncho, calidad) {
-      return new Promise(function(resolve) {
-        if (!dataUrl) { resolve(''); return; }
-        var img = new Image();
-        img.onload = function() {
-          var w = img.width;
-          var h = img.height;
-          if (w > maxAncho) {
-            h = Math.round(h * (maxAncho / w));
-            w = maxAncho;
-          }
-          var canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          var ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', calidad || 0.82));
-        };
-        img.onerror = function() { resolve(dataUrl); };
-        img.src = dataUrl;
-      });
-    }
-
-    function base64ToPdfBlob(base64Str) {
-      var cleanBase64 = String(base64Str || '').replace(/\s/g, '');
-      var byteCharacters = atob(cleanBase64);
-      var byteNumbers = new Array(byteCharacters.length);
-      for (var i = 0; i < byteCharacters.length; i++) {
-        byteNumbers[i] = byteCharacters.charCodeAt(i);
-      }
-      return new Blob([new Uint8Array(byteNumbers)], { type: 'application/pdf' });
-    }
-
-    async function mostrarPdfEnVisor(base64Str) {
-      var contenedor = document.getElementById('visorPdfPaginas');
-      if (!contenedor) return;
-
-      if (previewBlobUrlActual) {
-        URL.revokeObjectURL(previewBlobUrlActual);
-        previewBlobUrlActual = null;
-      }
-
-      if (!base64Str) {
-        contenedor.innerHTML = '<div style="color:#FCA5A5; font-size:12px; padding:16px;">No se recibió contenido PDF para mostrar.</div>';
-        return;
-      }
-
-      contenedor.innerHTML = '<div style="color:#F8FAFC; font-size:12px; padding:20px;"><i class="fas fa-spinner fa-spin"></i> Renderizando páginas del PDF...</div>';
-
-      try {
-        var cleanBase64 = String(base64Str).replace(/\s/g, '');
-        var raw = atob(cleanBase64);
-        var bytes = new Uint8Array(raw.length);
-        for (var i = 0; i < raw.length; i++) {
-          bytes[i] = raw.charCodeAt(i);
-        }
-
-        if (typeof pdfjsLib === 'undefined') {
-          contenedor.innerHTML = '<div style="color:#FDE68A; font-size:12px; padding:16px;">PDF.js no cargó. Usa <b>Abrir en Pestaña</b> o <b>Descargar en PC</b>.</div>';
-          return;
-        }
-
-        var pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
-        contenedor.innerHTML = '';
-
-        var anchoDisponible = Math.max(260, (contenedor.clientWidth || 740) - 32);
-
-        for (var numPag = 1; numPag <= pdfDoc.numPages; numPag++) {
-          var pagina = await pdfDoc.getPage(numPag);
-          var viewportBase = pagina.getViewport({ scale: 1 });
-          var escala = Math.min(2.0, anchoDisponible / viewportBase.width);
-          var viewport = pagina.getViewport({ scale: escala });
-
-          var canvas = document.createElement('canvas');
-          var ctx = canvas.getContext('2d');
-          canvas.width = Math.floor(viewport.width);
-          canvas.height = Math.floor(viewport.height);
-          canvas.style.width = Math.floor(viewport.width) + 'px';
-          canvas.style.maxWidth = '100%';
-          canvas.style.height = 'auto';
-          canvas.style.background = '#FFFFFF';
-          canvas.style.borderRadius = '4px';
-          canvas.style.boxShadow = '0 4px 12px rgba(0,0,0,0.25)';
-
-          contenedor.appendChild(canvas);
-          await pagina.render({ canvasContext: ctx, viewport: viewport }).promise;
-        }
-      } catch (err) {
-        console.error('Error renderizando PDF con PDF.js:', err);
-        contenedor.innerHTML = '<div style="color:#FCA5A5; font-size:12px; padding:16px;">No se pudo dibujar la vista previa (' + escapeHtml(err.message) + '). Usa <b>Abrir en Pestaña</b> o <b>Descargar en PC</b>.</div>';
-      }
-    }
-
-    function abrirPdfEnNuevaPestana() {
-      var base64 = ultimoPdfGenerado && ultimoPdfGenerado.pdfBase64;
-      if (!base64) {
-        showToast('No hay PDF disponible para abrir', 'warning');
-        return;
-      }
-      try {
-        var blob = base64ToPdfBlob(base64);
-        var url = URL.createObjectURL(blob);
-        window.open(url, '_blank', 'noopener');
-        setTimeout(function() { URL.revokeObjectURL(url); }, 15000);
-      } catch (e) {
-        showToast('Error al abrir en pestaña: ' + e.message, 'error');
-      }
-    }
-
-    async function recolectarPayloadInforme() {
-      var f1 = await comprimirImagenDataUrl(evidenciasInforme[1], 1100, 0.82);
-      var f2 = await comprimirImagenDataUrl(evidenciasInforme[2], 1100, 0.82);
-      var f3 = await comprimirImagenDataUrl(evidenciasInforme[3], 1100, 0.82);
-      var f4 = await comprimirImagenDataUrl(evidenciasInforme[4], 1100, 0.82);
+    function recolectarDatosFormularioInforme() {
       var itemsInv = obtenerItemsInventario();
+      var textoInv = itemsInv.map(function(it) {
+        return it.numero + '. ' + [it.repuesto, it.tipo, it.sistema, it.estado].filter(Boolean).join(' | ');
+      }).join('\n');
 
       return {
+        usuarioEmail: currentUser ? currentUser.email : '',
+        usuarioNombre: currentUser ? currentUser.nombre : '',
+        hojaInforme: obtenerHojaInformeActual(),
         radicado: document.getElementById('infRadicado').value.trim(),
         negocioTienda: document.getElementById('infNegocioTienda').value,
         seccionEquipo: document.getElementById('infSeccionEquipo').value,
         area: document.getElementById('infArea').value,
-        servicio: document.getElementById('infServicio').value.trim(),
         equipo: document.getElementById('infEquipo').value,
+        servicio: document.getElementById('infServicio').value.trim(),
         detalleRealizado: document.getElementById('infDetalleRealizado').value.trim(),
-        evidencia1Base64: f1,
-        evidencia2Base64: f2,
-        evidencia3Base64: f3,
-        evidencia4Base64: f4,
         itemsInventario: itemsInv,
+        inventarioRepuestos: textoInv,
         correoDestino: document.getElementById('infCorreoDestino').value,
         enviarCorreo: document.getElementById('infEnviarCorreo').checked,
-        usuarioNombre: currentUser ? currentUser.nombre : '',
-        usuarioEmail: currentUser ? currentUser.email : '',
-        hojaInforme: obtenerHojaInformeActual()
+        evidencia1Base64: evidenciasInforme[1] || '',
+        evidencia2Base64: evidenciasInforme[2] || '',
+        evidencia3Base64: evidenciasInforme[3] || '',
+        evidencia4Base64: evidenciasInforme[4] || ''
       };
     }
 
     async function previsualizarInformeAntesDeGenerar() {
       if (!esCoordinadorWeb()) {
-        showToast('Acceso restringido: solo el rol Coordinador puede generar informes.', 'warning');
+        showToast('Acceso restringido: Informe / Acta PDF es exclusivo para Coordinador.', 'warning');
+        return;
+      }
+      var datos = recolectarDatosFormularioInforme();
+      if (!datos.radicado) {
+        showToast('Falta el número de radicado.', 'warning');
         return;
       }
 
-      showLoading('Preparando vista previa del PDF...');
+      borradorInformePendiente = datos;
+      showLoading('Generando borrador del PDF para previsualización...');
+
       try {
-        var payload = await recolectarPayloadInforme();
-        borradorInformePendiente = payload;
-
-        cerrarModal('modalInforme');
-        var res = await callBackend('previsualizarBorradorInformeInspeccion', { datos: payload });
+        var res = await callBackend('previsualizarBorradorInformeInspeccion', { datos: datos });
         hideLoading();
-
         if (!res || !res.exito) {
-          showToast((res && res.mensaje) || 'No se pudo generar la vista previa', 'warning');
-          document.getElementById('modalInforme').classList.add('active');
+          showToast((res && res.mensaje) || 'No se pudo generar la previsualización.', 'error');
           return;
         }
 
-        ultimoPdfGenerado = res;
-        document.getElementById('previewPdfTitulo').textContent =
-          (res.pdfNombre || 'Borrador.pdf') + ' — Vista previa (aún no guardado en Drive ni enviado)';
-        document.getElementById('btnConfirmarGenerarPdf').style.display = 'inline-flex';
-        document.getElementById('btnVolverEditarPdf').style.display = 'inline-flex';
-        document.getElementById('enlaceDrivePdf').style.display = 'none';
+        ultimoPdfGenerado = {
+          pdfBase64: res.pdfBase64,
+          pdfNombre: res.pdfNombre || ('BORRADOR_' + datos.radicado + '.pdf'),
+          pdfUrl: ''
+        };
 
-        document.getElementById('modalPreviewPdf').classList.add('active');
+        document.getElementById('previewPdfTitulo').textContent =
+          (res.mensaje || 'Borrador listo para revisar') + ' — ' + ultimoPdfGenerado.pdfNombre;
+
+        var btnConfirmar = document.getElementById('btnConfirmarGenerarPdf');
+        var btnEditar = document.getElementById('btnVolverEditarPdf');
+        var enlaceDrive = document.getElementById('enlaceDrivePdf');
+        if (btnConfirmar) btnConfirmar.style.display = 'inline-flex';
+        if (btnEditar) btnEditar.style.display = 'inline-flex';
+        if (enlaceDrive) enlaceDrive.style.display = 'none';
+
         await mostrarPdfEnVisor(res.pdfBase64);
+        document.getElementById('modalPreviewPdf').classList.add('active');
       } catch (err) {
         hideLoading();
         showToast('Error al previsualizar: ' + err.message, 'error');
-        document.getElementById('modalInforme').classList.add('active');
       }
     }
 
@@ -2744,52 +2671,150 @@
 
     async function confirmarYGenerarPdfDefinitivo() {
       if (!esCoordinadorWeb()) {
-        showToast('Acceso restringido: solo el rol Coordinador puede generar informes.', 'warning');
+        showToast('Acceso restringido: Informe / Acta PDF es exclusivo para Coordinador.', 'warning');
+        return;
+      }
+      var datos = borradorInformePendiente || recolectarDatosFormularioInforme();
+      if (!datos.radicado) {
+        showToast('Falta el número de radicado.', 'warning');
         return;
       }
 
-      var payload = borradorInformePendiente || await recolectarPayloadInforme();
-      showLoading('Generando y guardando PDF definitivo...');
+      showLoading('Guardando en hoja, generando PDF final y enviando correo...');
 
       try {
-        var res = await callBackend('confirmarGuardarInformeInspeccion', { datos: payload });
+        var res = await callBackend('confirmarGuardarInformeInspeccion', { datos: datos });
         hideLoading();
+        if (res && res.exito) {
+          borradorInformePendiente = null;
+          cerrarModal('modalInforme');
+          showToast(res.mensaje, 'success');
 
-        if (!res || !res.exito) {
-          showToast((res && res.mensaje) || 'No se pudo generar el PDF', 'warning');
-          return;
+          ultimoPdfGenerado = {
+            pdfBase64: res.pdfBase64,
+            pdfNombre: res.pdfNombre || ('Informe_' + datos.radicado + '.pdf'),
+            pdfUrl: res.pdfUrl || ''
+          };
+
+          document.getElementById('previewPdfTitulo').textContent =
+            ultimoPdfGenerado.pdfNombre + (res.hojaUtilizada ? ' (Hoja ' + res.hojaUtilizada + ')' : '');
+
+          var btnConfirmar = document.getElementById('btnConfirmarGenerarPdf');
+          var btnEditar = document.getElementById('btnVolverEditarPdf');
+          var enlaceDrive = document.getElementById('enlaceDrivePdf');
+          if (btnConfirmar) btnConfirmar.style.display = 'none';
+          if (btnEditar) btnEditar.style.display = 'none';
+          if (enlaceDrive) {
+            if (res.pdfUrl) {
+              enlaceDrive.href = res.pdfUrl;
+              enlaceDrive.style.display = 'inline-flex';
+            } else {
+              enlaceDrive.style.display = 'none';
+            }
+          }
+
+          await mostrarPdfEnVisor(res.pdfBase64);
+          document.getElementById('modalPreviewPdf').classList.add('active');
+        } else {
+          showToast((res && res.mensaje) || 'No se pudo generar el PDF.', 'error');
         }
-
-        ultimoPdfGenerado = res;
-        borradorInformePendiente = null;
-        showToast(res.mensaje || 'PDF generado correctamente', 'success');
-
-        document.getElementById('previewPdfTitulo').textContent =
-          (res.pdfNombre || 'Informe.pdf') + ' — Guardado en Drive (' + (res.hojaUtilizada || obtenerHojaInformeActual()) + ')';
-        document.getElementById('btnConfirmarGenerarPdf').style.display = 'none';
-        document.getElementById('btnVolverEditarPdf').style.display = 'none';
-
-        var enlace = document.getElementById('enlaceDrivePdf');
-        if (res.pdfUrl) {
-          enlace.href = res.pdfUrl;
-          enlace.style.display = 'inline-flex';
-        }
-
-        document.getElementById('modalPreviewPdf').classList.add('active');
-        await mostrarPdfEnVisor(res.pdfBase64);
-        refrescarTrasAccionInmediata();
       } catch (err) {
         hideLoading();
         showToast('Error al generar PDF: ' + err.message, 'error');
       }
     }
 
-    function descargarPdfGenerado() {
-      if (!ultimoPdfGenerado || !ultimoPdfGenerado.pdfBase64) {
-        showToast('No hay PDF disponible para descargar', 'warning');
+    function base64ToBlobPdf(base64Str) {
+      var byteCharacters = atob(base64Str);
+      var byteNumbers = new Array(byteCharacters.length);
+      for (var i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      var byteArray = new Uint8Array(byteNumbers);
+      return new Blob([byteArray], { type: 'application/pdf' });
+    }
+
+    async function mostrarPdfEnVisor(base64Str) {
+      var contenedor = document.getElementById('visorPdfPaginas');
+      if (!contenedor) return;
+
+      contenedor.innerHTML = '<div style="color:#E2E8F0; font-size:12px; padding:20px;">Renderizando páginas del PDF...</div>';
+
+      if (!base64Str) {
+        contenedor.innerHTML = '<div style="color:#FCA5A5; font-size:12px; padding:20px;">No se recibió contenido PDF.</div>';
         return;
       }
-      var blob = base64ToPdfBlob(ultimoPdfGenerado.pdfBase64);
+
+      if (typeof pdfjsLib !== 'undefined') {
+        try {
+          var binary = atob(base64Str);
+          var len = binary.length;
+          var bytes = new Uint8Array(len);
+          for (var i = 0; i < len; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+
+          var loadingTask = pdfjsLib.getDocument({ data: bytes });
+          var pdfDoc = await loadingTask.promise;
+          contenedor.innerHTML = '';
+
+          var anchoDisponible = Math.max(260, (contenedor.clientWidth || 720) - 32);
+
+          for (var pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+            var page = await pdfDoc.getPage(pageNum);
+            var viewportBase = page.getViewport({ scale: 1.0 });
+            var escala = Math.min(2.0, Math.max(0.8, anchoDisponible / viewportBase.width));
+            var viewport = page.getViewport({ scale: escala });
+
+            var pageWrapper = document.createElement('div');
+            pageWrapper.style.cssText = 'background:#FFFFFF; padding:6px; border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,0.25); max-width:100%;';
+
+            var etiqueta = document.createElement('div');
+            etiqueta.style.cssText = 'font-size:10px; font-weight:700; color:#64748B; margin-bottom:4px; text-align:right;';
+            etiqueta.textContent = 'Página ' + pageNum + ' de ' + pdfDoc.numPages;
+
+            var canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            canvas.style.cssText = 'display:block; max-width:100%; height:auto;';
+
+            var ctx = canvas.getContext('2d');
+            pageWrapper.appendChild(etiqueta);
+            pageWrapper.appendChild(canvas);
+            contenedor.appendChild(pageWrapper);
+
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          }
+          return;
+        } catch (pdfErr) {
+          console.warn('Fallo renderizando con pdf.js, usando respaldo de objeto/iframe:', pdfErr);
+        }
+      }
+
+      var blob = base64ToBlobPdf(base64Str);
+      var url = URL.createObjectURL(blob);
+      contenedor.innerHTML =
+        '<object data="' + url + '#view=FitH" type="application/pdf" style="width:100%; height:420px; border:none; background:#fff; border-radius:6px;">' +
+          '<iframe src="' + url + '#view=FitH" style="width:100%; height:420px; border:none; background:#fff; border-radius:6px;"></iframe>' +
+        '</object>';
+    }
+
+    function abrirPdfEnNuevaPestana() {
+      if (!ultimoPdfGenerado || !ultimoPdfGenerado.pdfBase64) {
+        showToast('No hay PDF disponible para abrir.', 'warning');
+        return;
+      }
+      var blob = base64ToBlobPdf(ultimoPdfGenerado.pdfBase64);
+      var url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+
+    function descargarPdfGenerado() {
+      if (!ultimoPdfGenerado || !ultimoPdfGenerado.pdfBase64) {
+        showToast('No hay PDF disponible para descargar.', 'warning');
+        return;
+      }
+      var blob = base64ToBlobPdf(ultimoPdfGenerado.pdfBase64);
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -2797,32 +2822,38 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
     }
-    
+
     function cerrarModal(id) {
+      var modalEl = document.getElementById(id);
+      if (modalEl) modalEl.classList.remove('active');
       if (id === 'modalInforme') {
         clearTimeout(debounceBuscadorInforme);
         seqBusquedaInforme++;
         var listaInf = document.getElementById('resultadosBuscadorInforme');
         if (listaInf) listaInf.style.display = 'none';
       }
-      if (id === 'modalPreviewPdf' && previewBlobUrlActual) {
-        URL.revokeObjectURL(previewBlobUrlActual);
-        previewBlobUrlActual = null;
-      }
-      document.getElementById(id).classList.remove('active');
     }
-    function showLoading(t) { document.getElementById('loadingText').textContent = t; document.getElementById('loadingOverlay').classList.add('active'); }
+    function showLoading(t) { document.getElementById('loadingText').textContent = t || 'Cargando...'; document.getElementById('loadingOverlay').classList.add('active'); }
     function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active'); }
     
-    function showToast(msg, type) {
+    function showToast(m, type = 'info') {
       var c = document.getElementById('toastContainer');
       var t = document.createElement('div');
-      t.className = 'toast toast-' + (type || 'info');
-      t.innerHTML = '<span>' + escapeHtml(msg) + '</span>';
+      t.className = 'toast toast-' + type;
+      
+      var icon = 'fa-info-circle';
+      if (type === 'success') icon = 'fa-check-circle';
+      if (type === 'warning') icon = 'fa-exclamation-triangle';
+      if (type === 'error') icon = 'fa-times-circle';
+      
+      t.innerHTML = '<i class="fas ' + icon + '"></i> <span>' + escapeHtml(m) + '</span>';
       c.appendChild(t);
-      setTimeout(function() { t.style.opacity = '0'; setTimeout(function() { t.remove(); }, 300); }, 3500);
+      setTimeout(function() { 
+        t.style.opacity = '0'; 
+        setTimeout(function() { t.remove(); }, 300); 
+      }, 3500);
     }
   </script>
 </body>
