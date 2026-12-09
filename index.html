@@ -1098,7 +1098,7 @@
 
     var radicadosConocidos = new Set();
     var cargaInicialCompleta = false;
-    var intervaloSincroActual = 5000;
+    var intervaloSincroActual = 3000;
     var erroresSincroConsecutivos = 0;
     var sincronizandoEnCurso = false;
 
@@ -1643,114 +1643,13 @@
 
     document.addEventListener('visibilitychange', function() {
       if (!document.hidden && currentUser) {
-        programarSiguientePoll(150);
+        programarSiguientePoll(350);
       }
     });
 
     function refrescarTrasAccionInmediata() {
       ultimoTimestampConocido = new Date().getTime();
       refreshData(false);
-    }
-
-    function buscarItemPorRadicadoOFila_(radicado, fila) {
-      return allData.find(function(d) {
-        if (radicado && String(d.radicado) === String(radicado)) return true;
-        if (fila && Number(d.fila) === Number(fila)) return true;
-        return false;
-      });
-    }
-
-    function aplicarCambioOptimistaLocal_(tipo, payload) {
-      var p = payload || {};
-      var item = buscarItemPorRadicadoOFila_(p.radicado, p.fila);
-      if (!item) return;
-
-      if (tipo === 'asignar') {
-        var nombre = String(p.tecnico || '').trim();
-        var upper = nombre.toUpperCase();
-        item.tecnico = nombre;
-
-        if (upper === 'REPROGRAMACION DE SERVICIO (POR PRESUPUESTO)' || upper === 'REPROGRAMACION DE MATERIAL (POR PRESUPUESTO)') {
-          item.estado = 'CERRADO';
-          item.cierre = 'CERRADO';
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-        } else if (upper === 'SERVICIO DUPLICADO') {
-          item.tecnico = 'SERVICIO DUPLICADO';
-          item.estado = 'CERRADO';
-          item.cierre = 'CERRADO';
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-        } else if (dependenciasEspecialesLista.indexOf(nombre) !== -1) {
-          item.estado = 'Otra dependencia';
-          item.cierre = 'CERRADO';
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-        } else {
-          var hayReq = Array.isArray(item.materialesDetalle) && item.materialesDetalle.some(function(m) { return m.enRequisicion; });
-          item.estado = (item.estado === 'Requisición de materiales' || hayReq) ? 'Requisición de materiales' : 'En Proceso';
-          if (String(item.cierre || '').toUpperCase() === 'CERRADO') {
-            item.cierre = 'PENDIENTE';
-            item.fechaCierre = '';
-          }
-          item.tieneMaterialEnProcesoSinRequisicion = esRadicadoEnProcesoConMaterialSinReq(item);
-        }
-      } else if (tipo === 'proveedor') {
-        var prov = String(p.proveedor || '').trim();
-        var esDup = prov.toUpperCase() === 'SERVICIO DUPLICADO';
-        if (esDup) {
-          item.tecnico = 'SERVICIO DUPLICADO';
-          item.estado = 'CERRADO';
-          item.cierre = 'CERRADO';
-          item.materialesDetalle = [];
-          item.tieneMaterialAsignado = false;
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-          item.cantidadMateriales = 0;
-        } else {
-          item.estado = 'Requisición de materiales';
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-          if (Array.isArray(item.materialesDetalle)) {
-            item.materialesDetalle = item.materialesDetalle.map(function(m) {
-              return Object.assign({}, m, { proveedor: prov, estado: 'Requisición', enRequisicion: true });
-            });
-          }
-        }
-      } else if (tipo === 'cerrar') {
-        item.estado = 'CERRADO';
-        item.cierre = 'CERRADO';
-        item.tieneMaterialEnProcesoSinRequisicion = false;
-      } else if (tipo === 'reabrir') {
-        var tieneTec = item.tecnico && item.tecnico !== '—';
-        var hayReqAbierta = Array.isArray(item.materialesDetalle) && item.materialesDetalle.some(function(m) { return m.enRequisicion; });
-        item.estado = hayReqAbierta ? 'Requisición de materiales' : (tieneTec ? 'En Proceso' : 'Sin asignar');
-        item.cierre = 'PENDIENTE';
-        item.fechaCierre = '';
-        item.tieneMaterialEnProcesoSinRequisicion = esRadicadoEnProcesoConMaterialSinReq(item);
-      } else if (tipo === 'cerrarMaterial') {
-        if (p.cerrarServicioCompleto) {
-          item.estado = 'CERRADO';
-          item.cierre = 'CERRADO';
-          item.materialesDetalle = [];
-          item.tieneMaterialAsignado = false;
-          item.tieneMaterialEnProcesoSinRequisicion = false;
-          item.cantidadMateriales = 0;
-        } else if (Array.isArray(item.materialesDetalle)) {
-          if (Number(p.filaMaterial) > 0) {
-            item.materialesDetalle = item.materialesDetalle.filter(function(m) {
-              return Number(m.fila) !== Number(p.filaMaterial);
-            });
-          } else {
-            item.materialesDetalle = [];
-          }
-          item.cantidadMateriales = item.materialesDetalle.length;
-          item.tieneMaterialAsignado = item.materialesDetalle.length > 0;
-          var sigueReq = item.materialesDetalle.some(function(m) { return m.enRequisicion; });
-          if (String(item.estado || '').toUpperCase() !== 'CERRADO') {
-            item.estado = sigueReq ? 'Requisición de materiales' : 'En Proceso';
-          }
-          item.tieneMaterialEnProcesoSinRequisicion = esRadicadoEnProcesoConMaterialSinReq(item);
-        }
-      }
-
-      updateStats();
-      renderTable();
     }
     
     function toggleMonthFilter() {
@@ -1844,12 +1743,12 @@
       ) {
         return false;
       }
+      if (typeof item.tieneMaterialEnProcesoSinRequisicion === 'boolean') {
+        return item.tieneMaterialEnProcesoSinRequisicion;
+      }
       var listaMat = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
       var pendientesSinReq = listaMat.filter(function(m) { return !m.enRequisicion; });
-      if (listaMat.length > 0 || typeof item.tieneMaterialEnProcesoSinRequisicion === 'boolean') {
-        return pendientesSinReq.length > 0;
-      }
-      return false;
+      return pendientesSinReq.length > 0;
     }
     
     function renderTable() {
@@ -1903,14 +1802,14 @@
     }
 
     function abrirModalAcciones(fila, radicado) {
-      var item = buscarItemPorRadicadoOFila_(radicado, fila);
+      var item = allData.find(function(d) { return String(d.radicado) === String(radicado); });
       if (!item) {
         showToast('No se encontró la información del radicado', 'warning');
         return;
       }
 
-      selectedFila = item.fila || fila;
-      selectedRadicado = item.radicado || radicado;
+      selectedFila = fila;
+      selectedRadicado = radicado;
 
       var isCoordinador = esCoordinadorWeb();
       var isTecnicoOContratista = currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista');
@@ -2027,7 +1926,7 @@
         } else {
           renderTable();
         }
-      }, 250);
+      }, 300);
     }
 
     function getFilteredData() {
@@ -2085,16 +1984,12 @@
     async function confirmarAsignacion() {
       var t = document.getElementById('inputTecnico').value.trim();
       if (!t) { showToast('Escriba o seleccione un técnico/dependencia', 'warning'); return; }
-
-      var filaObjetivo = selectedFila;
-      var radObjetivo = selectedRadicado;
-
+        
       cerrarModal('modalAsignar');
-      aplicarCambioOptimistaLocal_('asignar', { fila: filaObjetivo, radicado: radObjetivo, tecnico: t });
       showLoading('Guardando Asignación y Sincronizando...');
         
       try {
-        var res = await callBackend('asignarRadicado', { fila: filaObjetivo, tecnico: t });
+        var res = await callBackend('asignarRadicado', { fila: selectedFila, tecnico: t });
         hideLoading();
         showToast(res.mensaje, res.exito ? 'success' : 'warning');
         refrescarTrasAccionInmediata();
@@ -2110,7 +2005,7 @@
         showToast('Acceso restringido al rol Coordinador.', 'warning');
         return;
       }
-      var item = buscarItemPorRadicadoOFila_(r, f);
+      var item = allData.find(function(d) { return String(d.radicado) === String(r); });
       selectedFila = f; selectedRadicado = r;
 
       var sub = 'Radicado: ' + r;
@@ -2129,15 +2024,11 @@
       var p = document.getElementById('inputProveedor').value.trim();
       if (!p) { showToast('Escriba o seleccione un proveedor', 'warning'); return; }
 
-      var radObjetivo = selectedRadicado;
-      var filaObjetivo = selectedFila;
-
       cerrarModal('modalProveedor');
-      aplicarCambioOptimistaLocal_('proveedor', { fila: filaObjetivo, radicado: radObjetivo, proveedor: p });
       showLoading('Asignando proveedor y pasando a Requisición...');
 
       try {
-        var res = await callBackend('asignarProveedorRadicado', { radicado: radObjetivo, proveedor: p });
+        var res = await callBackend('asignarProveedorRadicado', { radicado: selectedRadicado, proveedor: p });
         hideLoading();
         showToast(res.mensaje, res.exito ? 'success' : 'warning');
         refrescarTrasAccionInmediata();
@@ -2155,15 +2046,26 @@
     }
 
     async function confirmarCierre() {
-      var filaObjetivo = selectedFila;
-      var radObjetivo = selectedRadicado;
-
       cerrarModal('modalCerrar');
-      aplicarCambioOptimistaLocal_('cerrar', { fila: filaObjetivo, radicado: radObjetivo });
       showLoading('Verificando radicado y sincronizando para Cerrar...');
         
       try {
-        var res = await callBackend('cerrarRadicado', { fila: filaObjetivo });
+        var res = await callBackend('cerrarRadicado', { fila: selectedFila });
+        hideLoading();
+        showToast(res.mensaje, res.exito ? 'success' : 'warning');
+        refrescarTrasAccionInmediata();
+      } catch (err) {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    function cerrarRadicadoCoordinador(f, r) { abrirModalCerrar(f, r); }
+
+    async function reabrirRadicadoJS(f, r) {
+      showLoading('Reabriendo radicado...');
+      try {
+        var res = await callBackend('reabrirRadicado', { fila: f });
         hideLoading();
         showToast(res.mensaje, res.exito ? 'success' : 'warning');
         refrescarTrasAccionInmediata();
@@ -2174,25 +2076,8 @@
       }
     }
 
-    function cerrarRadicadoCoordinador(f, r) { abrirModalCerrar(f, r); }
-
-    async function reabrirRadicadoJS(f, r) {
-      aplicarCambioOptimistaLocal_('reabrir', { fila: f, radicado: r });
-      showLoading('Reabriendo radicado...');
-      try {
-        var res = await callBackend('reabrirRadicado', { fila: f });
-        hideLoading();
-        showToast(res.mensaje, res.exito ? 'success' : 'warning');
-        refrescarTrasAccionInmediata();
-      } catch (err) {
-        hideLoading();
-        showToast('Error al reabrir radicado: ' + err.message, 'error');
-        refrescarTrasAccionInmediata();
-      }
-    }
-
     function abrirModalSeguimiento(f, r) {
-      var item = buscarItemPorRadicadoOFila_(r, f);
+      var item = allData.find(function(i) { return String(i.radicado) === String(r); });
       if (!item) return;
 
       selectedFila = f;
@@ -2279,11 +2164,6 @@
       if (!confirm(textoConfirmacion)) return;
 
       cerrarModal('modalSeguimiento');
-      aplicarCambioOptimistaLocal_('cerrarMaterial', {
-        radicado: radicado,
-        filaMaterial: filaMaterial || 0,
-        cerrarServicioCompleto: Boolean(cerrarServicioCompleto)
-      });
       showLoading(cerrarServicioCompleto ? 'Cerrando radicado...' : 'Cerrando material seleccionado...');
 
       try {
@@ -2298,7 +2178,6 @@
       } catch (err) {
         hideLoading();
         showToast('Error: ' + err.message, 'error');
-        refrescarTrasAccionInmediata();
       }
     }
 
