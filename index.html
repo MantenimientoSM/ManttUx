@@ -914,7 +914,7 @@
     </div>
   </div>
   
-  <!-- MODAL SEGUIMIENTO Y DETALLE DEL SERVICIO -->
+  <!-- MODAL SEGUIMIENTO Y DETALLE DEL SERVICIO (TRANSLÚCIDO) -->
   <div class="modal-overlay" id="modalSeguimiento">
     <div class="modal modal-frosted-rgba">
       <h2><i class="fas fa-clipboard-list" style="color:var(--secondary)"></i> ManttUx Seguimiento</h2>
@@ -1962,7 +1962,8 @@
         .replace(/&/g, '&')
         .replace(/</g, '<')
         .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
     
     function filterByStatus(s, btnElem) {
@@ -2181,6 +2182,20 @@
       }
     }
 
+    function tieneMaterialSincronizadoEnItem(item) {
+      if (!item) return false;
+      var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
+      if (listaMateriales.length > 0) return true;
+      if (Number(item.cantidadMateriales || 0) > 0) return true;
+
+      var textoMat = String(item.materiales || '').trim();
+      if (!textoMat) return false;
+      if (/sin solicitudes de materiales/i.test(textoMat)) return false;
+      if (/sin materiales pendientes en requisici[oó]n/i.test(textoMat)) return false;
+      if (/^sin materiales/i.test(textoMat)) return false;
+      return true;
+    }
+
     function copiarDetalleSeguimiento() {
       var item = allData.find(function(i) { return String(i.radicado) === String(selectedRadicado); });
       if (!item) {
@@ -2189,24 +2204,46 @@
       }
 
       var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
-      var materialesFormateados = 'Sin materiales pendientes en requisición';
+      var tieneMaterial = tieneMaterialSincronizadoEnItem(item);
 
-      if (listaMateriales.length > 0) {
-        materialesFormateados = listaMateriales.map(function(m) {
-          return '  - ' + m.material + ' [Prov: ' + m.proveedor + ' | Sol: ' + m.fechaDia + ' | Estado: ' + m.estado + ']';
-        }).join('\n');
+      var lineas = [
+        '*SEGUIMIENTO RADICADO PIMO*',
+        '• *Radicado:* ' + (item.radicado || '—'),
+        '• *Fecha de Servicio:* ' + (item.fecha || '—'),
+        '• *Tienda:* ' + (item.tienda || '—')
+      ];
+
+      if (item.area) {
+        lineas.push('• *Área:* ' + item.area);
+      }
+      if (item.equipo) {
+        lineas.push('• *Equipo:* ' + item.equipo);
       }
 
-      var resumen = '*SEGUIMIENTO RADICADO PIMO*' + '\n' +
-        '• *Radicado:* ' + (item.radicado || '—') + '\n' +
-        '• *Fecha de Servicio:* ' + (item.fecha || '—') + '\n' +
-        '• *Tienda:* ' + (item.tienda || '—') + '\n' +
-        '• *Área:* ' + (item.area || '—') + '\n' +
-        '• *Equipo:* ' + (item.equipo || '—') + '\n' +
-        '• *Descripción del Servicio:* ' + (item.servicio || '—') + '\n' +
-        '• *Técnico / Contratista:* ' + (item.tecnico || '—') + '\n' +
-        '• *Estado del radicado:* ' + (item.estado || '—') + '\n' +
-        '• *Materiales Abiertos / Requisición:*\n' + materialesFormateados;
+      lineas.push('• *Descripción del Servicio:* ' + (item.servicio || '—'));
+      lineas.push('• *Técnico / Contratista:* ' + (item.tecnico || '—'));
+      lineas.push('• *Estado del radicado:* ' + (item.estado || '—'));
+
+      if (tieneMaterial) {
+        var materialesFormateados = '';
+        if (listaMateriales.length > 0) {
+          materialesFormateados = listaMateriales.map(function(m) {
+            var fechaSol = m.fechaDia || m.fechaStr || '';
+            var tramoFecha = fechaSol ? (' | Sol: ' + fechaSol) : '';
+            return '  - ' + m.material + ' [Prov: ' + (m.proveedor || '—') + tramoFecha + ' | Estado: ' + (m.estado || '—') + ']';
+          }).join('\n');
+        } else {
+          var listaMat = String(item.materiales || '').trim().split(/[/|]/);
+          materialesFormateados = listaMat.map(function(m) {
+            return '  - ' + m.trim();
+          }).join('\n');
+        }
+
+        lineas.push('• *Descripción del Material:*');
+        lineas.push(materialesFormateados);
+      }
+
+      var resumen = lineas.join('\n');
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(resumen).then(function() {
