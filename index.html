@@ -448,6 +448,30 @@
       box-shadow: 0 6px 14px rgba(211, 6, 23, 0.28);
     }
 
+    .btn-panel-transporte {
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+      color: #FFFFFF;
+      border: 1px solid var(--secondary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 80, 160, 0.2);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-panel-transporte:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 80, 160, 0.28);
+    }
+
     .filter-row {
       display: flex;
       gap: 6px;
@@ -611,7 +635,7 @@
     }
 
     /* =========================================================================
-       6. MODALES, GLASSMORPHISM, AUTOCOMPLETADO Y BUSCADOR DE INFORME
+       6. MODALES, GLASSMORPHISM, AUTOCOMPLETADO Y VISOR DE FORMULARIO
        ========================================================================= */
     .modal-overlay {
       position: fixed;
@@ -752,6 +776,43 @@
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
+    }
+
+    .form-ref-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .form-ref-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+
+    .form-iframe-wrap {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #E2E8F0;
+    }
+
+    .form-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .modal.modal-glass {
@@ -917,7 +978,9 @@
 
     @media (max-width: 640px) {
       .inv-item-row { grid-template-columns: 44px 1fr 1fr !important; }
-      .btn-panel-informe span.informe-label-text { display: none; }
+      .btn-panel-informe span.informe-label-text,
+      .btn-panel-transporte span.transporte-label-text { display: none; }
+      .form-iframe-wrap { height: 420px; }
     }
 
     .autocomplete-results {
@@ -1139,6 +1202,10 @@
             <i class="fas fa-search"></i>
             <input type="text" id="searchInput" placeholder="Buscar radicado, tienda, área o equipo..." oninput="filterTableDebounced()">
           </div>
+          <button type="button" class="btn-panel-transporte" id="btnAbrirFormularioTransporte" style="display:none;" title="Relación de transporte de los técnicos" onclick="abrirModalFormularioTransporte()">
+            <i class="fas fa-bus"></i>
+            <span class="transporte-label-text">Transporte</span>
+          </button>
           <button type="button" class="btn-panel-informe" id="btnPanelInformePDF" style="display:none;" title="Abrir Informe / Acta PDF" onclick="abrirModalInformeDesdePanel()">
             <i class="fas fa-file-pdf"></i>
             <span class="informe-label-text">Informe / Acta PDF</span>
@@ -1251,6 +1318,42 @@
       <div class="modal-actions">
         <button class="btn-action btn-copy" style="flex:1; padding:12px; font-size:13px;" onclick="copiarDetalleSeguimiento()"><i class="fas fa-copy"></i> Copiar Resumen</button>
         <button class="btn-modal-cancel" style="flex:1;" onclick="cerrarModal('modalSeguimiento')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL RELACIÓN DE TRANSPORTE DE LOS TÉCNICOS (SOLO USUARIOS INTERNOS)
+       ======================================================================= -->
+  <div class="modal-overlay" id="modalFormularioTransporte" onclick="if(event.target === this) cerrarModal('modalFormularioTransporte')">
+    <div class="modal modal-frosted-rgba" style="max-width: 820px;">
+      <div class="modal-glass-header">
+        <h2><i class="fas fa-bus" style="color:var(--secondary)"></i> Relación de transporte de los técnicos</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalFormularioTransporte')"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-subtitle" id="modalFormularioTransporteSubtitle">Formulario interno dentro de ManttUx</p>
+
+      <div class="form-ref-box" id="barraReferenciaTransporte">
+        <div class="form-ref-items">
+          <span><b>Negocio/Tienda:</b> <span id="refTransTienda">—</span></span>
+          <span><b>Radicado:</b> <span id="refTransRadicado">—</span></span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-action btn-copy" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0;" onclick="copiarDescripcionTrasladoTransporte()">
+            <i class="fas fa-copy"></i> Copiar Radicado / Traslado
+          </button>
+          <a id="enlaceExternoTransporte" href="#" target="_blank" rel="noopener" class="btn-action btn-tracking" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0; text-decoration:none;">
+            <i class="fas fa-up-right-from-square"></i> Pestaña Nueva
+          </a>
+        </div>
+      </div>
+
+      <div class="form-iframe-wrap">
+        <iframe id="iframeFormularioTransporte" src="about:blank" title="Relación de transporte de los técnicos" loading="lazy"></iframe>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalFormularioTransporte')">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1417,6 +1520,7 @@
        1. CONFIGURACIÓN Y ESTADO GLOBAL
        ========================================================================= */
     var BACKEND_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
+    var FORMULARIO_TRANSPORTE_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=9cynCCUkQUmivRsNNXEKmHDY7fSEQcJIhMLRmDMlFuJUREVaUkJPRkNXMDVTSFZQUkpYWllDQUhERCQlQCN0PWcu";
 
     var currentUser = null;
     var allData = [];
@@ -1469,7 +1573,7 @@
     ];
 
     /* =========================================================================
-       2. COMUNICACIÓN CON BACKEND Y UTILIDADES GENERALES
+       2. COMUNICACIÓN CON BACKEND, ACCESO INTERNO Y UTILIDADES GENERALES
        ========================================================================= */
     async function callBackend(action, params = {}) {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -1502,6 +1606,84 @@
           throw new Error("Error de conexión con el servidor: " + error.message);
         }
       }
+    }
+
+    function normalizarTextoUsuario(valor) {
+      return String(valor || '')
+        .toLowerCase()
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\./g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    /**
+     * Valida si el usuario activo pertenece al personal interno de la compañía.
+     * Excluye explícitamente al técnico externo TEC. MIGUEL GUZMÁN y a contratistas.
+     */
+    function esUsuarioInternoAutorizado() {
+      if (!currentUser || !currentUser.rol) return false;
+
+      var rol = normalizarTextoUsuario(currentUser.rol);
+      if (rol === 'coordinador') return true;
+      if (rol !== 'tecnico') return false;
+
+      var nombreNorm = normalizarTextoUsuario(currentUser.nombre);
+      var emailNorm = normalizarTextoUsuario(currentUser.email || currentUser.usuarioEmail || currentUser.correo);
+
+      var esTecnicoExternoMiguelGuzman =
+        nombreNorm === 'tec miguel guzman' ||
+        nombreNorm.indexOf('miguel guzman') !== -1 ||
+        emailNorm.indexOf('miguelguzman') !== -1 ||
+        emailNorm.indexOf('miguel.guzman') !== -1;
+
+      return !esTecnicoExternoMiguelGuzman;
+    }
+
+    function actualizarVisibilidadFormularioTransporte() {
+      var btnTrans = document.getElementById('btnAbrirFormularioTransporte');
+      if (btnTrans) {
+        btnTrans.style.display = esUsuarioInternoAutorizado() ? 'inline-flex' : 'none';
+      }
+    }
+
+    function abrirModalFormularioTransporte(itemPreseleccionado) {
+      if (!esUsuarioInternoAutorizado()) {
+        showToast('Formulario disponible únicamente para personal interno de la compañía.', 'warning');
+        return;
+      }
+
+      var baseItem = itemPreseleccionado || allData.find(function(d) {
+        return selectedRadicado && String(d.radicado) === String(selectedRadicado);
+      }) || {};
+
+      var radStr = baseItem.radicado || (selectedRadicado || '—');
+      var tiendaStr = baseItem.tienda || '—';
+
+      document.getElementById('modalFormularioTransporteSubtitle').textContent =
+        'Usuario interno: ' + (currentUser && currentUser.nombre ? currentUser.nombre : '');
+      document.getElementById('refTransTienda').textContent = tiendaStr;
+      document.getElementById('refTransRadicado').textContent = radStr;
+
+      var enlaceExterno = document.getElementById('enlaceExternoTransporte');
+      if (enlaceExterno) {
+        enlaceExterno.href = FORMULARIO_TRANSPORTE_URL;
+      }
+
+      var iframe = document.getElementById('iframeFormularioTransporte');
+      if (iframe && iframe.src !== FORMULARIO_TRANSPORTE_URL) {
+        iframe.src = FORMULARIO_TRANSPORTE_URL;
+      }
+
+      document.getElementById('modalFormularioTransporte').classList.add('active');
+    }
+
+    function copiarDescripcionTrasladoTransporte() {
+      var radStr = document.getElementById('refTransRadicado').textContent.trim();
+      var tiendaStr = document.getElementById('refTransTienda').textContent.trim();
+      var texto = 'Radicado: ' + radStr + (tiendaStr && tiendaStr !== '—' ? (' - ' + tiendaStr) : '');
+      copiarTextoFallback(texto);
     }
 
     function esCoordinadorWeb() {
@@ -1639,6 +1821,10 @@
       cargaInicialCompleta = false;
       var btnInf = document.getElementById('btnPanelInformePDF');
       if (btnInf) btnInf.style.display = 'none';
+      var btnTrans = document.getElementById('btnAbrirFormularioTransporte');
+      if (btnTrans) btnTrans.style.display = 'none';
+      var iframe = document.getElementById('iframeFormularioTransporte');
+      if (iframe) iframe.src = 'about:blank';
       document.body.style.overflowY = 'hidden';
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('loginSection').style.display = 'flex';
@@ -1665,6 +1851,8 @@
       if (btnInfPanel) {
         btnInfPanel.style.display = isCoordinador ? 'inline-flex' : 'none';
       }
+
+      actualizarVisibilidadFormularioTransporte();
 
       if (isCoordinador) {
         document.getElementById('colTecnico').style.display = 'table-cell';
@@ -2165,6 +2353,7 @@
       selectedRadicado = radicado;
 
       var isCoordinador = esCoordinadorWeb();
+      var isUsuarioInterno = esUsuarioInternoAutorizado();
       var isTecnicoOContratista = currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista');
       var tieneMaterialesActivos = Boolean(item.tieneMaterialAsignado || (Array.isArray(item.materialesDetalle) && item.materialesDetalle.length > 0));
       var esRequisicion = (item.estado === 'Requisición de materiales') || tieneMaterialesActivos;
@@ -2238,6 +2427,14 @@
             '<i class="fas fa-box-open"></i>' +
             '<span>Ver Servicio</span>' +
           '</button>';
+
+        if (isUsuarioInterno) {
+          tiles +=
+            '<button type="button" class="action-tile tile-tracking" onclick="ejecutarAccionDesdeModal(\'transporte\')">' +
+              '<i class="fas fa-bus"></i>' +
+              '<span>Transporte</span>' +
+            '</button>';
+        }
       }
 
       document.getElementById('modalAccionesGrid').innerHTML = tiles;
@@ -2255,6 +2452,10 @@
       if (accion === 'informe') return abrirModalInforme(fila, rad);
       if (accion === 'cerrar') return abrirModalCerrar(fila, rad);
       if (accion === 'reabrir') return reabrirRadicadoJS(fila, rad);
+      if (accion === 'transporte') {
+        var itemRad = allData.find(function(d) { return String(d.radicado) === String(rad); });
+        return abrirModalFormularioTransporte(itemRad);
+      }
     }
 
     function abrirModalAsignar(f, r) {
@@ -2549,7 +2750,7 @@
       areaTexto.select();
       try {
         document.execCommand('copy');
-        showToast('¡Información copiada al portapapeles para Compras/correo!', 'success');
+        showToast('¡Copiado al portapapeles!', 'success');
       } catch (err) {
         showToast('Error al copiar el texto', 'error');
       }
