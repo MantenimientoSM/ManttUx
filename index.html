@@ -718,9 +718,9 @@
       </div>
       
       <div class="form-group">
-        <label>Correo</label>
+        <label>Correo Gmail</label>
         <div class="input-wrapper">
-          <input type="email" id="inputUser" placeholder="ejemplo@gmail.com" autocomplete="off">
+          <input type="email" id="inputUser" placeholder="ejemplo@gmail.com" autocomplete="off" oninput="limpiarMensajeLogin()">
           <i class="fas fa-envelope"></i>
         </div>
       </div>
@@ -1666,7 +1666,7 @@
     }
 
     async function refreshData(mostrarCargador) {
-      if (mostrarCargador) showLoading('Sincronizando PIMO, por favor espere...');
+      if (mostrarCargador) showLoading(' Sincronizando PIMO, por favor espere...');
       try {
         var result = await callBackend('busquedaAutomatica', { soloMesActual: filterOnlyCurrentMonth });
         if (mostrarCargador) hideLoading();
@@ -1689,7 +1689,7 @@
 
         updateStats();
         renderTable();
-        if (mostrarCargador && currentUser) { showToast('Datos Sincronizados correctamente', 'info'); }
+        if (mostrarCargador && currentUser) { showToast('Bienvenido, Datos Sincronizados correctamente', 'info'); }
       } catch (err) {
         if (mostrarCargador) hideLoading();
         showToast(err.message, 'error');
@@ -2181,19 +2181,6 @@
       }
     }
 
-    function tieneMaterialSincronizadoEnItem(item) {
-      if (!item) return false;
-      var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
-      if (listaMateriales.length > 0) return true;
-      if (Number(item.cantidadMateriales || 0) > 0) return true;
-
-      var textoMat = String(item.materiales || '').trim();
-      if (!textoMat) return false;
-      if (/sin materiales pendientes en requisici[oó]n/i.test(textoMat)) return false;
-      if (/^sin materiales/i.test(textoMat)) return false;
-      return true;
-    }
-
     function copiarDetalleSeguimiento() {
       var item = allData.find(function(i) { return String(i.radicado) === String(selectedRadicado); });
       if (!item) {
@@ -2202,32 +2189,24 @@
       }
 
       var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
-      var tieneMaterial = tieneMaterialSincronizadoEnItem(item);
+      var materialesFormateados = 'Sin materiales pendientes en requisición';
 
-      var lineas = [
-        '*SEGUIMIENTO RADICADO PIMO*',
-        '- *Radicado:* ' + (item.radicado || '—'),
-        '- *Fecha de Servicio:* ' + (item.fecha || '—'),
-        '- *Tienda:* ' + (item.tienda || '—'),
-        '- *Área:* ' + (item.area || '—'),
-        '- *Equipo:* ' + (item.equipo || '—'),
-        '- *Descripción del Servicio:* ' + (item.servicio || '—'),
-        '- *Técnico / Contratista:* ' + (item.tecnico || '—'),
-        '- *Estado del radicado:* ' + (item.estado || '—')
-      ];
-
-      if (tieneMaterial) {
-        var materialesFormateados = listaMateriales.length > 0
-          ? listaMateriales.map(function(m) {
-              return '  - ' + m.material + ' [Prov: ' + m.proveedor + ' | Sol: ' + m.fechaDia + ' | Estado: ' + m.estado + ']';
-            }).join('\n')
-          : '  - ' + String(item.materiales).trim();
-
-        lineas.push('- *Materiales Abiertos / Requisición:*');
-        lineas.push(materialesFormateados);
+      if (listaMateriales.length > 0) {
+        materialesFormateados = listaMateriales.map(function(m) {
+          return '  - ' + m.material + ' [Prov: ' + m.proveedor + ' | Sol: ' + m.fechaDia + ' | Estado: ' + m.estado + ']';
+        }).join('\n');
       }
 
-      var resumen = lineas.join('\n');
+      var resumen = '*SEGUIMIENTO RADICADO PIMO*' + '\n' +
+        '• *Radicado:* ' + (item.radicado || '—') + '\n' +
+        '• *Fecha de Servicio:* ' + (item.fecha || '—') + '\n' +
+        '• *Tienda:* ' + (item.tienda || '—') + '\n' +
+        '• *Área:* ' + (item.area || '—') + '\n' +
+        '• *Equipo:* ' + (item.equipo || '—') + '\n' +
+        '• *Descripción del Servicio:* ' + (item.servicio || '—') + '\n' +
+        '• *Técnico / Contratista:* ' + (item.tecnico || '—') + '\n' +
+        '• *Estado del radicado:* ' + (item.estado || '—') + '\n' +
+        '• *Materiales Abiertos / Requisición:*\n' + materialesFormateados;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(resumen).then(function() {
