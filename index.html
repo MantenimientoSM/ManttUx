@@ -65,24 +65,26 @@
       height: 100%;
       margin: 0;
       padding: 0;
-      background: var(--bg-dark);
+      background-color: #D30617;
       color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
     }
 
+    /* Fondo corporativo unificado para Login e Interfaz Interna */
     .bg-pattern {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse at 10% 20%, rgba(211, 6, 23, 0.04) 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 80%, rgba(0, 80, 160, 0.04) 0%, transparent 40%),
-        var(--bg-dark);
+      background-color: #D30617;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF1E2D'/%3E%3Cstop offset='55%25' stop-color='%23D30617'/%3E%3Cstop offset='100%25' stop-color='%23B80514'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23r)'/%3E%3Cpath d='M0,0 L760,0 C620,240 480,460 320,900 L0,900 Z' fill='%23FF2A39' opacity='0.18'/%3E%3Cpath d='M920,0 L1440,0 L1440,420 C1280,290 1120,160 920,0 Z' fill='%2399000D' opacity='0.22'/%3E%3Cpath d='M1040,0 C1150,95 1270,130 1440,210 L1440,145 C1290,75 1190,45 1110,0 Z' fill='%230050A0'/%3E%3Cpath d='M1010,0 C1130,110 1260,150 1440,235' fill='none' stroke='%23FFFFFF' stroke-width='3' opacity='0.95'/%3E%3Cg transform='translate(20, 120) scale(1.6)' opacity='0.11'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3Cg transform='translate(120, 620) scale(2.1)' opacity='0.09'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     /* =========================================================================
@@ -102,13 +104,15 @@
     }
 
     .login-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       border-radius: var(--radius);
       padding: 28px 20px;
       width: 100%;
       max-width: 400px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
     }
 
     .login-logo {
@@ -118,24 +122,33 @@
 
     .login-logo .logo-icon,
     .nav-brand .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: var(--primary);
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 10px;
-      padding: 5px;
-      box-shadow: 0 4px 10px rgba(211, 6, 23, 0.25);
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     .nav-brand .brand-icon {
       margin: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
       flex-shrink: 0;
+    }
+
+    .login-logo .logo-icon img,
+    .nav-brand .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .login-logo h1 {
@@ -228,8 +241,10 @@
     }
 
     .top-nav {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -238,7 +253,7 @@
       top: 0;
       z-index: 100;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
     .nav-brand {
@@ -353,14 +368,16 @@
     }
 
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: var(--radius-sm);
       padding: 10px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     }
 
     .stat-card .stat-icon {
@@ -388,9 +405,7 @@
       position: sticky;
       top: 56px;
       z-index: 90;
-      background: rgba(244, 246, 249, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: transparent;
       padding: 10px 0;
       display: flex;
       flex-direction: column;
@@ -409,12 +424,12 @@
     .search-bar input {
       width: 100%;
       padding: 10px 14px 10px 36px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 20px;
       color: var(--text-primary);
       font-size: 13px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
     .search-bar i {
       position: absolute;
@@ -483,10 +498,10 @@
     .filter-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; flex: 1; align-items: center; }
     .filter-tab {
       padding: 6px 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 20px;
-      color: var(--text-secondary);
+      color: #334155;
       font-size: 11px;
       white-space: nowrap;
       cursor: pointer;
@@ -500,18 +515,20 @@
        5. TABLA DE RADICADOS Y BADGES
        ========================================================================= */
     .table-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: var(--radius-sm);
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
     }
 
     .data-table { width: 100%; min-width: 820px; border-collapse: collapse; }
     .data-table th, .data-table td { padding: 11px 10px; font-size: 12px; text-align: left; vertical-align: middle; }
     .data-table thead th {
-      background: #F8FAFC;
+      background: rgba(248, 250, 252, 0.96);
       color: var(--text-secondary);
       font-size: 10px;
       text-transform: uppercase;
@@ -1078,7 +1095,7 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-  
+
     /* =========================================================================
        8. GESTIÓN CENTRALIZADA DE USUARIOS PIMO (COSTA 2)
        ========================================================================= */
@@ -1173,7 +1190,6 @@
       .btn-panel-usuarios span.usuarios-label-text { display: none; }
       .user-pimo-controls { grid-template-columns: 1fr; }
     }
-
   </style>
 </head>
 <body>
@@ -1193,11 +1209,7 @@
     <div class="login-box">
       <div class="login-logo">
         <div class="logo-icon">
-          <svg viewBox="0 0 100 100" width="100%" height="100%">
-            <path d="M 50,12 C 28,32 18,48 18,66 C 18,80 32,88 50,88 C 68,88 82,80 82,66 C 82,53 74,40 68,36 C 72,46 70,56 62,60 C 62,43 50,30 50,12 Z" fill="#FFFFFF"/>
-            <path d="M 50,32 C 38,45 30,55 30,67 C 30,77 38,82 50,82 C 62,82 70,77 70,67 C 70,57 62,49 58,45 C 60,51 58,57 52,60 C 52,47 44,39 50,32 Z" fill="#0050A0"/>
-            <path d="M 50,48 C 43,56 38,62 38,69 C 38,75 43,78 50,78 C 57,78 62,75 62,69 C 62,63 57,57 54,54 C 50,54 46,51 50,48 Z" fill="#D30617"/>
-          </svg>
+          <img src="icon.png" alt="ManttUx">
         </div>
         <h1>ManttUx</h1>
         <p>Pimo Olimpica Sucre - Córdoba</p>
@@ -1247,11 +1259,7 @@
       <div class="nav-brand">
         <div style="display: flex; align-items: center; gap: 8px;">
           <div class="brand-icon">
-            <svg viewBox="0 0 100 100" width="100%" height="100%">
-              <path d="M 50,12 C 28,32 18,48 18,66 C 18,80 32,88 50,88 C 68,88 82,80 82,66 C 82,53 74,40 68,36 C 72,46 70,56 62,60 C 62,43 50,30 50,12 Z" fill="#FFFFFF"/>
-              <path d="M 50,32 C 38,45 30,55 30,67 C 30,77 38,82 50,82 C 62,82 70,77 70,67 C 70,57 62,49 58,45 C 60,51 58,57 52,60 C 52,47 44,39 50,32 Z" fill="#0050A0"/>
-              <path d="M 50,48 C 43,56 38,62 38,69 C 38,75 43,78 50,78 C 57,78 62,75 62,69 C 62,63 57,57 54,54 C 50,54 46,51 50,48 Z" fill="#D30617"/>
-            </svg>
+            <img src="icon.png" alt="ManttUx">
           </div>
           <div>
             <div style="display: flex; align-items: center; gap: 6px;">
@@ -1365,7 +1373,7 @@
     </div>
   </div>
 
-<!-- =======================================================================
+  <!-- =======================================================================
        MODALES DE ACCESO, AUTOSERVICIO Y GESTIÓN CENTRALIZADA PIMO
        ======================================================================= -->
   <div class="modal-overlay" id="modalRegistroPIMO" onclick="if(event.target === this) cerrarModal('modalRegistroPIMO')">
@@ -1821,10 +1829,6 @@
         .replace(/\s+/g, ' ');
     }
 
-    /**
-     * Valida si el usuario activo pertenece al personal interno de la compañía.
-     * Excluye explícitamente al técnico externo TEC. MIGUEL GUZMÁN y a contratistas.
-     */
     function esUsuarioInternoAutorizado() {
       if (!currentUser || !currentUser.rol) return false;
 
@@ -1908,11 +1912,11 @@
 
     function escapeHtml(s) {
       return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function escapeRegExp(string) {
@@ -3822,7 +3826,6 @@
         showToast('Error: ' + err.message, 'error');
       }
     }
-
   </script>
 </body>
 </html>
