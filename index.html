@@ -672,6 +672,7 @@
     .modal select,
     .modal input[type="text"],
     .modal input[type="email"],
+    .modal input[type="password"],
     .modal textarea {
       width: 100%;
       padding: 12px;
@@ -1373,10 +1374,9 @@
         <h2><i class="fas fa-user-plus" style="color:var(--secondary)"></i> Registro Regional Costa 2</h2>
         <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalRegistroPIMO')"><i class="fas fa-times"></i></button>
       </div>
-      <p class="modal-subtitle">Disponible en Web y APK. Quedará en estado pendiente hasta activación centralizada.</p>
+      <p class="modal-subtitle">Quedará en estado pendiente hasta activación centralizada.</p>
       <div class="form-group"><label>Nombre completo</label><input type="text" id="regPimoNombre" placeholder="Nombre y apellido"></div>
       <div class="form-group"><label>Correo Gmail</label><input type="email" id="regPimoEmail" placeholder="coordinador@gmail.com"></div>
-      <div class="form-group"><label>Teléfono / WhatsApp</label><input type="text" id="regPimoTelefono" placeholder="300 000 0000"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <div class="form-group"><label>Rol</label><select id="regPimoRol"><option value="coordinador">Coordinador Regional</option><option value="tecnico">Técnico</option><option value="contratista">Contratista</option></select></div>
         <div class="form-group"><label>Sede / Hoja</label><select id="regPimoSede"><option value="SINCELEJO">Sucre / Sincelejo</option><option value="MONTERIA">Córdoba / Montería</option></select></div>
@@ -3607,7 +3607,6 @@
       var inputUser = document.getElementById('inputUser');
       document.getElementById('regPimoNombre').value = '';
       document.getElementById('regPimoEmail').value = inputUser ? inputUser.value.trim() : '';
-      document.getElementById('regPimoTelefono').value = '';
       document.getElementById('regPimoClave').value = '';
       document.getElementById('modalRegistroPIMO').classList.add('active');
     }
@@ -3616,7 +3615,6 @@
       var payload = {
         nombre: document.getElementById('regPimoNombre').value.trim(),
         email: document.getElementById('regPimoEmail').value.trim().toLowerCase(),
-        telefono: document.getElementById('regPimoTelefono').value.trim(),
         rol: document.getElementById('regPimoRol').value,
         regional: 'COSTA 2',
         hojaInforme: document.getElementById('regPimoSede').value,
