@@ -80,13 +80,13 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 10% 20%, rgba(211, 6, 23, 0.04) 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 80%, rgba(0, 80, 160, 0.04) 0%, transparent 40%),
+        radial-gradient(ellipse at 12% 18%, rgba(0, 80, 160, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 82%, rgba(211, 6, 23, 0.05) 0%, transparent 42%),
         var(--bg-dark);
     }
 
     /* =========================================================================
-       2. PANTALLA DE LOGIN
+       2. PANTALLA DE LOGIN (CONTENEDOR BLANCO TRANSLÚCIDO + DETALLES AZULES)
        ========================================================================= */
     .login-container {
       position: fixed;
@@ -99,16 +99,20 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background:
+        linear-gradient(155deg, rgba(0, 80, 160, 0.14) 0%, rgba(244, 246, 249, 0.88) 52%, rgba(211, 6, 23, 0.08) 100%);
     }
 
     .login-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 80, 160, 0.18);
       border-radius: var(--radius);
       padding: 28px 20px;
       width: 100%;
       max-width: 400px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 16px 36px rgba(0, 80, 160, 0.12);
     }
 
     .login-logo {
@@ -118,16 +122,16 @@
 
     .login-logo .logo-icon,
     .nav-brand .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: var(--primary);
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 10px;
       padding: 5px;
-      box-shadow: 0 4px 10px rgba(211, 6, 23, 0.25);
+      box-shadow: 0 6px 14px rgba(0, 80, 160, 0.25);
     }
 
     .nav-brand .brand-icon {
@@ -136,17 +140,20 @@
       height: 36px;
       border-radius: 8px;
       flex-shrink: 0;
+      background: var(--primary);
+      box-shadow: 0 4px 10px rgba(211, 6, 23, 0.25);
     }
 
     .login-logo h1 {
       font-size: 22px;
       font-weight: 800;
-      color: var(--text-primary);
+      color: var(--secondary);
     }
 
     .login-logo p {
       font-size: 11px;
       color: var(--text-secondary);
+      font-weight: 500;
     }
 
     .form-group {
@@ -157,7 +164,7 @@
     .form-group label {
       display: block;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 6px;
       text-transform: uppercase;
@@ -172,36 +179,48 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-muted);
+      color: var(--secondary);
       font-size: 14px;
     }
 
     .input-wrapper input {
       width: 100%;
       padding: 12px 14px 12px 40px;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(0, 80, 160, 0.22);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(0, 80, 160, 0.12);
     }
 
     .btn-primary {
       width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      border: none;
+      padding: 13px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--secondary);
       border-radius: var(--radius-sm);
-      color: white;
+      color: var(--secondary);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(211, 6, 23, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 80, 160, 0.14);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      color: #FFFFFF;
     }
 
     .login-error {
@@ -211,6 +230,7 @@
       padding: 10px 14px;
       border-radius: var(--radius-xs);
       font-size: 12px;
+      font-weight: 600;
       margin-bottom: 14px;
       display: none;
       align-items: center;
@@ -250,7 +270,7 @@
 
     .nav-brand h1 {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0;
       color: var(--text-primary);
     }
@@ -259,10 +279,10 @@
       background: #FEE2E2;
       border: 1px solid #FCA5A5;
       color: #DC2626;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: var(--radius-xs);
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -282,15 +302,16 @@
 
     .clock-time {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--secondary);
       letter-spacing: 0.5px;
       line-height: 1.2;
     }
 
     .clock-date {
-      font-size: 9px;
-      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
       text-transform: capitalize;
     }
 
@@ -328,8 +349,8 @@
         gap: 12px;
         padding: 4px 8px;
       }
-      .clock-time { font-size: 12px; }
-      .clock-date { font-size: 10px; }
+      .clock-time { font-size: 12px; font-weight: 800; }
+      .clock-date { font-size: 10px; font-weight: 700; }
     }
 
     .main-content {
@@ -382,7 +403,7 @@
     .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
 
     .stat-card .stat-number { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-    .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; }
+    .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; }
 
     .section-header {
       position: sticky;
@@ -490,10 +511,10 @@
       font-size: 11px;
       white-space: nowrap;
       cursor: pointer;
-      font-weight: 500;
+      font-weight: 600;
     }
     .filter-tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
-    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 600; }
+    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 700; }
     .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
 
     /* =========================================================================
@@ -527,6 +548,11 @@
       box-shadow: inset 3px 0 0 #9333EA;
     }
     .data-table tbody tr.row-material-en-proceso:hover { background: #F3E8FF; }
+
+    .data-table tbody tr.row-alerta-72h {
+      background: #FEFCE8;
+      box-shadow: inset 3px 0 0 #EAB308;
+    }
 
     .servicio-cell {
       max-width: 175px;
@@ -564,11 +590,26 @@
       cursor: pointer;
     }
 
+    .alerta-72h-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: #FEF08A;
+      color: #854D0E;
+      border: 1px solid #FACC15;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
     .estado-badge {
       padding: 4px 8px;
       border-radius: 12px;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -626,6 +667,7 @@
         text-align: center;
       }
       .data-table tbody tr.row-material-en-proceso td:last-child { background-color: #FAF5FF; }
+      .data-table tbody tr.row-alerta-72h td:last-child { background-color: #FEFCE8; }
       .btn-action { min-height: 34px; min-width: 34px; padding: 4px 10px; font-size: 11px; margin: 1px; }
     }
 
@@ -643,7 +685,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(15, 23, 42, 0.42);
+      background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 1000;
@@ -664,7 +706,7 @@
       max-width: 460px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
     }
 
     .modal h2 { font-size: 16px; margin-bottom: 4px; color: var(--text-primary); }
@@ -688,7 +730,7 @@
       padding: 12px;
       border-radius: var(--radius-xs);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       border: none;
       cursor: pointer;
     }
@@ -815,37 +857,14 @@
       display: block;
     }
 
-    .modal.modal-glass {
-      background: rgba(255, 255, 255, 0.80);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
+    .modal.modal-glass,
     .modal.modal-frosted-rgba {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.22);
     }
-
-    .modal.modal-frosted-rgba input[type="text"],
-    .modal.modal-frosted-rgba select,
-    .modal.modal-frosted-rgba textarea {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(203, 213, 225, 0.85);
-      color: var(--text-primary);
-    }
-
-    .modal.modal-frosted-rgba .btn-modal-cancel {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(203, 213, 225, 0.85) !important;
-      color: var(--text-primary);
-    }
-
-    .modal.modal-frosted-rgba .btn-modal-cancel:hover { background: rgba(255, 255, 255, 0.92); }
 
     .modal-glass-header {
       display: flex;
@@ -867,8 +886,8 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(203, 213, 225, 0.7);
-      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      background: #FFFFFF;
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
@@ -878,7 +897,7 @@
       transition: all 0.15s ease;
     }
 
-    .btn-close-x:hover { background: rgba(255, 255, 255, 0.92); color: var(--text-primary); }
+    .btn-close-x:hover { background: #F1F5F9; color: var(--text-primary); }
 
     .action-modal-hero {
       text-align: center;
@@ -890,8 +909,8 @@
     }
 
     .action-modal-summary {
-      background: rgba(248, 250, 252, 0.65);
-      border: 1px solid rgba(203, 213, 225, 0.65);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       margin-bottom: 14px;
@@ -931,12 +950,12 @@
       width: 100%;
       padding: 11px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
       color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
@@ -944,7 +963,7 @@
     }
 
     .action-tile:hover {
-      background: rgba(255, 255, 255, 0.92);
+      background: #F8FAFC;
       transform: translateY(-1px);
       box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
     }
@@ -960,21 +979,12 @@
       flex-shrink: 0;
     }
 
-    .action-tile.tile-assign i { background: rgba(254, 243, 199, 0.9); color: #D97706; }
-    .action-tile.tile-supplier i { background: rgba(243, 232, 255, 0.9); color: #7E22CE; }
-    .action-tile.tile-tracking i { background: rgba(224, 242, 254, 0.9); color: #0284C7; }
-    .action-tile.tile-pdf i { background: rgba(254, 226, 226, 0.9); color: var(--primary); }
-    .action-tile.tile-close i { background: rgba(220, 252, 231, 0.9); color: #15803D; }
-    .action-tile.tile-reopen i { background: rgba(224, 242, 254, 0.9); color: var(--secondary); }
-
-    .modal-glass .btn-modal-cancel {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(203, 213, 225, 0.75) !important;
-      color: var(--text-primary);
-      transition: background 0.15s ease;
-    }
-
-    .modal-glass .btn-modal-cancel:hover { background: rgba(255, 255, 255, 0.9); }
+    .action-tile.tile-assign i { background: #FEF3C7; color: #D97706; }
+    .action-tile.tile-supplier i { background: #F3E8FF; color: #7E22CE; }
+    .action-tile.tile-tracking i { background: #E0F2FE; color: #0284C7; }
+    .action-tile.tile-pdf i { background: #FEE2E2; color: var(--primary); }
+    .action-tile.tile-close i { background: #DCFCE7; color: #15803D; }
+    .action-tile.tile-reopen i { background: #E0F2FE; color: var(--secondary); }
 
     @media (max-width: 640px) {
       .inv-item-row { grid-template-columns: 44px 1fr 1fr !important; }
@@ -990,9 +1000,7 @@
       right: 0;
       max-height: 180px;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 0 0 var(--radius-xs) var(--radius-xs);
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
@@ -1032,7 +1040,7 @@
       padding: 12px 16px;
       border-radius: var(--radius-xs);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1054,7 +1062,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(244, 246, 249, 0.85);
+      background: rgba(244, 246, 249, 0.88);
       z-index: 3000;
       display: none;
       align-items: center;
@@ -1069,7 +1077,7 @@
       width: 36px;
       height: 36px;
       border: 3px solid var(--border);
-      border-top-color: var(--primary);
+      border-top-color: var(--secondary);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -1086,7 +1094,7 @@
 
   <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-spinner"></div>
-    <div class="loading-text" id="loadingText" style="font-size:12px; color:var(--text-primary)">Procesando...</div>
+    <div class="loading-text" id="loadingText" style="font-size:12px; font-weight:600; color:var(--text-primary)">Procesando...</div>
   </div>
 
   <!-- =======================================================================
@@ -1302,7 +1310,7 @@
     <div class="modal modal-frosted-rgba">
       <h2><i class="fas fa-check-circle" style="color:var(--success)"></i> Cerrar Radicado</h2>
       <p class="modal-subtitle" id="modalCerrarSubtitle"></p>
-      <p style="font-size: 12px; color: var(--text-primary); margin-bottom: 12px;">ManttUx le informa que Estamos Registrando el Cierre de este Radicado se notificara al Coordinador.</p>
+      <p style="font-size: 12px; color: var(--text-primary); margin-bottom: 12px;">ManttUx le informa que estamos registrando el cierre de este radicado y se notificará al Coordinador.</p>
       <div class="modal-actions">
         <button class="btn-modal-confirm" id="btnConfirmarCierre" onclick="confirmarCierre()">Confirme Cierre</button>
         <button class="btn-modal-cancel" onclick="cerrarModal('modalCerrar')">Cancelar</button>
@@ -1314,7 +1322,7 @@
     <div class="modal modal-frosted-rgba">
       <h2><i class="fas fa-clipboard-list" style="color:var(--secondary)"></i> ManttUx Seguimiento</h2>
       <p class="modal-subtitle" id="modalSeguimientoSubtitle"></p>
-      <div id="seguimientoInfo" style="background:rgba(248, 250, 252, 0.72); border-radius:var(--radius-xs); padding:12px; font-size:12px; line-height:1.6; border:1px solid rgba(203, 213, 225, 0.75);"></div>
+      <div id="seguimientoInfo" style="background:rgba(248, 250, 252, 0.85); border-radius:var(--radius-xs); padding:12px; font-size:12px; line-height:1.6; border:1px solid var(--border);"></div>
       <div class="modal-actions">
         <button class="btn-action btn-copy" style="flex:1; padding:12px; font-size:13px;" onclick="copiarDetalleSeguimiento()"><i class="fas fa-copy"></i> Copiar Resumen</button>
         <button class="btn-modal-cancel" style="flex:1;" onclick="cerrarModal('modalSeguimiento')">Cerrar</button>
@@ -1386,64 +1394,64 @@
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
         <div class="form-group">
-          <label>Radicado (:)</label>
+          <label>Radicado</label>
           <input type="text" id="infRadicado" readonly style="background:#EEF2F6; font-weight:600;">
         </div>
         <div class="form-group">
-          <label>Negocio / Tienda (:)</label>
+          <label>Negocio / Tienda</label>
           <select id="infNegocioTienda"></select>
         </div>
         <div class="form-group">
-          <label>Sección / Equipo (:)</label>
+          <label>Sección / Equipo</label>
           <select id="infSeccionEquipo"></select>
         </div>
         <div class="form-group">
-          <label>Área (:)</label>
+          <label>Área</label>
           <select id="infArea"></select>
         </div>
         <div class="form-group">
-          <label>Equipo (:)</label>
+          <label>Equipo</label>
           <select id="infEquipo"></select>
         </div>
       </div>
 
       <div class="form-group">
-        <label>Servicio (:)</label>
+        <label>Servicio</label>
         <textarea id="infServicio" rows="2"></textarea>
       </div>
 
       <div class="form-group">
-        <label>Servicio Realizado y Resultado Final (:)</label>
+        <label>Servicio Realizado y Resultado Final</label>
         <textarea id="infDetalleRealizado" rows="3" placeholder="Detalle de lo realizado, equipo intervenido y resultado final..."></textarea>
       </div>
 
       <div class="form-group">
-        <label>Evidencias Fotográficas (Haz clic en una zona o pega con Ctrl+V o elige archivo)</label>
+        <label>Evidencias Fotográficas (Haz clic en una zona, pega con Ctrl+V o elige archivo)</label>
         <div id="gridEvidenciasInforme" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
           <div class="evidencia-box" data-slot="1" onclick="activarSlotEvidencia(1)" tabindex="0"
                style="border:1.5px dashed var(--secondary); border-radius:8px; padding:10px; background:var(--bg-input);">
-            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #1 (:)</div>
+            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #1</div>
             <input type="file" accept="image/*" onchange="handleArchivoSlot(1, this)" style="font-size:10px; width:100%;">
             <img id="imgEvid1" src="" style="display:none; max-height:110px; margin-top:6px; border-radius:4px;">
             <button type="button" class="btn-action" style="margin-top:6px; min-height:26px; font-size:10px;" onclick="event.stopPropagation(); limpiarSlotEvidencia(1)">Quitar</button>
           </div>
           <div class="evidencia-box" data-slot="2" onclick="activarSlotEvidencia(2)" tabindex="0"
                style="border:1.5px dashed var(--secondary); border-radius:8px; padding:10px; background:var(--bg-input);">
-            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #2 (:)</div>
+            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #2</div>
             <input type="file" accept="image/*" onchange="handleArchivoSlot(2, this)" style="font-size:10px; width:100%;">
             <img id="imgEvid2" src="" style="display:none; max-height:110px; margin-top:6px; border-radius:4px;">
             <button type="button" class="btn-action" style="margin-top:6px; min-height:26px; font-size:10px;" onclick="event.stopPropagation(); limpiarSlotEvidencia(2)">Quitar</button>
           </div>
           <div class="evidencia-box" data-slot="3" onclick="activarSlotEvidencia(3)" tabindex="0"
                style="border:1.5px dashed var(--secondary); border-radius:8px; padding:10px; background:var(--bg-input);">
-            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #3 (:)</div>
+            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #3</div>
             <input type="file" accept="image/*" onchange="handleArchivoSlot(3, this)" style="font-size:10px; width:100%;">
             <img id="imgEvid3" src="" style="display:none; max-height:110px; margin-top:6px; border-radius:4px;">
             <button type="button" class="btn-action" style="margin-top:6px; min-height:26px; font-size:10px;" onclick="event.stopPropagation(); limpiarSlotEvidencia(3)">Quitar</button>
           </div>
           <div class="evidencia-box" data-slot="4" onclick="activarSlotEvidencia(4)" tabindex="0"
                style="border:1.5px dashed var(--secondary); border-radius:8px; padding:10px; background:var(--bg-input);">
-            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #4 (:)</div>
+            <div style="font-size:11px; font-weight:700; color:var(--secondary); margin-bottom:4px;">Foto #4</div>
             <input type="file" accept="image/*" onchange="handleArchivoSlot(4, this)" style="font-size:10px; width:100%;">
             <img id="imgEvid4" src="" style="display:none; max-height:110px; margin-top:6px; border-radius:4px;">
             <button type="button" class="btn-action" style="margin-top:6px; min-height:26px; font-size:10px;" onclick="event.stopPropagation(); limpiarSlotEvidencia(4)">Quitar</button>
@@ -1453,7 +1461,7 @@
 
       <div class="form-group">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
-          <label style="margin-bottom:0;">III. Inventarios Realizados ( N°, Repuestos, Tipo, Sistema, Estado)</label>
+          <label style="margin-bottom:0;">III. Inventarios Realizados (N°, Repuestos, Tipo, Sistema, Estado)</label>
           <button type="button" class="btn-action btn-reprogram" style="min-height:30px; padding:4px 10px; font-size:11px; margin:0;" onclick="agregarFilaInventario()">
             <i class="fas fa-plus"></i> Agregar ítem
           </button>
@@ -1462,9 +1470,9 @@
       </div>
 
       <div class="form-group">
-        <label>Correo Opcional Para envio de informe por baja de Mercacia (:)</label>
+        <label>Correo Opcional para envío de informe por baja de mercancía</label>
         <select id="infCorreoDestino">
-          <option value="">— Selecione Correo de la lista / Seleccionar —</option>
+          <option value="">— Seleccione correo de la lista —</option>
         </select>
       </div>
 
@@ -1608,6 +1616,11 @@
       }
     }
 
+    function limpiarMensajeLogin() {
+      var errBox = document.getElementById('loginError');
+      if (errBox) errBox.style.display = 'none';
+    }
+
     function normalizarTextoUsuario(valor) {
       return String(valor || '')
         .toLowerCase()
@@ -1618,10 +1631,6 @@
         .replace(/\s+/g, ' ');
     }
 
-    /**
-     * Valida si el usuario activo pertenece al personal interno de la compañía.
-     * Excluye explícitamente al técnico externo TEC. MIGUEL GUZMÁN y a contratistas.
-     */
     function esUsuarioInternoAutorizado() {
       if (!currentUser || !currentUser.rol) return false;
 
@@ -1709,7 +1718,7 @@
         .replace(/</g, '<')
         .replace(/>/g, '>')
         .replace(/"/g, '"')
-        .replace(/'/g, "");
+        .replace(/'/g, ''');
     }
 
     function escapeRegExp(string) {
@@ -1755,6 +1764,15 @@
       }, 3500);
     }
 
+    function esAlerta72Horas(item) {
+      if (!item || !item.fechaObj) return false;
+      var estUpper = String(item.estado || '').trim().toUpperCase();
+      var cierreUpper = String(item.cierre || '').trim().toUpperCase();
+      if (cierreUpper === 'CERRADO' || estUpper === 'CERRADO' || estUpper === 'SERVICIO DUPLICADO') return false;
+      var horas = (Date.now() - Number(item.fechaObj)) / (1000 * 60 * 60);
+      return horas >= 72;
+    }
+
     /* =========================================================================
        3. SESIÓN, RELOJ Y NOTIFICACIONES
        ========================================================================= */
@@ -1785,7 +1803,9 @@
           currentUser = result;
           cacheBusqueda6MesesPorTermino = {};
 
-          if (typeof registrarNotificacionesPush === 'function') {
+          if (typeof alIniciarSesionExitosa === 'function') {
+            alIniciarSesionExitosa(result);
+          } else if (typeof registrarNotificacionesPush === 'function') {
             registrarNotificacionesPush(email);
           }
 
@@ -2165,7 +2185,7 @@
 
         updateStats();
         renderTable();
-        if (mostrarCargador && currentUser) { showToast('Bienvenido, Datos Sincronizados correctamente', 'info'); }
+        if (mostrarCargador && currentUser) { showToast('Bienvenido, datos sincronizados correctamente', 'info'); }
       } catch (err) {
         if (mostrarCargador) hideLoading();
         showToast(err.message, 'error');
@@ -2248,14 +2268,22 @@
         var areaVal = escapeHtml(item.area || '—');
         var equipoVal = escapeHtml(item.equipo || '—');
         var mostrarAlertaMaterial = isCoordinador && esRadicadoEnProcesoConMaterialSinReq(item);
+        var alerta72h = esAlerta72Horas(item);
         var listaMat = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
         var cantPendientes = listaMat.filter(function(m) { return !m.enRequisicion; }).length || (item.materialesPendientesProveedor || 1);
 
-        var rowClass = mostrarAlertaMaterial ? ' class="row-material-en-proceso"' : '';
-        html += '<tr' + rowClass + '>';
-        html += '<td>' + item.fecha + '</td>';
+        var rowClasses = [];
+        if (mostrarAlertaMaterial) rowClasses.push('row-material-en-proceso');
+        else if (alerta72h) rowClasses.push('row-alerta-72h');
+        var rowClassAttr = rowClasses.length ? ' class="' + rowClasses.join(' ') + '"' : '';
+
+        html += '<tr' + rowClassAttr + '>';
+        html += '<td>' + escapeHtml(item.fecha) + '</td>';
         html += '<td>' + escapeHtml(item.tienda) + '</td>';
         html += '<td><div class="radicado-wrap"><strong>' + rad + '</strong>';
+        if (alerta72h) {
+          html += '<span class="alerta-72h-badge" title="Radicado abierto por más de 72 horas"><i class="fas fa-clock"></i> +72h</span>';
+        }
         if (mostrarAlertaMaterial) {
           var textoBadge = cantPendientes > 1 ? ('Mat. (' + cantPendientes + ')') : 'Material';
           var titleBadge = 'Radicado en proceso con material sincronizado pendiente sin requisición. Clic para asignar proveedor.';
@@ -2579,17 +2607,17 @@
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-store"></i> Tienda:</b> ' + escapeHtml(item.tienda) + '</div>';
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-layer-group"></i> Área:</b> <span style="color:var(--text-primary); font-weight:600;">' + escapeHtml(item.area || '—') + '</span></div>';
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-microchip"></i> Equipo:</b> <span style="color:var(--text-primary); font-weight:600;">' + escapeHtml(item.equipo || '—') + '</span></div>';
-      info += '<div style="margin-bottom:10px; padding:10px; background:rgba(255,255,255,0.85); border-left:4px solid var(--secondary); border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,0.05);"><b><i class="fas fa-tools"></i> Descripción del Servicio:</b><br><span style="color:var(--text-primary); font-size:13px; font-weight:500;">' + escapeHtml(item.servicio) + '</span></div>';
+      info += '<div style="margin-bottom:10px; padding:10px; background:#FFFFFF; border-left:4px solid var(--secondary); border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,0.05);"><b><i class="fas fa-tools"></i> Descripción del Servicio:</b><br><span style="color:var(--text-primary); font-size:13px; font-weight:500;">' + escapeHtml(item.servicio) + '</span></div>';
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-user-gear"></i> Técnico / Contratista:</b> <span style="color:var(--secondary); font-weight:600;">' + escapeHtml(valTecnico || '—') + '</span></div>';
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-info-circle"></i> Estado del radicado:</b> <span class="estado-badge ' + getEstadoClass(item.estado) + '">' + escapeHtml(item.estado) + '</span></div>';
-      info += '<div style="margin-bottom:8px; padding-top:6px; border-top:1px solid rgba(203,213,225,0.75);"><b><i class="fas fa-lock"></i> Estado de cierre:</b> <span style="color:' + colorCierre + '; font-weight:700;">' + escapeHtml(item.cierre || 'PENDIENTE') + '</span></div>';
+      info += '<div style="margin-bottom:8px; padding-top:6px; border-top:1px solid var(--border);"><b><i class="fas fa-lock"></i> Estado de cierre:</b> <span style="color:' + colorCierre + '; font-weight:700;">' + escapeHtml(item.cierre || 'PENDIENTE') + '</span></div>';
       info += '<div style="margin-bottom:8px;"><b><i class="fas fa-calendar-check"></i> Fecha de cierre:</b> <span style="color:var(--text-secondary);">' + escapeHtml(item.fechaCierre || 'Sin registrar') + '</span></div>';
 
       var listaMateriales = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
       var itemsRequisicion = listaMateriales.filter(function(m) { return m.enRequisicion; });
       var itemsPendientes = listaMateriales.filter(function(m) { return !m.enRequisicion; });
 
-      info += '<div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(203,213,225,0.75);">';
+      info += '<div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">';
       info += '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">';
       info += '<b><i class="fas fa-boxes-stacked"></i> Materiales Abiertos (Elige cuál cerrar):</b>';
       if (listaMateriales.length > 0) {
@@ -2598,7 +2626,7 @@
       info += '</div>';
 
       if (listaMateriales.length === 0) {
-        info += '<div style="padding:8px; background:rgba(255,255,255,0.78); border:1px dashed rgba(148,163,184,0.8); border-radius:6px; color:var(--text-muted); font-size:11px; text-align:center;">Sin materiales pendientes en requisición</div>';
+        info += '<div style="padding:8px; background:#FFFFFF; border:1px dashed var(--border); border-radius:6px; color:var(--text-muted); font-size:11px; text-align:center;">Sin materiales pendientes en requisición</div>';
       } else {
         for (var idx = 0; idx < listaMateriales.length; idx++) {
           var matItem = listaMateriales[idx];
@@ -2607,7 +2635,7 @@
             ? '<span style="font-size:9px; background:#E0F2FE; color:#0284C7; padding:1px 6px; border-radius:8px; font-weight:700;">En Requisición</span>'
             : '<span style="font-size:9px; background:#FEF3C7; color:#B45309; padding:1px 6px; border-radius:8px; font-weight:700;">Pendiente Proveedor</span>';
 
-          info += '<div style="background:rgba(255,255,255,0.85); border:1px solid rgba(203,213,225,0.75); border-left:3px solid ' + borderColor + '; border-radius:6px; padding:8px 10px; margin-bottom:6px;">';
+          info += '<div style="background:#FFFFFF; border:1px solid var(--border); border-left:3px solid ' + borderColor + '; border-radius:6px; padding:8px 10px; margin-bottom:6px;">';
           info += '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">';
           info += '<div style="font-size:12px; color:var(--text-primary); font-weight:500;">' + escapeHtml(matItem.material) + '</div>';
           info += badgeEstado;
@@ -2697,12 +2725,8 @@
         '• *Tienda:* ' + (item.tienda || '—')
       ];
 
-      if (item.area) {
-        lineas.push('• *Área:* ' + item.area);
-      }
-      if (item.equipo) {
-        lineas.push('• *Equipo:* ' + item.equipo);
-      }
+      if (item.area) lineas.push('• *Área:* ' + item.area);
+      if (item.equipo) lineas.push('• *Equipo:* ' + item.equipo);
 
       lineas.push('• *Descripción del Servicio:* ' + (item.servicio || '—'));
       lineas.push('• *Técnico / Contratista:* ' + (item.tecnico || '—'));
@@ -2718,9 +2742,7 @@
           }).join('\n');
         } else {
           var listaMat = String(item.materiales || '').trim().split(/[/|]/);
-          materialesFormateados = listaMat.map(function(m) {
-            return '  - ' + m.trim();
-          }).join('\n');
+          materialesFormateados = listaMat.map(function(m) { return '  - ' + m.trim(); }).join('\n');
         }
 
         lineas.push('• *Descripción del Material:*');
@@ -2885,17 +2907,10 @@
       var lista = document.getElementById('resultadosBuscadorInforme');
       var estado = document.getElementById('estadoBuscadorInforme');
 
-      if (bloque) {
-        bloque.style.display = esCoordinadorWeb() ? 'block' : 'none';
-      }
+      if (bloque) bloque.style.display = esCoordinadorWeb() ? 'block' : 'none';
       if (input) input.value = '';
-      if (lista) {
-        lista.innerHTML = '';
-        lista.style.display = 'none';
-      }
-      if (estado) {
-        estado.textContent = radicadoActual ? 'Radicado: ' + radicadoActual : '6 meses';
-      }
+      if (lista) { lista.innerHTML = ''; lista.style.display = 'none'; }
+      if (estado) estado.textContent = radicadoActual ? 'Radicado: ' + radicadoActual : '6 meses';
       cacheResultadosInforme = [];
     }
 
