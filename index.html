@@ -1211,7 +1211,7 @@
       <div class="form-group">
         <label>Correo Gmail</label>
         <div class="input-wrapper">
-          <input type="email" id="inputUser" placeholder="ejemplo@gmail.com" autocomplete="off" oninput="limpiarMensajeLogin()">
+          <input type="email" id="inputUser" name="manttux_user" placeholder="ejemplo@gmail.com" autocomplete="username" oninput="limpiarMensajeLogin()">
           <i class="fas fa-envelope"></i>
         </div>
       </div>
@@ -1219,7 +1219,7 @@
       <div class="form-group">
         <label>Contraseña</label>
         <div class="input-wrapper">
-          <input type="password" id="inputPass" placeholder="Contraseña" autocomplete="off">
+          <input type="password" id="inputPass" name="manttux_pass" placeholder="Contraseña" autocomplete="current-password">
           <i class="fas fa-lock"></i>
         </div>
       </div>
@@ -1450,7 +1450,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- =======================================================================
        MODALES OPERATIVOS
        ======================================================================= -->
@@ -1908,11 +1908,11 @@
 
     function escapeHtml(s) {
       return String(s || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, "");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
     }
 
     function escapeRegExp(string) {
@@ -3637,6 +3637,20 @@
       document.getElementById('modalRegistroPIMO').classList.add('active');
     }
 
+    function previsualizarNombrePorRol() {
+      var rolEl = document.getElementById('regPimoRol');
+      var nomEl = document.getElementById('regPimoNombre');
+      if (!rolEl || !nomEl) return;
+      var rol = rolEl.value;
+      if (rol === 'coordinador') {
+        nomEl.placeholder = 'Ej: ING. JOSÉ LUIS DE ÁVILA';
+      } else if (rol === 'tecnico') {
+        nomEl.placeholder = 'Ej: TEC. JUAN CARLOS PADILLA';
+      } else {
+        nomEl.placeholder = 'Ej: BMS INGENIERIA SAS';
+      }
+    }
+
     async function enviarRegistroPIMO() {
       var payload = {
         nombre: document.getElementById('regPimoNombre').value.trim(),
@@ -3646,8 +3660,8 @@
         hojaInforme: document.getElementById('regPimoSede').value,
         clave: document.getElementById('regPimoClave').value.trim()
       };
-      if (!payload.nombre || !payload.email || payload.clave.length < 6) {
-        showToast('Completa nombre, correo y contraseña (mín. 6 caracteres).', 'warning');
+      if (!payload.nombre || !payload.email || payload.clave.length < 4) {
+        showToast('Completa nombre, correo y contraseña (mín. 4 caracteres).', 'warning');
         return;
       }
       showLoading('Enviando registro regional...');
@@ -3682,8 +3696,8 @@
         nuevaClave: document.getElementById('pwdNueva').value.trim()
       };
       var confirmar = document.getElementById('pwdConfirmar').value.trim();
-      if (!payload.email || !payload.claveActual || payload.nuevaClave.length < 6) {
-        showToast('Completa correo, clave actual y nueva clave (mín. 6 caracteres).', 'warning');
+      if (!payload.email || !payload.claveActual || payload.nuevaClave.length < 4) {
+        showToast('Completa correo, clave actual y nueva clave (mín. 4 caracteres).', 'warning');
         return;
       }
       if (payload.nuevaClave !== confirmar) {
@@ -3754,6 +3768,7 @@
       }
       cont.innerHTML = items.map(function(u, idx) {
         var est = String(u.estado || 'INACTIVO').toUpperCase();
+        var emailEsc = escapeJsString(String(u.email || ''));
         return '<div class="user-pimo-card">' +
           '<div class="user-pimo-top"><div><strong>' + escapeHtml(u.nombre) + '</strong> <span>' + escapeHtml(u.email) + '</span></div>' +
           '<span class="user-pill ' + escapeHtml(est.toLowerCase()) + '">' + escapeHtml(est) + '</span></div>' +
@@ -3768,14 +3783,19 @@
               return '<option value="' + s + '"' + (est === s ? ' selected' : '') + '>' + s + '</option>';
             }).join('') +
           '</select>' +
-          '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ')">Guardar</button>' +
+          '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ',\'' + emailEsc + '\')">Guardar</button>' +
           '</div></div>';
       }).join('');
     }
 
-    async function guardarUsuarioPIMO(idx) {
-      var u = cacheUsuariosPIMO[idx];
-      if (!u) return;
+    async function guardarUsuarioPIMO(idx, emailObjetivo) {
+      var u = cacheUsuariosPIMO.find(function(x) {
+        return String(x.email || '').trim().toLowerCase() === String(emailObjetivo || '').trim().toLowerCase();
+      });
+      if (!u) {
+        showToast('No se encontró el usuario en caché. Recarga la lista.', 'warning');
+        return;
+      }
       var payload = {
         email: u.email,
         rol: document.getElementById('pimoRol_' + idx).value,
@@ -3784,7 +3804,10 @@
       };
       showLoading('Guardando cambios...');
       try {
-        var res = await callBackend('actualizarEstadoUsuarioPIMO', { datos: payload });
+        var res = await callBackend('actualizarEstadoUsuarioPIMO', {
+          emailSolicitante: currentUser.email,
+          datos: payload
+        });
         hideLoading();
         if (res && res.exito) {
           u.rol = payload.rol;
