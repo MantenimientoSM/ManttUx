@@ -1365,7 +1365,7 @@
     </div>
   </div>
 
-  <!-- =======================================================================
+<!-- =======================================================================
        MODALES DE ACCESO, AUTOSERVICIO Y GESTIÓN CENTRALIZADA PIMO
        ======================================================================= -->
   <div class="modal-overlay" id="modalRegistroPIMO" onclick="if(event.target === this) cerrarModal('modalRegistroPIMO')">
@@ -1375,13 +1375,39 @@
         <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalRegistroPIMO')"><i class="fas fa-times"></i></button>
       </div>
       <p class="modal-subtitle">Quedará en estado pendiente hasta activación centralizada.</p>
-      <div class="form-group"><label>Nombre completo</label><input type="text" id="regPimoNombre" placeholder="Nombre y apellido"></div>
-      <div class="form-group"><label>Correo Gmail</label><input type="email" id="regPimoEmail" placeholder="coordinador@gmail.com"></div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div class="form-group"><label>Rol</label><select id="regPimoRol"><option value="coordinador">Coordinador Regional</option><option value="tecnico">Técnico</option><option value="contratista">Contratista</option></select></div>
-        <div class="form-group"><label>Sede / Hoja</label><select id="regPimoSede"><option value="SINCELEJO">Sucre / Sincelejo</option><option value="MONTERIA">Córdoba / Montería</option></select></div>
+      <div class="form-group">
+        <label>Nombre completo (MAYÚSCULAS y con tildes)</label>
+        <input
+          type="text"
+          id="regPimoNombre"
+          placeholder="Ej: JOSÉ LUIS DE ÁVILA"
+          oninput="this.value = this.value.toLocaleUpperCase('es-CO')">
       </div>
-      <div class="form-group"><label>Contraseña inicial</label><input type="password" id="regPimoClave" placeholder="Mínimo 4 caracteres"></div>
+      <div class="form-group">
+        <label>Correo Gmail</label>
+        <input type="email" id="regPimoEmail" placeholder="coordinador@gmail.com">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-group">
+          <label>Rol</label>
+          <select id="regPimoRol" onchange="previsualizarNombrePorRol()">
+            <option value="coordinador">Coordinador Regional</option>
+            <option value="tecnico">Técnico</option>
+            <option value="contratista">Contratista</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sede / Hoja</label>
+          <select id="regPimoSede">
+            <option value="SINCELEJO">Sucre / Sincelejo</option>
+            <option value="MONTERIA">Córdoba / Montería</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Contraseña inicial</label>
+        <input type="password" id="regPimoClave" placeholder="Mínimo 6 caracteres">
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn-modal-confirm" onclick="enviarRegistroPIMO()">Enviar Solicitud</button>
         <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalRegistroPIMO')">Cancelar</button>
@@ -1398,7 +1424,7 @@
       <p class="modal-subtitle">Actualiza tu contraseña en la gestión centralizada de usuarios PIMO.</p>
       <div class="form-group"><label>Correo Gmail</label><input type="email" id="pwdEmail" placeholder="usuario@gmail.com"></div>
       <div class="form-group"><label>Contraseña actual</label><input type="password" id="pwdActual" placeholder="Contraseña actual"></div>
-      <div class="form-group"><label>Nueva contraseña</label><input type="password" id="pwdNueva" placeholder="Mínimo 4 caracteres"></div>
+      <div class="form-group"><label>Nueva contraseña</label><input type="password" id="pwdNueva" placeholder="Mínimo 6 caracteres"></div>
       <div class="form-group"><label>Confirmar nueva contraseña</label><input type="password" id="pwdConfirmar" placeholder="Repite la nueva contraseña"></div>
       <div class="modal-actions">
         <button type="button" class="btn-modal-confirm" onclick="enviarCambioClavePIMO()">Actualizar Clave</button>
@@ -1424,7 +1450,7 @@
       </div>
     </div>
   </div>
-
+  
   <!-- =======================================================================
        MODALES OPERATIVOS
        ======================================================================= -->
