@@ -3904,6 +3904,8 @@
         return String(u.nombre || '').toLowerCase().includes(q) ||
                String(u.email || '').toLowerCase().includes(q) ||
                String(u.rol || '').toLowerCase().includes(q) ||
+               String(u.regional || '').toLowerCase().includes(q) ||
+               String(u.zona || u.zona_regional || '').toLowerCase().includes(q) ||
                String(u.estado || '').toLowerCase().includes(q);
       });
       if (!items.length) {
@@ -3912,22 +3914,37 @@
       }
       cont.innerHTML = items.map(function(u, idx) {
         var est = String(u.estado || 'INACTIVO').toUpperCase();
+        var reg = String(u.regional || 'COSTA 2').toUpperCase();
+        var zona = String(u.zona || u.zona_regional || 'SINCELEJO').toUpperCase();
         var emailEsc = escapeJsString(String(u.email || ''));
         return '<div class="user-pimo-card">' +
-          '<div class="user-pimo-top"><div><strong>' + escapeHtml(u.nombre) + '</strong> <span>' + escapeHtml(u.email) + '</span></div>' +
-          '<span class="user-pill ' + escapeHtml(est.toLowerCase()) + '">' + escapeHtml(est) + '</span></div>' +
-          '<div class="user-pimo-controls">' +
-          '<select id="pimoRol_' + idx + '">' +
-            ['coordinador', 'tecnico', 'contratista'].map(function(r) {
-              return '<option value="' + r + '"' + (String(u.rol || '').toLowerCase() === r ? ' selected' : '') + '>' + r.toUpperCase() + '</option>';
-            }).join('') +
-          '</select>' +
-          '<select id="pimoEst_' + idx + '">' +
-            ['ACTIVO', 'INACTIVO', 'RETIRADO'].map(function(s) {
-              return '<option value="' + s + '"' + (est === s ? ' selected' : '') + '>' + s + '</option>';
-            }).join('') +
-          '</select>' +
-          '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ',\'' + emailEsc + '\')">Guardar</button>' +
+          '<div class="user-pimo-top" style="gap:6px;">' +
+            '<input type="text" id="pimoNom_' + idx + '" value="' + escapeHtml(u.nombre) + '" oninput="this.value=this.value.toLocaleUpperCase(\'es-CO\')" style="flex:1; min-width:180px; padding:6px 8px; font-weight:700; font-size:12px; border:1px solid var(--border); border-radius:6px;">' +
+            '<span style="font-size:11px; color:var(--text-secondary);">' + escapeHtml(u.email) + '</span>' +
+            '<span class="user-pill ' + escapeHtml(est.toLowerCase()) + '">' + escapeHtml(est) + '</span>' +
+          '</div>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr auto; gap:6px; align-items:center;">' +
+            '<select id="pimoRol_' + idx + '">' +
+              ['coordinador', 'tecnico', 'contratista'].map(function(r) {
+                return '<option value="' + r + '"' + (String(u.rol || '').toLowerCase() === r ? ' selected' : '') + '>' + r.toUpperCase() + '</option>';
+              }).join('') +
+            '</select>' +
+            '<select id="pimoReg_' + idx + '">' +
+              ['COSTA 2', 'COSTA 1', 'ANTIOQUIA', 'SANTANDER', 'OTRA'].map(function(rg) {
+                return '<option value="' + rg + '"' + (reg === rg ? ' selected' : '') + '>' + rg + '</option>';
+              }).join('') +
+            '</select>' +
+            '<select id="pimoZona_' + idx + '">' +
+              ['SINCELEJO', 'MONTERIA', 'OTRA'].map(function(zn) {
+                return '<option value="' + zn + '"' + (zona === zn ? ' selected' : '') + '>' + zn + '</option>';
+              }).join('') +
+            '</select>' +
+            '<select id="pimoEst_' + idx + '">' +
+              ['PENDIENTE', 'ACTIVO', 'INACTIVO', 'RETIRADO'].map(function(s) {
+                return '<option value="' + s + '"' + (est === s ? ' selected' : '') + '>' + s + '</option>';
+              }).join('') +
+            '</select>' +
+            '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ',\'' + emailEsc + '\')">Guardar</button>' +
           '</div></div>';
       }).join('');
     }
@@ -3942,19 +3959,26 @@
       }
       var payload = {
         email: u.email,
+        nombre: document.getElementById('pimoNom_' + idx).value.trim().toUpperCase(),
         rol: document.getElementById('pimoRol_' + idx).value,
+        regional: document.getElementById('pimoReg_' + idx).value,
+        zona: document.getElementById('pimoZona_' + idx).value,
         estado: document.getElementById('pimoEst_' + idx).value,
         emailSolicitante: currentUser.email
       };
       showLoading('Guardando cambios...');
       try {
-        var res = await callBackend('actualizarEstadoUsuarioPIMO', {
-          emailSolicitante: currentUser.email,
-          datos: payload
+        var res = await callBackend('aprobarOActualizarUsuarioPIMO', {
+          payload: payload,
+          emailSolicitante: currentUser.email
         });
         hideLoading();
         if (res && res.exito) {
+          u.nombre = payload.nombre;
           u.rol = payload.rol;
+          u.regional = payload.regional;
+          u.zona = payload.zona;
+          u.zona_regional = payload.zona;
           u.estado = payload.estado;
           renderUsuariosPIMO();
           showToast(res.mensaje || 'Usuario actualizado.', 'success');
