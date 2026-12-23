@@ -81,7 +81,7 @@
       z-index: 0;
       pointer-events: none;
       background-color: #D30617;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF1E2D'/%3E%3Cstop offset='55%25' stop-color='%23D30617'/%3E%3Cstop offset='100%25' stop-color='%23B80514'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23r)'/%3E%3Cpath d='M0,0 L760,0 C620,240 480,460 320,900 L0,900 Z' fill='%23FF2A39' opacity='0.18'/%3E%3Cpath d='M920,0 L1440,0 L1440,420 C1280,290 1120,160 920,0 Z' fill='%2399000D' opacity='0.22'/%3E%3Cpath d='M1040,0 C1150,95 1270,130 1440,210 L1440,145 C1290,75 1190,45 1110,0 Z' fill='%230050A0'/%3E%3Cpath d='M1010,0 C1130,110 1260,150 1440,235' fill='none' stroke='%23FFFFFF' stroke-width='3' opacity='0.95'/%3E%3Cg transform='translate(20, 120) scale(1.6)' opacity='0.11'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3Cg transform='translate(120, 620) scale(2.1)' opacity='0.09'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF1E2D'/%3E%3Cstop offset='55%25' stop-color='%23D30617'/%3E%3Cstop offset='100%25' stop-color='%23B80514'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23r)'/%3E%3Cpath d='M0,0 L760,0 C620,240 480,460 320,900 L0,900 Z' fill='%23FF2A39' opacity='0.18'/%3E%3Cpath d='M920,0 L1440,0 L1440,420 C1280,290 1120,160 920,0 Z' fill='%2399000D' opacity='0.22'/%3E%3Cpath d='M1040,0 C1150,95 1270,130 1440,210 L1440,145 C1290,75 1190,45 1110,0 Z' fill='%230050A0'/%3E%3Cpath d='M1010,0 C1130,110 1260,150 1440,235' fill='none' stroke='%23FFFFFF' stroke-width='3' opacity='0.95'/%3E%3Cg transform='translate(20, 120) scale(1.6)' opacity='0.09'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3Cg transform='translate(120, 620) scale(2.1)' opacity='0.07'%3E%3Cpath d='M60,10 C35,50 10,75 10,110 C10,140 32,162 60,162 C88,162 110,140 110,110 C110,80 90,62 78,45 C75,65 62,72 52,65 C62,48 64,28 60,10 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -98,26 +98,62 @@
       height: 100vh;
       z-index: 100;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
       padding: 16px;
     }
 
     .login-box {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       border-radius: var(--radius);
-      padding: 28px 20px;
+      padding: 26px 20px 22px;
       width: 100%;
       max-width: 400px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
     }
 
+    .login-submit-outside {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .btn-login-white {
+      width: 100%;
+      padding: 14px;
+      background: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-sm);
+      color: var(--secondary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-login-white:hover {
+      background: #F8FAFC;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+    }
+
+    .btn-login-white:active {
+      transform: translateY(0);
+    }
+
     .login-logo {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .login-logo .logo-icon,
@@ -133,14 +169,6 @@
       padding: 0;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .nav-brand .brand-icon {
-      margin: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      flex-shrink: 0;
     }
 
     .login-logo .logo-icon img,
@@ -159,6 +187,7 @@
 
     .login-logo p {
       font-size: 11px;
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
@@ -170,7 +199,7 @@
     .form-group label {
       display: block;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
       margin-bottom: 6px;
       text-transform: uppercase;
@@ -192,12 +221,17 @@
     .input-wrapper input {
       width: 100%;
       padding: 12px 14px 12px 40px;
-      background: var(--bg-input);
+      background: rgba(255, 255, 255, 0.9);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       font-size: 14px;
       outline: none;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--secondary);
+      background: #FFFFFF;
     }
 
     .btn-primary {
@@ -231,28 +265,30 @@
     }
 
     /* =========================================================================
-       3. NAVEGACIÓN SUPERIOR Y DASHBOARD
+       3. NAVEGACIÓN SUPERIOR Y DASHBOARD (RESPONSIVO PANTALLA COMPLETA)
        ========================================================================= */
     .dashboard {
       display: none;
       position: relative;
       z-index: 10;
       min-height: 100vh;
+      width: 100%;
     }
 
     .top-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      gap: 10px;
+      gap: 16px;
+      width: 100%;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
@@ -261,59 +297,88 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      gap: 16px;
+    }
+
+    .nav-brand .brand-icon {
+      margin: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
     .nav-brand h1 {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       margin: 0;
+      line-height: 1.1;
       color: var(--text-primary);
+    }
+
+    #navUserName {
+      font-size: 13px !important;
+      font-weight: 600;
+      color: var(--text-secondary) !important;
+      margin-top: 2px;
+      display: block;
     }
 
     .btn-logout {
       background: #FEE2E2;
-      border: 1px solid #FCA5A5;
+      border: 1.5px solid #FCA5A5;
       color: #DC2626;
-      padding: 3px 8px;
+      padding: 7px 14px;
       border-radius: var(--radius-xs);
-      font-size: 10px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       margin-left: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-logout:hover {
+      filter: brightness(0.95);
     }
 
     .datetime-container {
       text-align: center;
       background: var(--bg-input);
-      padding: 4px 10px;
+      padding: 7px 16px;
       border-radius: var(--radius-xs);
       border: 1px solid var(--border);
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .clock-time {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--secondary);
       letter-spacing: 0.5px;
       line-height: 1.2;
     }
 
     .clock-date {
-      font-size: 9px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-secondary);
       text-transform: capitalize;
     }
 
     .role-badge {
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -322,18 +387,69 @@
     .role-badge.tecnico { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
     .role-badge.contratista { background: #FEF3C7; color: #D97706; border: 1px solid #FDE68A; }
 
-    @media (max-width: 600px) {
+    /* Ocupa el 100% del ancho de pantalla sin franjas laterales */
+    .main-content {
+      padding: 16px 24px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Pantallas de PC medianas y grandes */
+    @media (min-width: 1200px) {
+      .top-nav {
+        padding: 14px 32px;
+      }
+      .main-content {
+        padding: 18px 32px;
+      }
+      .nav-brand h1 {
+        font-size: 22px;
+      }
+      .nav-brand .brand-icon {
+        width: 52px;
+        height: 52px;
+      }
+      .clock-time {
+        font-size: 16px;
+      }
+      .clock-date {
+        font-size: 13px;
+      }
+    }
+
+    /* Vista móvil */
+    @media (max-width: 768px) {
       .top-nav {
         flex-direction: column;
         align-items: stretch;
-        padding: 8px 10px;
-        gap: 6px;
+        padding: 10px 12px;
+        gap: 8px;
       }
       .nav-brand {
         display: flex;
         justify-content: space-between;
         align-items: center;
         width: 100%;
+        gap: 8px;
+      }
+      .nav-brand .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+      .nav-brand h1 {
+        font-size: 17px;
+      }
+      #navUserName {
+        font-size: 11px !important;
+      }
+      .role-badge {
+        font-size: 10px;
+        padding: 2px 7px;
+      }
+      .btn-logout {
+        padding: 5px 10px;
+        font-size: 11px;
       }
       .datetime-container {
         width: 100%;
@@ -341,16 +457,13 @@
         justify-content: center;
         align-items: center;
         gap: 12px;
-        padding: 4px 8px;
+        padding: 5px 10px;
       }
-      .clock-time { font-size: 12px; }
-      .clock-date { font-size: 10px; }
-    }
-
-    .main-content {
-      padding: 12px;
-      max-width: 1400px;
-      margin: 0 auto;
+      .clock-time { font-size: 13px; font-weight: 800; }
+      .clock-date { font-size: 11px; font-weight: 700; }
+      .main-content {
+        padding: 10px;
+      }
     }
 
     /* =========================================================================
@@ -399,11 +512,11 @@
     .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
 
     .stat-card .stat-number { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-    .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; }
+    .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; }
 
     .section-header {
       position: sticky;
-      top: 56px;
+      top: 72px;
       z-index: 90;
       background: transparent;
       padding: 10px 0;
@@ -505,10 +618,10 @@
       font-size: 11px;
       white-space: nowrap;
       cursor: pointer;
-      font-weight: 500;
+      font-weight: 600;
     }
     .filter-tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
-    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 600; }
+    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 700; }
     .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
 
     /* =========================================================================
@@ -585,7 +698,7 @@
       padding: 4px 8px;
       border-radius: 12px;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -629,7 +742,6 @@
     .acciones-cell { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
     @media (max-width: 768px) {
-      .main-content { padding: 8px; }
       .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
       .data-table { min-width: 860px; }
       .data-table th, .data-table td { padding: 8px 6px; font-size: 11px; }
@@ -706,16 +818,17 @@
       padding: 12px;
       border-radius: var(--radius-xs);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       border: none;
       cursor: pointer;
     }
 
     .btn-modal-confirm { background: var(--primary); color: white; }
     .btn-modal-cancel {
-      background: transparent;
-      border: 1px solid var(--border) !important;
-      color: var(--text-secondary);
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1 !important;
+      color: #334155;
+      font-weight: 700;
     }
 
     .buscador-discreto-informe {
@@ -833,37 +946,40 @@
       display: block;
     }
 
+    /* Glassmorphism refinado para Acciones del Radicado (sin línea roja superior) */
     .modal.modal-glass {
-      background: rgba(255, 255, 255, 0.80);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 22px 44px -10px rgba(15, 23, 42, 0.25);
+      border-top: none;
     }
 
     .modal.modal-frosted-rgba {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
     .modal.modal-frosted-rgba input[type="text"],
     .modal.modal-frosted-rgba select,
     .modal.modal-frosted-rgba textarea {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       border-color: rgba(203, 213, 225, 0.85);
       color: var(--text-primary);
     }
 
     .modal.modal-frosted-rgba .btn-modal-cancel {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(203, 213, 225, 0.85) !important;
-      color: var(--text-primary);
+      background: rgba(241, 245, 249, 0.88);
+      border: 1px solid #CBD5E1 !important;
+      color: #1E293B;
+      font-weight: 700;
     }
 
-    .modal.modal-frosted-rgba .btn-modal-cancel:hover { background: rgba(255, 255, 255, 0.92); }
+    .modal.modal-frosted-rgba .btn-modal-cancel:hover { background: #FFFFFF; }
 
     .modal-glass-header {
       display: flex;
@@ -875,7 +991,7 @@
     .modal-glass-header h2 {
       margin-bottom: 0;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -885,8 +1001,8 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1px solid rgba(203, 213, 225, 0.7);
-      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
@@ -896,7 +1012,7 @@
       transition: all 0.15s ease;
     }
 
-    .btn-close-x:hover { background: rgba(255, 255, 255, 0.92); color: var(--text-primary); }
+    .btn-close-x:hover { background: #FFFFFF; color: var(--text-primary); }
 
     .action-modal-hero {
       text-align: center;
@@ -905,14 +1021,18 @@
       color: var(--text-primary);
       margin-bottom: 10px;
       letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .action-modal-summary {
-      background: rgba(248, 250, 252, 0.65);
-      border: 1px solid rgba(203, 213, 225, 0.65);
+      background: rgba(248, 250, 252, 0.82);
+      border: 1px solid rgba(203, 213, 225, 0.72);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 12px;
     }
 
@@ -929,13 +1049,14 @@
       color: var(--text-primary);
       font-size: 12px;
       line-height: 1.4;
-      font-weight: 500;
+      font-weight: 700;
     }
 
+    /* Botones unificados y compactos en Acciones del Radicado */
     .action-sheet-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
 
     @media (max-width: 420px) {
@@ -947,14 +1068,15 @@
       align-items: center;
       gap: 10px;
       width: 100%;
-      padding: 11px 12px;
+      padding: 9px 11px;
+      min-height: 46px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
       color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
@@ -962,14 +1084,15 @@
     }
 
     .action-tile:hover {
-      background: rgba(255, 255, 255, 0.92);
+      background: #F8FAFC;
+      border-color: #CBD5E1;
       transform: translateY(-1px);
       box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
     }
 
     .action-tile i {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
@@ -978,21 +1101,33 @@
       flex-shrink: 0;
     }
 
-    .action-tile.tile-assign i { background: rgba(254, 243, 199, 0.9); color: #D97706; }
-    .action-tile.tile-supplier i { background: rgba(243, 232, 255, 0.9); color: #7E22CE; }
-    .action-tile.tile-tracking i { background: rgba(224, 242, 254, 0.9); color: #0284C7; }
-    .action-tile.tile-pdf i { background: rgba(254, 226, 226, 0.9); color: var(--primary); }
-    .action-tile.tile-close i { background: rgba(220, 252, 231, 0.9); color: #15803D; }
-    .action-tile.tile-reopen i { background: rgba(224, 242, 254, 0.9); color: var(--secondary); }
+    .action-tile.tile-assign i { background: #E0F2FE; color: #0050A0; }
+    .action-tile.tile-supplier i { background: #F3E8FF; color: #7E22CE; }
+    .action-tile.tile-tracking i { background: #FEF3C7; color: #D97706; }
+    .action-tile.tile-transport i { background: #E0F2FE; color: #0050A0; }
+    .action-tile.tile-pdf {
+      padding: 7px 11px;
+      min-height: 40px;
+    }
+    .action-tile.tile-pdf i {
+      background: #FEE2E2;
+      color: var(--primary);
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+    }
+    .action-tile.tile-close i { background: #DCFCE7; color: #15803D; }
+    .action-tile.tile-reopen i { background: #E0F2FE; color: var(--secondary); }
 
     .modal-glass .btn-modal-cancel {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(203, 213, 225, 0.75) !important;
-      color: var(--text-primary);
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1 !important;
+      color: #1E293B;
+      font-weight: 800;
       transition: background 0.15s ease;
     }
 
-    .modal-glass .btn-modal-cancel:hover { background: rgba(255, 255, 255, 0.9); }
+    .modal-glass .btn-modal-cancel:hover { background: #F1F5F9; }
 
     @media (max-width: 640px) {
       .inv-item-row { grid-template-columns: 44px 1fr 1fr !important; }
@@ -1109,8 +1244,8 @@
       width: 100%;
       padding: 9px 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-input);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--secondary);
       font-family: 'Poppins', sans-serif;
       font-size: 11px;
@@ -1236,18 +1371,23 @@
         </div>
       </div>
 
-      <button class="btn-primary" onclick="login()"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</button>
       <div class="login-actions-grid">
-        <button type="button" class="login-action-link" onclick="abrirModalRegistroPIMO()">
-          <i class="fas fa-user-plus"></i> Registrarse
+        <button type="button" class="login-action-link" onclick="cambiarUsuarioLogin()">
+          <i class="fas fa-right-left"></i> Cambiar usuario
         </button>
-        <button type="button" class="login-action-link" onclick="abrirModalCambiarClave()">
+        <button type="button" class="login-action-link" onclick="abrirModalRegistroPIMO()">
+          <i class="fas fa-user-plus"></i> Registrar Usuario
+        </button>
+        <button type="button" class="login-action-link full-span" onclick="abrirModalCambiarClave()">
           <i class="fas fa-key"></i> Cambiar clave
         </button>
-        <button type="button" class="login-action-link full-span" onclick="cambiarUsuarioLogin()">
-          <i class="fas fa-right-left"></i> Cambiar usuario guardado
-        </button>
       </div>
+    </div>
+
+    <div class="login-submit-outside">
+      <button type="button" class="btn-login-white" onclick="login()">
+        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+      </button>
     </div>
   </div>
 
@@ -1257,19 +1397,19 @@
   <div class="dashboard" id="dashboardSection">
     <nav class="top-nav">
       <div class="nav-brand">
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
           <div class="brand-icon">
             <img src="icon.png" alt="ManttUx">
           </div>
           <div>
-            <div style="display: flex; align-items: center; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
               <h1>ManttUx</h1>
               <span id="userRoleBadge" class="role-badge"></span>
             </div>
-            <span id="navUserName" style="font-size: 10px; color: var(--text-secondary); display: block;"></span>
+            <span id="navUserName"></span>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:4px;">
+        <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" class="btn-logout" style="background:#EFF6FF; border-color:#BFDBFE; color:var(--secondary);" onclick="abrirModalCambiarClave()">
             <i class="fas fa-key"></i> Clave
           </button>
@@ -1465,7 +1605,7 @@
   <div class="modal-overlay" id="modalAcciones" onclick="if(event.target === this) cerrarModal('modalAcciones')">
     <div class="modal modal-glass">
       <div class="modal-glass-header">
-        <h2><i class="fas fa-sliders-h" style="color:var(--secondary)"></i> Acciones del Radicado</h2>
+        <h2><i class="fas fa-hashtag" style="color:var(--secondary)"></i> Acciones del Radicado</h2>
         <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalAcciones')"><i class="fas fa-times"></i></button>
       </div>
       <div class="action-modal-hero" id="modalAccionesSubtitle"></div>
@@ -1495,7 +1635,7 @@
 
   <div class="modal-overlay" id="modalProveedor">
     <div class="modal modal-frosted-rgba">
-      <h2><i class="fas fa-truck" style="color:var(--secondary)"></i> Asignar Proveedor</h2>
+      <h2><i class="fas fa-truck" style="color:#7E22CE"></i> Asignar Proveedor</h2>
       <p class="modal-subtitle" id="modalProveedorSubtitle"></p>
       <div class="form-group">
         <label>Proveedor (Escriba o Seleccione)</label>
@@ -1511,7 +1651,7 @@
 
   <div class="modal-overlay" id="modalCerrar">
     <div class="modal modal-frosted-rgba">
-      <h2><i class="fas fa-check-circle" style="color:var(--success)"></i> Cerrar Radicado</h2>
+      <h2><i class="fas fa-lock" style="color:var(--success)"></i> Cerrar Radicado</h2>
       <p class="modal-subtitle" id="modalCerrarSubtitle"></p>
       <p style="font-size: 12px; color: var(--text-primary); margin-bottom: 12px;">ManttUx le informa que Estamos Registrando el Cierre de este Radicado se notificara al Coordinador.</p>
       <div class="modal-actions">
@@ -1523,7 +1663,7 @@
 
   <div class="modal-overlay" id="modalSeguimiento">
     <div class="modal modal-frosted-rgba">
-      <h2><i class="fas fa-clipboard-list" style="color:var(--secondary)"></i> ManttUx Seguimiento</h2>
+      <h2><i class="fas fa-book" style="color:#D97706"></i> ManttUx Seguimiento</h2>
       <p class="modal-subtitle" id="modalSeguimientoSubtitle"></p>
       <div id="seguimientoInfo" style="background:rgba(248, 250, 252, 0.72); border-radius:var(--radius-xs); padding:12px; font-size:12px; line-height:1.6; border:1px solid rgba(203, 213, 225, 0.75);"></div>
       <div class="modal-actions">
@@ -2572,8 +2712,8 @@
       var esRequisicion = (item.estado === 'Requisición de materiales') || tieneMaterialesActivos;
       var estaCerrado = item.estado === 'CERRADO' || item.cierre === 'CERRADO' || item.estado === 'SERVICIO DUPLICADO';
 
-      document.getElementById('modalAccionesSubtitle').textContent =
-        'Radicado ' + (item.radicado || '') + ' • ' + (item.tienda || 'Sin tienda');
+      document.getElementById('modalAccionesSubtitle').innerHTML =
+        '<i class="fas fa-hashtag" style="color:var(--secondary)"></i> ' + escapeHtml(item.radicado || '') + ' • ' + escapeHtml(item.tienda || 'Sin tienda');
 
       document.getElementById('modalAccionesResumen').innerHTML =
         '<div class="action-modal-summary-top">' +
@@ -2604,7 +2744,7 @@
 
         tiles +=
           '<button type="button" class="action-tile tile-tracking" onclick="ejecutarAccionDesdeModal(\'seguimiento\')">' +
-            '<i class="fas fa-search"></i>' +
+            '<i class="fas fa-book"></i>' +
             '<span>Ver Detalle</span>' +
           '</button>' +
           '<button type="button" class="action-tile tile-pdf" onclick="ejecutarAccionDesdeModal(\'informe\')">' +
@@ -2615,7 +2755,7 @@
         if (!estaCerrado) {
           tiles +=
             '<button type="button" class="action-tile tile-close" onclick="ejecutarAccionDesdeModal(\'cerrar\')">' +
-              '<i class="fas fa-times-circle"></i>' +
+              '<i class="fas fa-lock"></i>' +
               '<span>Cerrar Radicado</span>' +
             '</button>';
         } else {
@@ -2631,21 +2771,21 @@
         if (!estaCerrado) {
           tiles +=
             '<button type="button" class="action-tile tile-close" onclick="ejecutarAccionDesdeModal(\'cerrar\')">' +
-              '<i class="fas fa-check-circle"></i>' +
+              '<i class="fas fa-lock"></i>' +
               '<span>Cerrar Radicado</span>' +
             '</button>';
         }
         tiles +=
           '<button type="button" class="action-tile tile-tracking" onclick="ejecutarAccionDesdeModal(\'seguimiento\')">' +
-            '<i class="fas fa-box-open"></i>' +
+            '<i class="fas fa-book"></i>' +
             '<span>Ver Servicio</span>' +
           '</button>';
 
         if (isUsuarioInterno) {
           tiles +=
-            '<button type="button" class="action-tile tile-tracking" onclick="ejecutarAccionDesdeModal(\'transporte\')">' +
+            '<button type="button" class="action-tile tile-transport" onclick="ejecutarAccionDesdeModal(\'transporte\')">' +
               '<i class="fas fa-bus"></i>' +
-              '<span>Transporte</span>' +
+              '<span>Registro de Transportes</span>' +
             '</button>';
         }
       }
