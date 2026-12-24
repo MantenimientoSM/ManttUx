@@ -264,374 +264,171 @@
       gap: 8px;
     }
 
-    /* =========================================================================
-       3. NAVEGACIÓN SUPERIOR Y DASHBOARD (RESPONSIVO PANTALLA COMPLETA)
+/* =========================================================================
+       3. NAVEGACIÓN SUPERIOR COMPACTA Y DASHBOARD
        ========================================================================= */
     .dashboard {
       display: none;
-      position: relative;
+      position: fixed;
+      inset: 0;
       z-index: 10;
-      min-height: 100vh;
       width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     .top-nav {
-      background: rgba(255, 255, 255, 0.96);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 52px;
+      min-height: 52px;
+      margin: 0;
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-      padding: 12px 24px;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 6px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      gap: 16px;
-      width: 100%;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+      gap: 12px;
+      box-sizing: border-box;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 16px;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
     }
 
     .nav-brand .brand-icon {
       margin: 0;
-      width: 48px;
-      height: 48px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
     .nav-brand h1 {
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 800;
       margin: 0;
-      line-height: 1.1;
+      line-height: 1.05;
       color: var(--text-primary);
     }
 
     #navUserName {
-      font-size: 13px !important;
+      font-size: 10.5px;
       font-weight: 600;
-      color: var(--text-secondary) !important;
-      margin-top: 2px;
+      color: var(--text-secondary);
       display: block;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-logout {
-      background: #FEE2E2;
-      border: 1.5px solid #FCA5A5;
-      color: #DC2626;
-      padding: 7px 14px;
-      border-radius: var(--radius-xs);
-      font-size: 13px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 700;
+      border-radius: var(--radius-xs);
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: var(--primary);
       cursor: pointer;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-left: 4px;
-      transition: all 0.15s ease;
-    }
-
-    .btn-logout:hover {
-      filter: brightness(0.95);
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .datetime-container {
       text-align: center;
       background: var(--bg-input);
-      padding: 7px 16px;
+      padding: 4px 10px;
       border-radius: var(--radius-xs);
       border: 1px solid var(--border);
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .clock-time {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--secondary);
-      letter-spacing: 0.5px;
-      line-height: 1.2;
-    }
-
-    .clock-date {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      text-transform: capitalize;
-    }
+    .clock-time { font-size: 12.5px; font-weight: 800; color: var(--secondary); line-height: 1.1; }
+    .clock-date { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); text-transform: capitalize; }
 
     .role-badge {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .role-badge.coordinador { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
     .role-badge.tecnico { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
     .role-badge.contratista { background: #FEF3C7; color: #D97706; border: 1px solid #FDE68A; }
 
-    /* Ocupa el 100% del ancho de pantalla sin franjas laterales */
+    /* El scroll queda encerrado aquí, debajo de la barra */
     .main-content {
-      padding: 16px 24px;
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
-      max-width: 100%;
-      margin: 0 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 14px 16px;
+      margin: 0;
+      box-sizing: border-box;
+      -webkit-overflow-scrolling: touch;
     }
 
-    /* Pantallas de PC medianas y grandes */
-    @media (min-width: 1200px) {
-      .top-nav {
-        padding: 14px 32px;
-      }
-      .main-content {
-        padding: 18px 32px;
-      }
-      .nav-brand h1 {
-        font-size: 22px;
-      }
-      .nav-brand .brand-icon {
-        width: 52px;
-        height: 52px;
-      }
-      .clock-time {
-        font-size: 16px;
-      }
-      .clock-date {
-        font-size: 13px;
-      }
-    }
-
-    /* Vista móvil */
     @media (max-width: 768px) {
       .top-nav {
+        height: auto;
+        min-height: 78px;
         flex-direction: column;
         align-items: stretch;
-        padding: 10px 12px;
-        gap: 8px;
+        padding: 8px 10px;
+        gap: 6px;
       }
       .nav-brand {
-        display: flex;
         justify-content: space-between;
-        align-items: center;
         width: 100%;
-        gap: 8px;
-      }
-      .nav-brand .brand-icon {
-        width: 40px;
-        height: 40px;
-      }
-      .nav-brand h1 {
-        font-size: 17px;
-      }
-      #navUserName {
-        font-size: 11px !important;
-      }
-      .role-badge {
-        font-size: 10px;
-        padding: 2px 7px;
-      }
-      .btn-logout {
-        padding: 5px 10px;
-        font-size: 11px;
       }
       .datetime-container {
         width: 100%;
-        display: flex;
         justify-content: center;
-        align-items: center;
-        gap: 12px;
-        padding: 5px 10px;
+        padding: 4px 8px;
       }
-      .clock-time { font-size: 13px; font-weight: 800; }
-      .clock-date { font-size: 11px; font-weight: 700; }
       .main-content {
-        padding: 10px;
+        top: 86px; /* espacio para la barra en 2 líneas en móvil */
+        padding: 8px;
       }
     }
 
     /* =========================================================================
-       4. ESTADÍSTICAS, BÚSQUEDA Y FILTROS
+       4. TARJETAS KPI / FILTRO COMPACTAS Y BARRA ÚNICA DE BÚSQUEDA
        ========================================================================= */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(6, 1fr); }
-    }
-
-    .stat-card {
-      background: rgba(255, 255, 255, 0.93);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    .stat-card .stat-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .stat-card.total-mes .stat-icon { background: #E0F2FE; color: var(--secondary); }
-    .stat-card.abiertos .stat-icon { background: #E0F2FE; color: var(--info-light); }
-    .stat-card.sin-asignar .stat-icon { background: #FEE2E2; color: var(--danger); }
-    .stat-card.en-proceso .stat-icon { background: #FEF3C7; color: var(--accent-dark); }
-    .stat-card.requisicion .stat-icon { background: #F3E8FF; color: #9333EA; }
-    .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
-
-    .stat-card .stat-number { font-size: 18px; font-weight: 800; color: var(--text-primary); }
-    .stat-card .stat-label { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; }
-
-    .section-header {
-      position: sticky;
-      top: 72px;
-      z-index: 90;
-      background: transparent;
-      padding: 10px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .search-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .search-bar { flex: 1; position: relative; min-width: 0; }
-    .search-bar input {
-      width: 100%;
-      padding: 10px 14px 10px 36px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 20px;
-      color: var(--text-primary);
-      font-size: 13px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    }
-    .search-bar i {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }
-
-    .btn-panel-informe {
-      min-height: 38px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #FFFFFF;
-      border: 1px solid var(--primary);
-      font-family: 'Poppins', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(211, 6, 23, 0.22);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .btn-panel-informe:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(211, 6, 23, 0.28);
-    }
-
-    .btn-panel-transporte {
-      min-height: 38px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
-      color: #FFFFFF;
-      border: 1px solid var(--secondary);
-      font-family: 'Poppins', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(0, 80, 160, 0.2);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .btn-panel-transporte:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(0, 80, 160, 0.28);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .filter-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; flex: 1; align-items: center; }
-    .filter-tab {
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 20px;
-      color: #334155;
-      font-size: 11px;
-      white-space: nowrap;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .filter-tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
-    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 700; }
-    .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-    /* =========================================================================
-       4. ESTADÍSTICAS, BÚSQUEDA Y FILTROS (DISEÑO EJECUTIVO ALINEADO)
-       ========================================================================= */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     @media (min-width: 768px) {
@@ -639,38 +436,43 @@
     }
 
     @media (min-width: 1100px) {
-      .stats-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+      .stats-grid { grid-template-columns: repeat(6, 1fr); gap: 8px; }
     }
 
     .stat-card {
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
 
     .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
       border-color: #CBD5E1;
     }
 
+    .stat-card.active-filter {
+      border: 2px solid var(--secondary);
+      background: #F0F7FF;
+    }
+
     .stat-card .stat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 13px;
       flex-shrink: 0;
       margin-bottom: 0;
     }
@@ -689,18 +491,18 @@
     .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
 
     .stat-card .stat-number {
-      font-size: 22px;
+      font-size: 17px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.05;
       color: var(--text-primary);
     }
 
     .stat-card .stat-label {
-      font-size: 10px;
+      font-size: 9px;
       color: var(--text-secondary);
       text-transform: uppercase;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -708,41 +510,38 @@
 
     .section-header {
       position: sticky;
-      top: 72px;
+      top: 0;
       z-index: 90;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 0 0 10px 0;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
 
     .search-toolbar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       flex-wrap: wrap;
     }
 
-    .search-bar { flex: 1; position: relative; min-width: 220px; }
+    .search-bar { flex: 1; position: relative; min-width: 200px; }
     .search-bar input {
       width: 100%;
-      height: 38px;
-      padding: 0 14px 0 38px;
+      height: 36px;
+      padding: 0 12px 0 34px;
       background: #F8FAFC;
       border: 1px solid #CBD5E1;
-      border-radius: 10px;
+      border-radius: 9px;
       color: var(--text-primary);
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
-      box-shadow: none;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .search-bar input:focus {
@@ -751,25 +550,49 @@
     }
     .search-bar i {
       position: absolute;
-      left: 13px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
+    }
+
+    .btn-month-toggle {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-month-toggle.dos-meses {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #FCD34D;
     }
 
     .btn-panel-informe,
     .btn-panel-transporte,
     .btn-panel-usuarios {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 10px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
       font-family: 'Poppins', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
@@ -802,41 +625,8 @@
       filter: brightness(0.98);
     }
 
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      flex: 1;
-      align-items: center;
-    }
-    .filter-tab {
-      padding: 6px 14px;
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      border-radius: 999px;
-      color: #334155;
-      font-size: 11px;
-      white-space: nowrap;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-    .filter-tab:hover { background: #E2E8F0; }
-    .filter-tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
-    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 700; }
-    .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
-
     /* =========================================================================
-       5. TABLA DE RADICADOS Y BADGES (ALINEACIÓN Y LECTURA LIMPIA)
+       5. TABLA DE RADICADOS Y BADGES
        ========================================================================= */
     .table-container {
       background: rgba(255, 255, 255, 0.98);
@@ -849,7 +639,7 @@
 
     .data-table { width: 100%; min-width: 920px; border-collapse: collapse; }
     .data-table th, .data-table td {
-      padding: 12px 12px;
+      padding: 10px 10px;
       font-size: 12px;
       text-align: left;
       vertical-align: middle;
@@ -955,7 +745,7 @@
     .btn-reprogram { background: #E0F2FE; border-color: #BAE6FD; color: #0284C7; }
     .btn-tracking { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
     .btn-tracking:hover { background: #E2E8F0; border-color: #94A3B8; color: #0F172A; }
-    .btn-refresh { background: #E0F2FE; border-color: #BAE6FD; color: #0284C7; padding: 8px 12px; flex-shrink: 0; }
+    .btn-refresh { background: #E0F2FE; border-color: #BAE6FD; color: #0284C7; padding: 0 11px; flex-shrink: 0; }
     .btn-copy { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
 
     .acciones-cell { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
@@ -1171,7 +961,6 @@
       display: block;
     }
 
-    /* Glassmorphism refinado para Acciones del Radicado (sin línea roja superior) */
     .modal.modal-glass {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
@@ -1277,7 +1066,6 @@
       font-weight: 700;
     }
 
-    /* Botones unificados y compactos en Acciones del Radicado */
     .action-sheet-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1357,7 +1145,8 @@
     @media (max-width: 640px) {
       .inv-item-row { grid-template-columns: 44px 1fr 1fr !important; }
       .btn-panel-informe span.informe-label-text,
-      .btn-panel-transporte span.transporte-label-text { display: none; }
+      .btn-panel-transporte span.transporte-label-text,
+      .btn-panel-usuarios span.usuarios-label-text { display: none; }
       .form-iframe-wrap { height: 420px; }
     }
 
@@ -1490,28 +1279,6 @@
       grid-column: 1 / -1;
     }
 
-    .btn-panel-usuarios {
-      min-height: 38px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      background: #FFFFFF;
-      color: var(--secondary);
-      border: 1.5px solid var(--secondary);
-      font-family: 'Poppins', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-    .btn-panel-usuarios:hover {
-      background: var(--secondary);
-      color: #FFFFFF;
-    }
-
     .user-pimo-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -1529,12 +1296,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .user-pimo-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
     .user-pill {
       padding: 2px 8px;
       border-radius: 10px;
@@ -1545,11 +1306,6 @@
     .user-pill.activo { background: #DCFCE7; color: #15803D; }
     .user-pill.inactivo, .user-pill.pendiente { background: #FEF3C7; color: #B45309; }
     .user-pill.retirado { background: #FEE2E2; color: #DC2626; }
-
-    @media (max-width: 640px) {
-      .btn-panel-usuarios span.usuarios-label-text { display: none; }
-      .user-pimo-controls { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -1622,11 +1378,11 @@
   <div class="dashboard" id="dashboardSection">
     <nav class="top-nav">
       <div class="nav-brand">
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px; min-width:0;">
           <div class="brand-icon">
             <img src="icon.png" alt="ManttUx">
           </div>
-          <div>
+          <div style="min-width:0;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <h1>ManttUx</h1>
               <span id="userRoleBadge" class="role-badge"></span>
@@ -1634,7 +1390,7 @@
             <span id="navUserName"></span>
           </div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
           <button type="button" class="btn-logout" style="background:#EFF6FF; border-color:#BFDBFE; color:var(--secondary);" onclick="abrirModalCambiarClave()">
             <i class="fas fa-key"></i> Clave
           </button>
@@ -1649,43 +1405,43 @@
     </nav>
 
     <div class="main-content">
-<div class="stats-grid" id="statsGrid">
-        <div class="stat-card total-mes" onclick="filterByStatus('todos')">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card total-mes active-filter" onclick="filterByStatus('todos', this)">
           <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statTotalMes">0</div>
             <div class="stat-label">Total Mes</div>
           </div>
         </div>
-        <div class="stat-card abiertos" onclick="filterByStatus('abiertos')">
+        <div class="stat-card abiertos" onclick="filterByStatus('abiertos', this)">
           <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statAbiertos">0</div>
             <div class="stat-label">Abiertos</div>
           </div>
         </div>
-        <div class="stat-card sin-asignar" id="statSinAsignarCard" onclick="filterByStatus('Sin asignar')">
+        <div class="stat-card sin-asignar" id="statSinAsignarCard" onclick="filterByStatus('Sin asignar', this)">
           <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statSinAsignar">0</div>
             <div class="stat-label">Sin Asignar</div>
           </div>
         </div>
-        <div class="stat-card en-proceso" onclick="filterByStatus('En Proceso')">
+        <div class="stat-card en-proceso" onclick="filterByStatus('En Proceso', this)">
           <div class="stat-icon"><i class="fas fa-cogs"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statEnProceso">0</div>
             <div class="stat-label">En Proceso</div>
           </div>
         </div>
-        <div class="stat-card requisicion" onclick="filterByStatus('Requisición de materiales')">
+        <div class="stat-card requisicion" onclick="filterByStatus('Requisición de materiales', this)">
           <div class="stat-icon"><i class="fas fa-box-open"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statRequisicion">0</div>
             <div class="stat-label">Req. Mat.</div>
           </div>
         </div>
-        <div class="stat-card cerrados" onclick="filterByStatus('CERRADO')">
+        <div class="stat-card cerrados" onclick="filterByStatus('CERRADO', this)">
           <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
           <div class="stat-info">
             <div class="stat-number" id="statCerrados">0</div>
@@ -1693,37 +1449,36 @@
           </div>
         </div>
       </div>
-      
+
       <div class="section-header">
         <div class="search-toolbar">
           <div class="search-bar">
             <i class="fas fa-search"></i>
             <input type="text" id="searchInput" placeholder="Buscar radicado, tienda, área o equipo..." oninput="filterTableDebounced()">
           </div>
+
+          <button type="button" class="btn-month-toggle" id="btnFilterMonth" onclick="toggleMonthFilter()" title="Cambiar rango entre Mes Actual y Últimos 2 Meses">
+            <i class="fas fa-calendar-check"></i> Mes Actual
+          </button>
+
           <button type="button" class="btn-panel-usuarios" id="btnPanelUsuariosPIMO" style="display:none;" title="Gestión centralizada de usuarios PIMO" onclick="abrirModalGestionUsuariosPIMO()">
             <i class="fas fa-users-cog"></i>
             <span class="usuarios-label-text">Usuarios</span>
           </button>
+
           <button type="button" class="btn-panel-transporte" id="btnAbrirFormularioTransporte" style="display:none;" title="Relación de transporte de los técnicos" onclick="abrirModalFormularioTransporte()">
             <i class="fas fa-bus"></i>
             <span class="transporte-label-text">Transporte</span>
           </button>
+
           <button type="button" class="btn-panel-informe" id="btnPanelInformePDF" style="display:none;" title="Abrir Informe / Acta PDF" onclick="abrirModalInformeDesdePanel()">
             <i class="fas fa-file-pdf"></i>
             <span class="informe-label-text">Informe / Acta PDF</span>
           </button>
-        </div>
 
-        <div class="filter-row">
-          <div class="filter-tabs">
-            <button class="filter-tab month-toggle active" id="btnFilterMonth" onclick="toggleMonthFilter()"><i class="fas fa-calendar-check"></i> Mes Actual</button>
-            <button class="filter-tab active" onclick="filterByStatus('todos', this)">Todos</button>
-            <button class="filter-tab" id="tabSinAsignar" onclick="filterByStatus('Sin asignar', this)">Sin Asignar</button>
-            <button class="filter-tab" onclick="filterByStatus('En Proceso', this)">En Proceso</button>
-            <button class="filter-tab" onclick="filterByStatus('Requisición de materiales', this)">Req. Mat.</button>
-            <button class="filter-tab" onclick="filterByStatus('CERRADO', this)">Cerrados</button>
-          </div>
-          <button type="button" class="btn-action btn-refresh" title="Sincronizar Datos" onclick="refreshData(true)"><i class="fas fa-sync-alt"></i></button>
+          <button type="button" class="btn-action btn-refresh" style="height:36px; min-height:36px; margin:0;" title="Sincronizar Datos" onclick="refreshData(true)">
+            <i class="fas fa-sync-alt"></i>
+          </button>
         </div>
       </div>
 
@@ -2185,12 +1940,12 @@
             if (!payload.usuarioEmail) payload.usuarioEmail = currentUser.email;
             if (!payload.emailSolicitante) payload.emailSolicitante = currentUser.email;
           }
-           const response = await fetch(BACKEND_URL + '?_t=' + Date.now(), {
-           method: 'POST',
-           cache: 'no-store',
-           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-           body: JSON.stringify(payload)
-           });
+          const response = await fetch(BACKEND_URL + '?_t=' + Date.now(), {
+            method: 'POST',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
           return await response.json();
         } catch (error) {
           throw new Error("Error de conexión con el servidor: " + error.message);
@@ -2446,15 +2201,16 @@
 
       actualizarVisibilidadFormularioTransporte();
 
+      var tabSinAsignar = document.getElementById('tabSinAsignar');
       if (isCoordinador) {
         document.getElementById('colTecnico').style.display = 'table-cell';
-        document.getElementById('statSinAsignarCard').style.display = 'block';
-        document.getElementById('tabSinAsignar').style.display = 'inline-block';
+        document.getElementById('statSinAsignarCard').style.display = 'flex';
+        if (tabSinAsignar) tabSinAsignar.style.display = 'inline-block';
         solicitarPermisoNotificacionCoordinadorPC();
       } else {
         document.getElementById('colTecnico').style.display = 'none';
         document.getElementById('statSinAsignarCard').style.display = 'none';
-        document.getElementById('tabSinAsignar').style.display = 'none';
+        if (tabSinAsignar) tabSinAsignar.style.display = 'none';
         solicitarPermisoNotificaciones();
       }
 
@@ -2667,7 +2423,7 @@
       temporizadorSincro = setTimeout(cicloSincronizacion, ms);
     }
 
-async function cicloSincronizacion() {
+    async function cicloSincronizacion() {
       if (!currentUser) return;
 
       if (document.hidden || sincronizandoEnCurso) {
@@ -2691,7 +2447,6 @@ async function cicloSincronizacion() {
           await refreshData(false);
         } else {
           contadorCiclosSinCambio++;
-          // Respaldo cada 6 ciclos (~30 s): detecta ediciones manuales en la hoja aunque el timestamp no cambie
           if (contadorCiclosSinCambio >= 6) {
             contadorCiclosSinCambio = 0;
             await refreshData(false);
@@ -2733,12 +2488,14 @@ async function cicloSincronizacion() {
     function toggleMonthFilter() {
       filterOnlyCurrentMonth = !filterOnlyCurrentMonth;
       var btn = document.getElementById('btnFilterMonth');
-      if (filterOnlyCurrentMonth) {
-        btn.classList.add('active');
-        btn.innerHTML = '<i class="fas fa-calendar-check"></i> Mes Actual';
-      } else {
-        btn.classList.remove('active');
-        btn.innerHTML = '<i class="fas fa-history"></i> Últimos 2 Meses';
+      if (btn) {
+        if (filterOnlyCurrentMonth) {
+          btn.classList.remove('dos-meses');
+          btn.innerHTML = '<i class="fas fa-calendar-check"></i> Mes Actual';
+        } else {
+          btn.classList.add('dos-meses');
+          btn.innerHTML = '<i class="fas fa-history"></i> Últimos 2 Meses';
+        }
       }
       refreshData(true);
     }
@@ -2933,11 +2690,15 @@ async function cicloSincronizacion() {
       return 'sin-asignar';
     }
 
-    function filterByStatus(s, btnElem) {
+    function filterByStatus(s, cardElem) {
       currentFilter = s;
-      var tabs = document.querySelectorAll('.filter-tab:not(.month-toggle)');
-      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-      if (btnElem) btnElem.classList.add('active');
+      var cards = document.querySelectorAll('.stat-card');
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active-filter');
+      if (cardElem) {
+        cardElem.classList.add('active-filter');
+      } else if (window.event && window.event.currentTarget && window.event.currentTarget.classList.contains('stat-card')) {
+        window.event.currentTarget.classList.add('active-filter');
+      }
       renderTable();
     }
 
@@ -4082,7 +3843,7 @@ async function cicloSincronizacion() {
       document.getElementById('modalCambiarClave').classList.add('active');
     }
 
-async function enviarCambioClavePIMO() {
+    async function enviarCambioClavePIMO() {
       var payload = {
         email: document.getElementById('pwdEmail').value.trim().toLowerCase(),
         claveActual: String(document.getElementById('pwdActual').value || '').trim(),
