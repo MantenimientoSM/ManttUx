@@ -625,41 +625,260 @@
     .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
 
     /* =========================================================================
-       5. TABLA DE RADICADOS Y BADGES
+       4. ESTADÍSTICAS, BÚSQUEDA Y FILTROS (DISEÑO EJECUTIVO ALINEADO)
        ========================================================================= */
-    .table-container {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: var(--radius-sm);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .data-table { width: 100%; min-width: 820px; border-collapse: collapse; }
-    .data-table th, .data-table td { padding: 11px 10px; font-size: 12px; text-align: left; vertical-align: middle; }
-    .data-table thead th {
-      background: rgba(248, 250, 252, 0.96);
-      color: var(--text-secondary);
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      border-color: #CBD5E1;
+    }
+
+    .stat-card .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-bottom: 0;
+    }
+
+    .stat-card .stat-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stat-card.total-mes .stat-icon { background: #E0F2FE; color: var(--secondary); }
+    .stat-card.abiertos .stat-icon { background: #DBEAFE; color: #0284C7; }
+    .stat-card.sin-asignar .stat-icon { background: #FEE2E2; color: var(--danger); }
+    .stat-card.en-proceso .stat-icon { background: #FEF3C7; color: var(--accent-dark); }
+    .stat-card.requisicion .stat-icon { background: #F3E8FF; color: #9333EA; }
+    .stat-card.cerrados .stat-icon { background: #DCFCE7; color: var(--success); }
+
+    .stat-card .stat-number {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .stat-card .stat-label {
       font-size: 10px;
+      color: var(--text-secondary);
       text-transform: uppercase;
-      border-bottom: 1px solid var(--border);
       font-weight: 700;
       letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .data-table tbody tr { border-bottom: 1px solid var(--border); }
+
+    .section-header {
+      position: sticky;
+      top: 72px;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .search-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .search-bar { flex: 1; position: relative; min-width: 220px; }
+    .search-bar input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 38px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      box-shadow: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .search-bar input:focus {
+      background: #FFFFFF;
+      border-color: var(--secondary);
+    }
+    .search-bar i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .btn-panel-informe,
+    .btn-panel-transporte,
+    .btn-panel-usuarios {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-panel-informe {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+      box-shadow: 0 4px 10px rgba(211, 6, 23, 0.22);
+    }
+
+    .btn-panel-transporte {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+      color: #FFFFFF;
+      border: 1px solid var(--secondary);
+      box-shadow: 0 4px 10px rgba(0, 80, 160, 0.20);
+    }
+
+    .btn-panel-usuarios {
+      background: #FFFFFF;
+      color: var(--secondary);
+      border: 1.5px solid var(--secondary);
+    }
+
+    .btn-panel-informe:hover,
+    .btn-panel-transporte:hover,
+    .btn-panel-usuarios:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.98);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      flex: 1;
+      align-items: center;
+    }
+    .filter-tab {
+      padding: 6px 14px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 999px;
+      color: #334155;
+      font-size: 11px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .filter-tab:hover { background: #E2E8F0; }
+    .filter-tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+    .filter-tab.month-toggle { background: #FEF3C7; color: var(--accent-dark); border-color: #FDE68A; font-weight: 700; }
+    .filter-tab.month-toggle.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* =========================================================================
+       5. TABLA DE RADICADOS Y BADGES (ALINEACIÓN Y LECTURA LIMPIA)
+       ========================================================================= */
+    .table-container {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    .data-table { width: 100%; min-width: 920px; border-collapse: collapse; }
+    .data-table th, .data-table td {
+      padding: 12px 12px;
+      font-size: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .data-table thead th {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #E2E8F0;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .data-table tbody tr {
+      border-bottom: 1px solid #E2E8F0;
+      transition: background 0.12s ease;
+    }
+    .data-table tbody tr:last-child { border-bottom: none; }
     .data-table tbody tr:hover { background: #F8FAFC; }
 
     .data-table tbody tr.row-material-en-proceso {
       background: #FAF5FF;
-      box-shadow: inset 3px 0 0 #9333EA;
+      box-shadow: inset 4px 0 0 #9333EA;
     }
     .data-table tbody tr.row-material-en-proceso:hover { background: #F3E8FF; }
 
     .servicio-cell {
-      max-width: 175px;
+      max-width: 240px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -667,12 +886,12 @@
     }
 
     .area-equipo-cell {
-      max-width: 130px;
+      max-width: 150px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       color: var(--text-primary);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 500;
     }
 
@@ -695,7 +914,7 @@
     }
 
     .estado-badge {
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 12px;
       font-size: 10px;
       font-weight: 700;
@@ -739,7 +958,13 @@
     .btn-refresh { background: #E0F2FE; border-color: #BAE6FD; color: #0284C7; padding: 8px 12px; flex-shrink: 0; }
     .btn-copy { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
 
-    .acciones-cell { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .acciones-cell { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      text-align: center;
+      white-space: nowrap;
+    }
 
     @media (max-width: 768px) {
       .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
@@ -1424,39 +1649,51 @@
     </nav>
 
     <div class="main-content">
-      <div class="stats-grid" id="statsGrid">
+<div class="stats-grid" id="statsGrid">
         <div class="stat-card total-mes" onclick="filterByStatus('todos')">
           <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
-          <div class="stat-number" id="statTotalMes">0</div>
-          <div class="stat-label">Total Carga Mes</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statTotalMes">0</div>
+            <div class="stat-label">Total Mes</div>
+          </div>
         </div>
         <div class="stat-card abiertos" onclick="filterByStatus('abiertos')">
           <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
-          <div class="stat-number" id="statAbiertos">0</div>
-          <div class="stat-label">Abiertos</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statAbiertos">0</div>
+            <div class="stat-label">Abiertos</div>
+          </div>
         </div>
         <div class="stat-card sin-asignar" id="statSinAsignarCard" onclick="filterByStatus('Sin asignar')">
           <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
-          <div class="stat-number" id="statSinAsignar">0</div>
-          <div class="stat-label">Sin Asignar</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statSinAsignar">0</div>
+            <div class="stat-label">Sin Asignar</div>
+          </div>
         </div>
         <div class="stat-card en-proceso" onclick="filterByStatus('En Proceso')">
           <div class="stat-icon"><i class="fas fa-cogs"></i></div>
-          <div class="stat-number" id="statEnProceso">0</div>
-          <div class="stat-label">En Proceso</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statEnProceso">0</div>
+            <div class="stat-label">En Proceso</div>
+          </div>
         </div>
         <div class="stat-card requisicion" onclick="filterByStatus('Requisición de materiales')">
           <div class="stat-icon"><i class="fas fa-box-open"></i></div>
-          <div class="stat-number" id="statRequisicion">0</div>
-          <div class="stat-label">Req. Mat.</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statRequisicion">0</div>
+            <div class="stat-label">Req. Mat.</div>
+          </div>
         </div>
         <div class="stat-card cerrados" onclick="filterByStatus('CERRADO')">
           <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
-          <div class="stat-number" id="statCerrados">0</div>
-          <div class="stat-label">Cerrados</div>
+          <div class="stat-info">
+            <div class="stat-number" id="statCerrados">0</div>
+            <div class="stat-label">Cerrados</div>
+          </div>
         </div>
       </div>
-
+      
       <div class="section-header">
         <div class="search-toolbar">
           <div class="search-bar">
