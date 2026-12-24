@@ -3833,19 +3833,23 @@
       document.getElementById('modalCambiarClave').classList.add('active');
     }
 
-    async function enviarCambioClavePIMO() {
+async function enviarCambioClavePIMO() {
       var payload = {
         email: document.getElementById('pwdEmail').value.trim().toLowerCase(),
-        claveActual: document.getElementById('pwdActual').value.trim(),
-        nuevaClave: document.getElementById('pwdNueva').value.trim()
+        claveActual: String(document.getElementById('pwdActual').value || '').trim(),
+        nuevaClave: String(document.getElementById('pwdNueva').value || '').trim()
       };
-      var confirmar = document.getElementById('pwdConfirmar').value.trim();
+      var confirmar = String(document.getElementById('pwdConfirmar').value || '').trim();
       if (!payload.email || !payload.claveActual || payload.nuevaClave.length < 4) {
         showToast('Completa correo, clave actual y nueva clave (mín. 4 caracteres).', 'warning');
         return;
       }
       if (payload.nuevaClave !== confirmar) {
         showToast('La nueva contraseña y su confirmación no coinciden.', 'warning');
+        return;
+      }
+      if (payload.nuevaClave === payload.claveActual) {
+        showToast('La nueva contraseña debe ser diferente a la actual.', 'warning');
         return;
       }
       showLoading('Actualizando contraseña...');
@@ -3860,8 +3864,43 @@
           if (inputPass) inputPass.value = '';
           showToast(res.mensaje || 'Contraseña actualizada.', 'success');
         } else {
+          var cod = String((res && res.codigo) || '');
           showToast((res && res.mensaje) || 'No se pudo cambiar la contraseña.', 'warning');
+          if (cod.indexOf('USUARIO_') === 0 && currentUser) {
+            cerrarModal('modalCambiarClave');
+            logout();
+          }
         }
+      } catch (err) {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function restablecerClaveCoordinadorPIMO(emailObjetivo) {
+      if (!esCoordinadorWeb()) {
+        showToast('Solo Coordinador puede restablecer claves.', 'warning');
+        return;
+      }
+      var nuevoPin = prompt('Ingresa el nuevo PIN/clave (mínimo 4 caracteres) para ' + emailObjetivo + ':');
+      if (nuevoPin === null) return;
+      nuevoPin = String(nuevoPin).trim();
+      if (nuevoPin.length < 4) {
+        showToast('La nueva clave debe tener mínimo 4 caracteres.', 'warning');
+        return;
+      }
+      showLoading('Restableciendo PIN...');
+      try {
+        var res = await callBackend('restablecerClaveUsuarioPIMO', {
+          emailCoordinador: currentUser.email,
+          emailObjetivo: emailObjetivo,
+          nuevaClave: nuevoPin
+        });
+        hideLoading();
+        showToast(
+          (res && res.mensaje) || (res && res.exito ? 'PIN restablecido.' : 'No se pudo restablecer.'),
+          res && res.exito ? 'success' : 'warning'
+        );
       } catch (err) {
         hideLoading();
         showToast('Error: ' + err.message, 'error');
@@ -3944,11 +3983,13 @@
                 return '<option value="' + s + '"' + (est === s ? ' selected' : '') + '>' + s + '</option>';
               }).join('') +
             '</select>' +
-            '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ',\'' + emailEsc + '\')">Guardar</button>' +
+            '<div style="display:flex; gap:4px;">' +
+              '<button type="button" class="btn-action btn-close" onclick="guardarUsuarioPIMO(' + idx + ',\'' + emailEsc + '\')">Guardar</button>' +
+              '<button type="button" class="btn-action btn-reprogram" title="Restablecer PIN" onclick="restablecerClaveCoordinadorPIMO(\'' + emailEsc + '\')"><i class="fas fa-key"></i> PIN</button>' +
+            '</div>' +
           '</div></div>';
       }).join('');
     }
-
     async function guardarUsuarioPIMO(idx, emailObjetivo) {
       var u = cacheUsuariosPIMO.find(function(x) {
         return String(x.email || '').trim().toLowerCase() === String(emailObjetivo || '').trim().toLowerCase();
