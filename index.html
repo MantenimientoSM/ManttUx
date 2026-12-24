@@ -60,18 +60,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+      html, body {
       width: 100%;
       height: 100%;
       margin: 0;
       padding: 0;
-      background-color: #D30617;
+      background-color: #F1F5F9; /* Gris pizarra claro y profesional */
       color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* Fondo corporativo unificado para Login e Interfaz Interna */
+    /* Fondo corporativo unificado para Login */
     .bg-pattern {
       position: fixed;
       top: 0;
@@ -275,6 +275,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: linear-gradient(180deg, #E2E8F0 0%, #F1F5F9 180px, #F8FAFC 100%);
     }
 
     .top-nav {
@@ -583,6 +584,8 @@
 
     .btn-panel-informe,
     .btn-panel-transporte,
+    .btn-panel-servicio,
+    .btn-panel-materiales,
     .btn-panel-usuarios {
       height: 36px;
       padding: 0 12px;
@@ -612,6 +615,20 @@
       box-shadow: 0 4px 10px rgba(0, 80, 160, 0.20);
     }
 
+    .btn-panel-servicio {
+      background: linear-gradient(135deg, #0F766E, #14B8A6);
+      color: #FFFFFF;
+      border: 1px solid #0F766E;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.20);
+    }
+
+    .btn-panel-materiales {
+      background: linear-gradient(135deg, #7E22CE, #9333EA);
+      color: #FFFFFF;
+      border: 1px solid #7E22CE;
+      box-shadow: 0 4px 10px rgba(126, 34, 206, 0.20);
+    }
+
     .btn-panel-usuarios {
       background: #FFFFFF;
       color: var(--secondary);
@@ -620,11 +637,12 @@
 
     .btn-panel-informe:hover,
     .btn-panel-transporte:hover,
+    .btn-panel-servicio:hover,
+    .btn-panel-materiales:hover,
     .btn-panel-usuarios:hover {
       transform: translateY(-1px);
       filter: brightness(0.98);
     }
-
     /* =========================================================================
        5. TABLA DE RADICADOS Y BADGES
        ========================================================================= */
@@ -1184,29 +1202,37 @@
        ========================================================================= */
     .toast-container {
       position: fixed;
-      bottom: 16px;
-      right: 12px;
-      left: 12px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 360px;
       z-index: 2000;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
       pointer-events: none;
     }
 
     .toast {
       pointer-events: auto;
-      padding: 12px 16px;
-      border-radius: var(--radius-xs);
-      font-size: 12px;
-      font-weight: 500;
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-primary);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.18);
       transition: all 0.3s ease;
     }
 
@@ -1319,7 +1345,7 @@
   </div>
 
   <!-- =======================================================================
-       LOGIN
+       9. LOGIN
        ======================================================================= -->
   <div class="login-container" id="loginSection">
     <div class="login-box">
@@ -1373,7 +1399,7 @@
   </div>
 
   <!-- =======================================================================
-       DASHBOARD PRINCIPAL
+       10. DASHBOARD PRINCIPAL
        ======================================================================= -->
   <div class="dashboard" id="dashboardSection">
     <nav class="top-nav">
@@ -1471,6 +1497,16 @@
             <span class="transporte-label-text">Transporte</span>
           </button>
 
+          <button type="button" class="btn-panel-servicio" id="btnAbrirFormularioServicio" style="display:none;" title="Solicitud de servicio - Montería/Sincelejo" onclick="abrirModalFormularioServicio()">
+            <i class="fas fa-tools"></i>
+            <span class="servicio-label-text">Sol. Servicio</span>
+          </button>
+
+          <button type="button" class="btn-panel-materiales" id="btnAbrirFormularioMateriales" style="display:none;" title="Solicitud de materiales - Montería/Sincelejo" onclick="abrirModalFormularioMateriales()">
+            <i class="fas fa-boxes-stacked"></i>
+            <span class="materiales-label-text">Sol. Materiales</span>
+          </button>
+
           <button type="button" class="btn-panel-informe" id="btnPanelInformePDF" style="display:none;" title="Abrir Informe / Acta PDF" onclick="abrirModalInformeDesdePanel()">
             <i class="fas fa-file-pdf"></i>
             <span class="informe-label-text">Informe / Acta PDF</span>
@@ -1506,7 +1542,7 @@
   </div>
 
   <!-- =======================================================================
-       MODALES DE ACCESO, AUTOSERVICIO Y GESTIÓN CENTRALIZADA PIMO
+       11. MODALES DE ACCESO, AUTOSERVICIO Y GESTIÓN CENTRALIZADA PIMO
        ======================================================================= -->
   <div class="modal-overlay" id="modalRegistroPIMO" onclick="if(event.target === this) cerrarModal('modalRegistroPIMO')">
     <div class="modal modal-frosted-rgba">
@@ -1561,7 +1597,7 @@
         <h2><i class="fas fa-key" style="color:var(--secondary)"></i> Cambiar Contraseña</h2>
         <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalCambiarClave')"><i class="fas fa-times"></i></button>
       </div>
-      <p class="modal-subtitle">Actualiza tu contraseña en la gestión centralizada de usuarios PIMO.</p>
+      <p class="modal-subtitle">Actualizando tu contraseña en la gestión centralizada de usuarios PIMO.</p>
       <div class="form-group"><label>Correo</label><input type="email" id="pwdEmail" placeholder="usuario@gmail.com"></div>
       <div class="form-group"><label>Contraseña actual</label><input type="password" id="pwdActual" placeholder="Contraseña actual"></div>
       <div class="form-group"><label>Nueva contraseña</label><input type="password" id="pwdNueva" placeholder="Mínimo 4 Números"></div>
@@ -1592,7 +1628,7 @@
   </div>
 
   <!-- =======================================================================
-       MODALES OPERATIVOS
+       12. MODALES OPERATIVOS
        ======================================================================= -->
   <div class="modal-overlay" id="modalAcciones" onclick="if(event.target === this) cerrarModal('modalAcciones')">
     <div class="modal modal-glass">
@@ -1666,7 +1702,7 @@
   </div>
 
   <!-- =======================================================================
-       MODAL RELACIÓN DE TRANSPORTE DE LOS TÉCNICOS (SOLO USUARIOS INTERNOS)
+       13. MODAL RELACIÓN DE TRANSPORTE DE LOS TÉCNICOS (SOLO USUARIOS INTERNOS)
        ======================================================================= -->
   <div class="modal-overlay" id="modalFormularioTransporte" onclick="if(event.target === this) cerrarModal('modalFormularioTransporte')">
     <div class="modal modal-frosted-rgba" style="max-width: 820px;">
@@ -1702,7 +1738,79 @@
   </div>
 
   <!-- =======================================================================
-       MODAL INFORME Y ACTA DE INSPECCIÓN (ROL COORDINADOR)
+       14. MODAL SOLICITUD DE SERVICIO - MONTERÍA / SINCELEJO
+       ======================================================================= -->
+  <div class="modal-overlay" id="modalFormularioServicio" onclick="if(event.target === this) cerrarModal('modalFormularioServicio')">
+    <div class="modal modal-frosted-rgba" style="max-width: 820px;">
+      <div class="modal-glass-header">
+        <h2><i class="fas fa-tools" style="color:#0F766E"></i> Solicitud de servicio - Montería/Sincelejo</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalFormularioServicio')"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-subtitle" id="modalFormularioServicioSubtitle">Formulario interno dentro de ManttUx</p>
+
+      <div class="form-ref-box" id="barraReferenciaServicio">
+        <div class="form-ref-items">
+          <span><b>Negocio/Tienda:</b> <span id="refServTienda">—</span></span>
+          <span><b>Radicado:</b> <span id="refServRadicado">—</span></span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-action btn-copy" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0;" onclick="copiarReferenciaFormulario('refServRadicado', 'refServTienda')">
+            <i class="fas fa-copy"></i> Copiar Radicado / Tienda
+          </button>
+          <a id="enlaceExternoServicio" href="#" target="_blank" rel="noopener" class="btn-action btn-tracking" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0; text-decoration:none;">
+            <i class="fas fa-up-right-from-square"></i> Pestaña Nueva
+          </a>
+        </div>
+      </div>
+
+      <div class="form-iframe-wrap">
+        <iframe id="iframeFormularioServicio" src="about:blank" title="Solicitud de servicio - Montería/Sincelejo" loading="lazy"></iframe>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalFormularioServicio')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       15. MODAL SOLICITUD DE MATERIALES - MONTERÍA / SINCELEJO
+       ======================================================================= -->
+  <div class="modal-overlay" id="modalFormularioMateriales" onclick="if(event.target === this) cerrarModal('modalFormularioMateriales')">
+    <div class="modal modal-frosted-rgba" style="max-width: 820px;">
+      <div class="modal-glass-header">
+        <h2><i class="fas fa-boxes-stacked" style="color:#7E22CE"></i> Solicitud de materiales - Montería/Sincelejo</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalFormularioMateriales')"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-subtitle" id="modalFormularioMaterialesSubtitle">Formulario interno dentro de ManttUx</p>
+
+      <div class="form-ref-box" id="barraReferenciaMateriales">
+        <div class="form-ref-items">
+          <span><b>Negocio/Tienda:</b> <span id="refMatTienda">—</span></span>
+          <span><b>Radicado:</b> <span id="refMatRadicado">—</span></span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-action btn-copy" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0;" onclick="copiarReferenciaFormulario('refMatRadicado', 'refMatTienda')">
+            <i class="fas fa-copy"></i> Copiar Radicado / Tienda
+          </button>
+          <a id="enlaceExternoMateriales" href="#" target="_blank" rel="noopener" class="btn-action btn-tracking" style="min-height:28px; padding:4px 10px; font-size:11px; margin:0; text-decoration:none;">
+            <i class="fas fa-up-right-from-square"></i> Pestaña Nueva
+          </a>
+        </div>
+      </div>
+
+      <div class="form-iframe-wrap">
+        <iframe id="iframeFormularioMateriales" src="about:blank" title="Solicitud de materiales - Montería/Sincelejo" loading="lazy"></iframe>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalFormularioMateriales')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       16. MODAL INFORME Y ACTA DE INSPECCIÓN (ROL COORDINADOR)
        ======================================================================= -->
   <div class="modal-overlay" id="modalInforme">
     <div class="modal" style="max-width: 740px;">
@@ -1825,7 +1933,7 @@
   </div>
 
   <!-- =======================================================================
-       MODAL PREVISUALIZACIÓN Y DESCARGA DE PDF
+       17. MODAL PREVISUALIZACIÓN Y DESCARGA DE PDF
        ======================================================================= -->
   <div class="modal-overlay" id="modalPreviewPdf">
     <div class="modal" style="max-width: 820px;">
@@ -1860,10 +1968,12 @@
 
   <script>
     /* =========================================================================
-       1. CONFIGURACIÓN Y ESTADO GLOBAL
+       18. CONFIGURACIÓN Y ESTADO GLOBAL
        ========================================================================= */
     var BACKEND_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
     var FORMULARIO_TRANSPORTE_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=9cynCCUkQUmivRsNNXEKmHDY7fSEQcJIhMLRmDMlFuJUREVaUkJPRkNXMDVTSFZQUkpYWllDQUhERCQlQCN0PWcu";
+    var FORMULARIO_SERVICIO_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdiPSi-yhH6mbPAjij2D0R5StO73cV3daFPf3MNnhXbAx3AlQ/viewform";
+    var FORMULARIO_MATERIALES_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfEZl_b-9yM2EcMJeYt6jj3uAxwxPfo21U8gu_iVXaQFcleiA/viewform";
 
     var currentUser = null;
     var allData = [];
@@ -1917,7 +2027,7 @@
     ];
 
     /* =========================================================================
-       2. COMUNICACIÓN CON BACKEND, ACCESO INTERNO Y UTILIDADES GENERALES
+       19. COMUNICACIÓN CON BACKEND, ACCESO INTERNO Y UTILIDADES GENERALES
        ========================================================================= */
     async function callBackend(action, params = {}) {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -1987,6 +2097,11 @@
       if (btnTrans) {
         btnTrans.style.display = esUsuarioInternoAutorizado() ? 'inline-flex' : 'none';
       }
+      var haySesion = Boolean(currentUser && currentUser.rol);
+      var btnServ = document.getElementById('btnAbrirFormularioServicio');
+      if (btnServ) btnServ.style.display = haySesion ? 'inline-flex' : 'none';
+      var btnMat = document.getElementById('btnAbrirFormularioMateriales');
+      if (btnMat) btnMat.style.display = haySesion ? 'inline-flex' : 'none';
     }
 
     function abrirModalFormularioTransporte(itemPreseleccionado) {
@@ -2025,6 +2140,63 @@
       var tiendaStr = document.getElementById('refTransTienda').textContent.trim();
       var texto = 'Radicado: ' + radStr + (tiendaStr && tiendaStr !== '—' ? (' - ' + tiendaStr) : '');
       copiarTextoFallback(texto);
+    }
+
+    function copiarReferenciaFormulario(idRadicado, idTienda) {
+      var radStr = (document.getElementById(idRadicado) ? document.getElementById(idRadicado).textContent : '').trim();
+      var tiendaStr = (document.getElementById(idTienda) ? document.getElementById(idTienda).textContent : '').trim();
+      var texto = 'Radicado: ' + radStr + (tiendaStr && tiendaStr !== '—' ? (' - ' + tiendaStr) : '');
+      copiarTextoFallback(texto);
+    }
+
+    function abrirModalFormularioServicio(itemPreseleccionado) {
+      var baseItem = itemPreseleccionado || allData.find(function(d) {
+        return selectedRadicado && String(d.radicado) === String(selectedRadicado);
+      }) || {};
+
+      var radStr = baseItem.radicado || (selectedRadicado || '—');
+      var tiendaStr = baseItem.tienda || '—';
+
+      document.getElementById('modalFormularioServicioSubtitle').textContent =
+        'Usuario: ' + (currentUser && currentUser.nombre ? currentUser.nombre : '');
+      document.getElementById('refServTienda').textContent = tiendaStr;
+      document.getElementById('refServRadicado').textContent = radStr;
+
+      var enlaceExterno = document.getElementById('enlaceExternoServicio');
+      if (enlaceExterno) enlaceExterno.href = FORMULARIO_SERVICIO_URL;
+
+      var iframe = document.getElementById('iframeFormularioServicio');
+      var embedUrl = FORMULARIO_SERVICIO_URL + '?embedded=true';
+      if (iframe && iframe.src !== embedUrl) {
+        iframe.src = embedUrl;
+      }
+
+      document.getElementById('modalFormularioServicio').classList.add('active');
+    }
+
+    function abrirModalFormularioMateriales(itemPreseleccionado) {
+      var baseItem = itemPreseleccionado || allData.find(function(d) {
+        return selectedRadicado && String(d.radicado) === String(selectedRadicado);
+      }) || {};
+
+      var radStr = baseItem.radicado || (selectedRadicado || '—');
+      var tiendaStr = baseItem.tienda || '—';
+
+      document.getElementById('modalFormularioMaterialesSubtitle').textContent =
+        'Usuario: ' + (currentUser && currentUser.nombre ? currentUser.nombre : '');
+      document.getElementById('refMatTienda').textContent = tiendaStr;
+      document.getElementById('refMatRadicado').textContent = radStr;
+
+      var enlaceExterno = document.getElementById('enlaceExternoMateriales');
+      if (enlaceExterno) enlaceExterno.href = FORMULARIO_MATERIALES_URL;
+
+      var iframe = document.getElementById('iframeFormularioMateriales');
+      var embedUrl = FORMULARIO_MATERIALES_URL + '?embedded=true';
+      if (iframe && iframe.src !== embedUrl) {
+        iframe.src = embedUrl;
+      }
+
+      document.getElementById('modalFormularioMateriales').classList.add('active');
     }
 
     function esCoordinadorWeb() {
@@ -2097,7 +2269,7 @@
     }
 
     /* =========================================================================
-       3. SESIÓN, RELOJ Y NOTIFICACIONES
+       20. SESIÓN, RELOJ Y NOTIFICACIONES
        ========================================================================= */
     function startClock() {
       function updateClock() {
@@ -2168,6 +2340,14 @@
       if (btnTrans) btnTrans.style.display = 'none';
       var iframe = document.getElementById('iframeFormularioTransporte');
       if (iframe) iframe.src = 'about:blank';
+      var btnServ = document.getElementById('btnAbrirFormularioServicio');
+      if (btnServ) btnServ.style.display = 'none';
+      var iframeServ = document.getElementById('iframeFormularioServicio');
+      if (iframeServ) iframeServ.src = 'about:blank';
+      var btnMat = document.getElementById('btnAbrirFormularioMateriales');
+      if (btnMat) btnMat.style.display = 'none';
+      var iframeMat = document.getElementById('iframeFormularioMateriales');
+      if (iframeMat) iframeMat.src = 'about:blank';
       document.body.style.overflowY = 'hidden';
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('loginSection').style.display = 'flex';
@@ -2342,7 +2522,7 @@
     }
 
     /* =========================================================================
-       4. SINCRONIZACIÓN, FILTROS Y TABLA PRINCIPAL
+       21. SINCRONIZACIÓN, FILTROS Y TABLA PRINCIPAL
        ========================================================================= */
     async function cargarDatalists() {
       try {
@@ -2645,7 +2825,7 @@
 
         if (filteredLocal.length === 0 && searchTerm.length >= 3) {
           try {
-            var res = await callBackend('buscarRadicadoGlobal', { término: searchTerm });
+            var res = await callBackend('buscarRadicadoGlobal', { termino: searchTerm });
             if (res && res.hallado && res.item) {
               var existe = allData.some(function(d) { return String(d.radicado) === String(res.item.radicado); });
               if (!existe) allData.push(res.item);
@@ -2703,7 +2883,7 @@
     }
 
     /* =========================================================================
-       5. ACCIONES DEL RADICADO, ASIGNACIÓN, CIERRE Y SEGUIMIENTO
+       22. ACCIONES DEL RADICADO, ASIGNACIÓN, CIERRE Y SEGUIMIENTO
        ========================================================================= */
     function abrirModalAcciones(fila, radicado) {
       var item = allData.find(function(d) { return String(d.radicado) === String(radicado); });
@@ -3121,7 +3301,7 @@
     }
 
     /* =========================================================================
-       6. INFORME DE INSPECCIÓN, INVENTARIO, EVIDENCIAS Y PREVISUALIZACIÓN PDF
+       23. INFORME DE INSPECCIÓN, INVENTARIO, EVIDENCIAS Y PREVISUALIZACIÓN PDF
        ========================================================================= */
     function abrirModalInformeDesdePanel() {
       if (!esCoordinadorWeb()) {
@@ -3764,7 +3944,7 @@
     }
 
     /* =========================================================================
-       7. GESTIÓN CENTRALIZADA DE USUARIOS PIMO (REGISTRO, CLAVE Y ADMIN)
+       24. GESTIÓN CENTRALIZADA DE USUARIOS PIMO (REGISTRO, CLAVE Y ADMIN)
        ========================================================================= */
     var cacheUsuariosPIMO = [];
 
@@ -3894,9 +4074,9 @@
       }
       var nuevoPin = prompt('Ingresa el nuevo PIN/clave (mínimo 4 caracteres) para ' + emailObjetivo + ':');
       if (nuevoPin === null) return;
-      nuevoPin = String(nuevoPin).trim();
-      if (nuevoPin.length < 4) {
-        showToast('La nueva clave debe tener mínimo 4 caracteres.', 'warning');
+      nuevoPin = String(nuevoPin || '').trim();
+      if (!nuevoPin || nuevoPin.length < 4) {
+        showToast('La nueva clave/PIN debe tener mínimo 4 caracteres sin espacios vacíos.', 'warning');
         return;
       }
       showLoading('Restableciendo PIN...');
