@@ -1883,6 +1883,7 @@
     var temporizadorSincro = null;
     var clockInterval = null;
     var ultimoTimestampConocido = 0;
+    var contadorCiclosSinCambio = 0;
     var cantidadRadicadosPrevios = -1;
 
     var radicadosConocidos = new Set();
@@ -1947,11 +1948,12 @@
             if (!payload.usuarioEmail) payload.usuarioEmail = currentUser.email;
             if (!payload.emailSolicitante) payload.emailSolicitante = currentUser.email;
           }
-          const response = await fetch(BACKEND_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
+           const response = await fetch(BACKEND_URL + '?_t=' + Date.now(), {
+           method: 'POST',
+           cache: 'no-store',
+           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+           body: JSON.stringify(payload)
+           });
           return await response.json();
         } catch (error) {
           throw new Error("Error de conexión con el servidor: " + error.message);
@@ -2428,7 +2430,7 @@
       temporizadorSincro = setTimeout(cicloSincronizacion, ms);
     }
 
-    async function cicloSincronizacion() {
+async function cicloSincronizacion() {
       if (!currentUser) return;
 
       if (document.hidden || sincronizandoEnCurso) {
@@ -2439,14 +2441,24 @@
       sincronizandoEnCurso = true;
       try {
         var resTs = await callBackend('obtenerUltimaModificacion');
-        var timestampActual = (typeof resTs === 'object' && resTs !== null) ? Number(resTs.timestamp || 0) : Number(resTs || 0);
+        var timestampActual = (typeof resTs === 'object' && resTs !== null)
+          ? Number(resTs.timestamp || 0)
+          : Number(resTs || 0);
 
         erroresSincroConsecutivos = 0;
         intervaloSincroActual = 5000;
 
         if (timestampActual && timestampActual !== ultimoTimestampConocido) {
           ultimoTimestampConocido = timestampActual;
+          contadorCiclosSinCambio = 0;
           await refreshData(false);
+        } else {
+          contadorCiclosSinCambio++;
+          // Respaldo cada 6 ciclos (~30 s): detecta ediciones manuales en la hoja aunque el timestamp no cambie
+          if (contadorCiclosSinCambio >= 6) {
+            contadorCiclosSinCambio = 0;
+            await refreshData(false);
+          }
         }
       } catch (e) {
         erroresSincroConsecutivos++;
