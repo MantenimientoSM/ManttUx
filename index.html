@@ -1241,32 +1241,6 @@
     .toast-error { border-left: 4px solid var(--danger); }
     .toast-info { border-left: 4px solid var(--secondary); border-top: 2px solid var(--primary); }
 
-    .loading-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(244, 246, 249, 0.85);
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .loading-overlay.active { display: flex; }
-
-    .loading-spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -1420,15 +1394,15 @@
 #loadingOverlay,
 .loading-overlay,
 #globalLoader {
-  position: fixed !important;
-  inset: 0 !important;
-  background: rgba(15, 23, 42, 0.35) !important; /* Azul oscuro translúcido */
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35); /* Azul oscuro translúcido */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 9999 !important;
+  z-index: 9999;
 }
 
 /* Tarjeta flotante central */
@@ -2344,18 +2318,15 @@
       document.getElementById('modalFormularioTransporte').classList.add('active');
     }
 
-    function copiarDescripcionTrasladoTransporte() {
-      var radStr = document.getElementById('refTransRadicado').textContent.trim();
-      var tiendaStr = document.getElementById('refTransTienda').textContent.trim();
-      var texto = 'Radicado: ' + radStr + (tiendaStr && tiendaStr !== '—' ? (' - ' + tiendaStr) : '');
-      copiarTextoFallback(texto);
-    }
-
     function copiarReferenciaFormulario(idRadicado, idTienda) {
       var radStr = (document.getElementById(idRadicado) ? document.getElementById(idRadicado).textContent : '').trim();
       var tiendaStr = (document.getElementById(idTienda) ? document.getElementById(idTienda).textContent : '').trim();
       var texto = 'Radicado: ' + radStr + (tiendaStr && tiendaStr !== '—' ? (' - ' + tiendaStr) : '');
       copiarTextoFallback(texto);
+    }
+
+    function copiarDescripcionTrasladoTransporte() {
+      copiarReferenciaFormulario('refTransRadicado', 'refTransTienda');
     }
 
     function abrirModalFormularioServicio(itemPreseleccionado) {
@@ -2605,6 +2576,8 @@ var _barraTimer = null;
       if (clockInterval) clearInterval(clockInterval);
       currentUser = null;
       allData = [];
+      if (typeof allMaterialesData !== 'undefined') allMaterialesData = [];
+      if (typeof cacheUsuariosPIMO !== 'undefined') cacheUsuariosPIMO = [];
       listasInformeCache = null;
       cacheBusqueda6MesesPorTermino = {};
       seqBusquedaInforme++;
@@ -4753,9 +4726,8 @@ function abrirModalAccionesMaterial(filaMaterial, radicado) {
         showToast('Error: ' + err.message, 'error');
       }
     }
-  </script>
 
-<script>
+    // --- Edición directa de materiales ---
 function activarEdicionMaterial(filaMat) {
 if (!esCoordinadorWeb()) return;
   var txt = document.getElementById('txtMat_' + filaMat);
