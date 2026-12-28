@@ -1353,8 +1353,8 @@
         <div class="logo-icon">
           <img src="icon.png" alt="ManttUx">
         </div>
-        <h1>ManttUx</h1>
-        <p>Pimo Olimpica Sucre - Córdoba</p>
+        <h1>ManttUx PIMO</h1>
+        <p>Mantenimiento Olímpica</p>
       </div>
 
       <div class="login-error" id="loginError">
@@ -1410,7 +1410,7 @@
           </div>
           <div style="min-width:0;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <h1>ManttUx</h1>
+              <h1>ManttUx PIMO</h1>
               <span id="userRoleBadge" class="role-badge"></span>
             </div>
             <span id="navUserName"></span>
@@ -2268,7 +2268,7 @@
       }, 3500);
     }
 
-    /* =========================================================================
+/* =========================================================================
        20. SESIÓN, RELOJ Y NOTIFICACIONES
        ========================================================================= */
     function startClock() {
@@ -2453,15 +2453,17 @@
       var tienda = String(item.tienda || 'Sin especificar').trim();
       var servicio = String(item.servicio || 'Sin descripción').trim();
 
-      showToast('Nuevo radicado encontrado: ' + rad + ' — ' + tienda, 'info');
+      showToast('Nuevo radicado: ' + rad + ' — ' + tienda, 'info');
       reproducirSonidoDiscreto();
 
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
-          var notif = new Notification('ManttUx — Nuevo Radicado: ' + rad, {
-            body: 'Tienda: ' + tienda + '\nServicio: ' + servicio,
+          var notif = new Notification('🆕 ' + rad + ' · Tienda ' + tienda, {
+            body: servicio,
+            icon: 'icon.png',
+            badge: 'icon.png',
             tag: 'nuevo-radicado-' + rad,
-            renotify: false
+            renotify: true
           });
           notif.onclick = function() {
             window.focus();
@@ -2474,6 +2476,36 @@
           };
         } catch (e) {
           console.error('Error al disparar notificación del explorador:', e);
+        }
+      }
+    }
+
+    function notificarResumenRadicadosCoordinador(items) {
+      if (!esCoordinadorWeb() || !Array.isArray(items) || items.length === 0) return;
+
+      var total = items.length;
+      var primeros = items.slice(0, 3).map(function(i) { return String(i.radicado).trim(); }).join(', ');
+      var resto = total > 3 ? ' y ' + (total - 3) + ' más' : '';
+
+      showToast(total + ' nuevos radicados: ' + primeros + resto, 'info');
+      reproducirSonidoDiscreto();
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          var notif = new Notification('🆕 ' + total + ' nuevos radicados en ManttUx', {
+            body: 'Radicados: ' + primeros + resto + '\nClic para revisar el panel.',
+            icon: 'icon.png',
+            badge: 'icon.png',
+            tag: 'manttux-resumen-nuevos',
+            renotify: true
+          });
+          notif.onclick = function() {
+            window.focus();
+            filterByStatus('Sin asignar', document.getElementById('statSinAsignarCard'));
+            notif.close();
+          };
+        } catch (e) {
+          console.error('Error al disparar notificación agrupada:', e);
         }
       }
     }
@@ -2501,8 +2533,13 @@
             nuevosItems.push(lista[j]);
           }
         }
-        for (var k = nuevosItems.length - 1; k >= 0; k--) {
-          notificarNuevoRadicadoCoordinador(nuevosItems[k]);
+
+        if (nuevosItems.length === 1 || nuevosItems.length === 2) {
+          for (var k = nuevosItems.length - 1; k >= 0; k--) {
+            notificarNuevoRadicadoCoordinador(nuevosItems[k]);
+          }
+        } else if (nuevosItems.length >= 3) {
+          notificarResumenRadicadosCoordinador(nuevosItems);
         }
       }
 
@@ -2513,13 +2550,16 @@
       if (esDispositivoMovil() && 'Notification' in window && Notification.permission === 'granted') {
         var opciones = {
           body: mensaje,
-          icon: 'https://cdn-icons-png.flaticon.com/512/3119/3119338.png',
+          icon: 'icon.png',
+          badge: 'icon.png',
           vibrate: [200, 100, 200],
-          tag: 'asignacion-servicios'
+          tag: 'asignacion-servicios',
+          renotify: true
         };
         new Notification(titulo, opciones);
       }
     }
+
 
     /* =========================================================================
        21. SINCRONIZACIÓN, FILTROS Y TABLA PRINCIPAL
@@ -4224,3 +4264,4 @@
   </script>
 </body>
 </html>
+
