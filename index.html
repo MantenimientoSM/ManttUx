@@ -1530,11 +1530,11 @@
               <th>Equipo</th>
               <th>Estado</th>
               <th id="colTecnico" style="display:none">Técnico</th>
-              <th>Acciones</th>
+              <th>Gestionar</th>
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="9" style="text-align:center; padding:20px;">Sincronizando...</td></tr>
+            <tr><td colspan="9" style="text-align:center; padding:20px;">Esperando Datos...</td></tr>
           </tbody>
         </table>
       </div>
@@ -2851,7 +2851,7 @@
         }
 
         html += '<td><div class="acciones-cell">';
-        html += '<button type="button" class="btn-action btn-tracking" title="Gestionar Radicado" onclick="abrirModalAcciones(' + item.fila + ',\'' + radJs + '\')">Acciones <i class="fas fa-ellipsis-v"></i></button>';
+        html += '<button type="button" class="btn-action btn-tracking" title="Gestionar Radicado" onclick="abrirModalAcciones(' + item.fila + ',\'' + radJs + '\')">Gestionar <i class="fas fa-ellipsis-v"></i></button>';
         html += '</div></td></tr>';
       }
       tbody.innerHTML = html;
@@ -4264,4 +4264,3 @@
   </script>
 </body>
 </html>
-
