@@ -1332,7 +1332,36 @@
     .user-pill.activo { background: #DCFCE7; color: #15803D; }
     .user-pill.inactivo, .user-pill.pendiente { background: #FEF3C7; color: #B45309; }
     .user-pill.retirado { background: #FEE2E2; color: #DC2626; }
-  </style>
+  
+.stats-dual-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 1100px) {
+  .stats-dual-wrapper {
+    grid-template-columns: 3fr 1fr;
+    align-items: end;
+  }
+}
+.stats-group-title {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--secondary);
+  margin: 0 0 4px 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stats-grid-mat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+</style>
 </head>
 <body>
 
@@ -1431,49 +1460,77 @@
     </nav>
 
     <div class="main-content">
-      <div class="stats-grid" id="statsGrid">
-        <div class="stat-card total-mes active-filter" onclick="filterByStatus('todos', this)">
-          <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statTotalMes">0</div>
-            <div class="stat-label">Total Mes</div>
+      <div class="stats-dual-wrapper">
+        <!-- Bloque 1: Servicios -->
+        <div class="stats-group">
+          <div class="stats-group-title"><i class="fas fa-tools"></i> Servicios</div>
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-card total-mes active-filter" onclick="filterByStatus('todos', this)">
+              <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statTotalMes">0</div>
+                <div class="stat-label">Total Mes</div>
+              </div>
+            </div>
+            <div class="stat-card abiertos" onclick="filterByStatus('abiertos', this)">
+              <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statAbiertos">0</div>
+                <div class="stat-label">Abiertos</div>
+              </div>
+            </div>
+            <div class="stat-card sin-asignar" id="statSinAsignarCard" onclick="filterByStatus('Sin asignar', this)">
+              <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statSinAsignar">0</div>
+                <div class="stat-label">Sin Asignar</div>
+              </div>
+            </div>
+            <div class="stat-card en-proceso" onclick="filterByStatus('En Proceso', this)">
+              <div class="stat-icon"><i class="fas fa-cogs"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statEnProceso">0</div>
+                <div class="stat-label">En Proceso</div>
+              </div>
+            </div>
+            <div class="stat-card requisicion" onclick="filterByStatus('Requisición de materiales', this)">
+              <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statRequisicion">0</div>
+                <div class="stat-label">Req. Mat.</div>
+              </div>
+            </div>
+            <div class="stat-card cerrados" onclick="filterByStatus('CERRADO', this)">
+              <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statCerrados">0</div>
+                <div class="stat-label">Cerrados</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stat-card abiertos" onclick="filterByStatus('abiertos', this)">
-          <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statAbiertos">0</div>
-            <div class="stat-label">Abiertos</div>
+
+        <!-- Bloque 2: Materiales (Hoja Materiales) -->
+        <div class="stats-group">
+          <div class="stats-group-title" style="color:#7E22CE;"><i class="fas fa-boxes-stacked"></i> Materiales</div>
+          <div class="stats-grid-mat" id="statsGridMat">
+            <div class="stat-card mat-total" onclick="filterByStatus('Requisición de materiales', this)">
+              <div class="stat-icon" style="background:#F3E8FF; color:#7E22CE;"><i class="fas fa-cubes"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statMatTotal">0</div>
+                <div class="stat-label">Total Mat.</div>
+              </div>
+            </div>
+            <div class="stat-card mat-cerrados" onclick="filterByStatus('CERRADO', this)">
+              <div class="stat-icon" style="background:#DCFCE7; color:#15803D;"><i class="fas fa-box-check"></i></div>
+              <div class="stat-info">
+                <div class="stat-number" id="statMatCerrados">0</div>
+                <div class="stat-label">Mat. Cerrados</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="stat-card sin-asignar" id="statSinAsignarCard" onclick="filterByStatus('Sin asignar', this)">
-          <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statSinAsignar">0</div>
-            <div class="stat-label">Sin Asignar</div>
-          </div>
-        </div>
-        <div class="stat-card en-proceso" onclick="filterByStatus('En Proceso', this)">
-          <div class="stat-icon"><i class="fas fa-cogs"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statEnProceso">0</div>
-            <div class="stat-label">En Proceso</div>
-          </div>
-        </div>
-        <div class="stat-card requisicion" onclick="filterByStatus('Requisición de materiales', this)">
-          <div class="stat-icon"><i class="fas fa-box-open"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statRequisicion">0</div>
-            <div class="stat-label">Req. Mat.</div>
-          </div>
-        </div>
-        <div class="stat-card cerrados" onclick="filterByStatus('CERRADO', this)">
-          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
-          <div class="stat-info">
-            <div class="stat-number" id="statCerrados">0</div>
-            <div class="stat-label">Cerrados</div>
-          </div>
-        </div>
+      </div>
       </div>
 
       <div class="section-header">
@@ -2728,6 +2785,11 @@
         if (result.error) { showToast(result.error, 'error'); return; }
 
         allData = result.datos || [];
+        var resMat = result.resumenMateriales || { total: 0, cerrados: 0 };
+        var elMatTotal = document.getElementById('statMatTotal');
+        var elMatCerrados = document.getElementById('statMatCerrados');
+        if (elMatTotal) elMatTotal.textContent = resMat.total || 0;
+        if (elMatCerrados) elMatCerrados.textContent = resMat.cerrados || 0;
         procesarAlertasNuevosRadicados(allData);
 
         if (currentUser && (currentUser.rol === 'tecnico' || currentUser.rol === 'contratista')) {
@@ -3192,7 +3254,14 @@
 
           info += '<div style="background:rgba(255,255,255,0.85); border:1px solid rgba(203,213,225,0.75); border-left:3px solid ' + borderColor + '; border-radius:6px; padding:8px 10px; margin-bottom:6px;">';
           info += '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:4px;">';
-          info += '<div style="font-size:12px; color:var(--text-primary); font-weight:500;">' + escapeHtml(matItem.material) + '</div>';
+          info += '<div style="flex:1;">' +
+            '<div id="txtMat_' + matItem.fila + '" style="font-size:12px; color:var(--text-primary); font-weight:500;">' + escapeHtml(matItem.material) + '</div>' +
+            '<textarea id="editMat_' + matItem.fila + '" rows="2" style="display:none; width:100%; margin-top:4px; padding:6px; font-size:12px; border:1px solid var(--secondary); border-radius:6px;">' + escapeHtml(matItem.material) + '</textarea>' +
+            '<div id="accionesEditMat_' + matItem.fila + '" style="display:none; gap:4px; margin-top:4px;">' +
+              '<button type="button" class="btn-action btn-close" style="min-height:24px; padding:2px 8px; font-size:10px; margin:0;" onclick="guardarEdicionMaterial(\'' + escapeJsString(item.radicado) + '\', ' + matItem.fila + ')"><i class="fas fa-save"></i> Guardar</button>' +
+              '<button type="button" class="btn-action btn-tracking" style="min-height:24px; padding:2px 8px; font-size:10px; margin:0;" onclick="cancelarEdicionMaterial(' + matItem.fila + ')">Cancelar</button>' +
+            '</div>' +
+          '</div>';
           info += badgeEstado;
           info += '</div>';
           info += '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:10px; color:var(--text-secondary);">';
@@ -3203,7 +3272,8 @@
             if (!matItem.enRequisicion) {
               info += '<button class="btn-action btn-supplier" style="min-height:26px; padding:3px 8px; font-size:10px; margin:0;" onclick="cerrarModal(\'modalSeguimiento\'); abrirModalProveedor(' + item.fila + ', \'' + escapeJsString(item.radicado) + '\')" title="Asignar proveedor y pasar a Requisición"><i class="fas fa-truck"></i> Asignar Prov.</button>';
             }
-            info += '<button class="btn-action btn-close" style="min-height:26px; padding:3px 8px; font-size:10px; margin:0;" onclick="confirmarCierreMaterial(\'' + escapeJsString(item.radicado) + '\', ' + matItem.fila + ', false)" title="Cerrar solo este material y dejar los demás abiertos"><i class="fas fa-check"></i> Cerrar Este</button>';
+            info += '<button class="btn-action btn-reprogram" style="min-height:26px; padding:3px 8px; font-size:10px; margin:0;" onclick="activarEdicionMaterial(' + matItem.fila + ')" title="Editar descripción del material antes de copiar para Compras"><i class="fas fa-pen"></i> Editar</button>';
+          info += '<button class="btn-action btn-close" style="min-height:26px; padding:3px 8px; font-size:10px; margin:0;" onclick="confirmarCierreMaterial(\'' + escapeJsString(item.radicado) + '\', ' + matItem.fila + ', false)" title="Cerrar solo este material y dejar los demás abiertos"><i class="fas fa-check"></i> Cerrar Este</button>';
             info += '</div>';
           }
           info += '</div></div>';
@@ -4262,5 +4332,61 @@
       }
     }
   </script>
+
+<script>
+function activarEdicionMaterial(filaMat) {
+  var txt = document.getElementById('txtMat_' + filaMat);
+  var inp = document.getElementById('editMat_' + filaMat);
+  var act = document.getElementById('accionesEditMat_' + filaMat);
+  if (txt) txt.style.display = 'none';
+  if (inp) { inp.style.display = 'block'; inp.focus(); }
+  if (act) act.style.display = 'flex';
+}
+
+function cancelarEdicionMaterial(filaMat) {
+  var txt = document.getElementById('txtMat_' + filaMat);
+  var inp = document.getElementById('editMat_' + filaMat);
+  var act = document.getElementById('accionesEditMat_' + filaMat);
+  if (txt) txt.style.display = 'block';
+  if (inp) inp.style.display = 'none';
+  if (act) act.style.display = 'none';
+}
+
+async function guardarEdicionMaterial(radicado, filaMat) {
+  var inp = document.getElementById('editMat_' + filaMat);
+  if (!inp) return;
+  var nuevoTexto = inp.value.trim();
+  if (!nuevoTexto) {
+    showToast('La descripción del material no puede estar vacía.', 'warning');
+    return;
+  }
+
+  showLoading('Guardando material...');
+  try {
+    var res = await callBackend('editarMaterialRadicado', {
+      filaMaterial: filaMat,
+      nuevoTexto: nuevoTexto,
+      emailSolicitante: currentUser ? currentUser.email : ''
+    });
+    hideLoading();
+    if (res && res.exito) {
+      var item = allData.find(function(d) { return String(d.radicado) === String(radicado); });
+      if (item && Array.isArray(item.materialesDetalle)) {
+        var mat = item.materialesDetalle.find(function(m) { return Number(m.fila) === Number(filaMat); });
+        if (mat) mat.material = nuevoTexto;
+      }
+      var txt = document.getElementById('txtMat_' + filaMat);
+      if (txt) txt.textContent = nuevoTexto;
+      cancelarEdicionMaterial(filaMat);
+      showToast(res.mensaje || 'Material actualizado.', 'success');
+    } else {
+      showToast((res && res.mensaje) || 'No se pudo actualizar el material.', 'warning');
+    }
+  } catch (err) {
+    hideLoading();
+    showToast('Error: ' + err.message, 'error');
+  }
+}
+</script>
 </body>
 </html>
