@@ -275,7 +275,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: linear-gradient(180deg, #E2E8F0 0%, #F1F5F9 180px, #F8FAFC 100%);
+      background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 20%, rgba(211, 6, 23, 0.30) 100%);
     }
 
     .top-nav {
@@ -1369,16 +1369,137 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
+/* =========================================================================
+       INDICADOR DE CONEXIÓN / ÚLTIMA SINCRONIZACIÓN
+       ========================================================================= */
+    .sync-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .sync-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+      display: inline-block;
+    }
+    .sync-status-badge.online .sync-status-dot { background: #22C55E; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22); }
+    .sync-status-badge.online { color: #15803D; background: #F0FDF4; border-color: #BBF7D0; }
+    .sync-status-badge.syncing .sync-status-dot { background: #F59E0B; }
+    .sync-status-badge.syncing { color: #B45309; background: #FFFBEB; border-color: #FDE68A; }
+    .sync-status-badge.offline .sync-status-dot { background: #EF4444; }
+    .sync-status-badge.offline { color: #B91C1C; background: #FEF2F2; border-color: #FECACA; }
+
+    /* =========================================================
+   MEJORAS VISUALES MANTTUX PIMO (SIN FONDO BLANCO)
+   ========================================================= */
+
+/* 1. Barra de progreso superior */
+#topProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0050A0, #E11D48);
+  z-index: 10005;
+  transition: width 0.35s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* 2. Overlay Glassmorphism (Login y bloqueos críticos) */
+#loadingOverlay,
+.loading-overlay,
+#globalLoader {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.35) !important; /* Azul oscuro translúcido */
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999 !important;
+}
+
+/* Tarjeta flotante central */
+.loader-card {
+  background: #ffffff;
+  padding: 24px 36px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.pimo-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3.5px solid #EFF6FF;
+  border-top: 3.5px solid #0050A0;
+  border-right: 3.5px solid #E11D48;
+  border-radius: 50%;
+  animation: spinPimo 0.75s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+@keyframes spinPimo {
+  to { transform: rotate(360deg); }
+}
+
+.loader-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.loader-sub {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* 3. Mini spinner para botones (Asignar técnico/proveedor) */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spinPimo 0.65s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
 </style>
+
 </head>
 <body>
 
+<div id="topProgressBar"></div>
   <div class="bg-pattern"></div>
   <div class="toast-container" id="toastContainer"></div>
 
   <div class="loading-overlay" id="loadingOverlay">
-    <div class="loading-spinner"></div>
-    <div class="loading-text" id="loadingText" style="font-size:12px; color:var(--text-primary)">Procesando...</div>
+    <div class="loader-card">
+      <div class="pimo-spinner"></div>
+      <div class="loader-title" id="loadingText">Procesando...</div>
+      <div class="loader-sub">Sincronizando con PIMO</div>
+    </div>
   </div>
 
   <!-- =======================================================================
@@ -1464,6 +1585,10 @@
       <div class="datetime-container">
         <span id="clockDisplay" class="clock-time">00:00:00</span>
         <span id="dateDisplay" class="clock-date">---, -- de ---</span>
+        <span id="syncStatusBadge" class="sync-status-badge syncing" title="Estado de sincronización con PIMO">
+          <span class="sync-status-dot"></span>
+          <span id="syncStatusText">Sincronizando...</span>
+        </span>
       </div>
     </nav>
 
@@ -1735,7 +1860,7 @@
         <div id="resultsProveedor" class="autocomplete-results"></div>
       </div>
       <div class="modal-actions">
-        <button class="btn-modal-confirm" onclick="confirmarProveedor()">Asignar y Pasar a Requisición</button>
+        <button class="btn-modal-confirm" id="btnConfirmarProveedor" onclick="confirmarProveedor()">Asignar y Pasar a Requisición</button>
         <button class="btn-modal-cancel" onclick="cerrarModal('modalProveedor')">Cancelar</button>
       </div>
     </div>
@@ -1753,7 +1878,7 @@
         <textarea id="inputEditarMaterialTexto" rows="4" placeholder="Escribe o corrige la descripción del material..."></textarea>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-modal-confirm" onclick="confirmarEdicionMaterialDirecta()">Guardar Cambios</button>
+        <button type="button" class="btn-modal-confirm" id="btnConfirmarEditarMaterial" onclick="confirmarEdicionMaterialDirecta()">Guardar Cambios</button>
         <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalEditarMaterialDirecto')">Cancelar</button>
       </div>
     </div>
@@ -2331,13 +2456,46 @@
       document.getElementById(id).classList.remove('active');
     }
 
+var _barraTimer = null;
+
+    function iniciarBarraProgreso() {
+      var bar = document.getElementById('topProgressBar');
+      if (!bar) return;
+      clearTimeout(_barraTimer);
+      bar.style.opacity = '1';
+      bar.style.width = '18%';
+      _barraTimer = setTimeout(function() { bar.style.width = '68%'; }, 250);
+    }
+
+    function finalizarBarraProgreso() {
+      var bar = document.getElementById('topProgressBar');
+      if (!bar) return;
+      clearTimeout(_barraTimer);
+      bar.style.width = '100%';
+      setTimeout(function() {
+        bar.style.opacity = '0';
+        setTimeout(function() { bar.style.width = '0%'; }, 280);
+      }, 220);
+    }
+
     function showLoading(t) {
-      document.getElementById('loadingText').textContent = t;
-      document.getElementById('loadingOverlay').classList.add('active');
+      iniciarBarraProgreso();
+      var txt = document.getElementById('loadingText');
+      if (txt) txt.textContent = t || 'Procesando...';
+      var ov = document.getElementById('loadingOverlay');
+      if (ov) {
+        ov.style.display = 'flex';
+        ov.classList.add('active');
+      }
     }
 
     function hideLoading() {
-      document.getElementById('loadingOverlay').classList.remove('active');
+      finalizarBarraProgreso();
+      var ov = document.getElementById('loadingOverlay');
+      if (ov) {
+        ov.classList.remove('active');
+        ov.style.display = 'none';
+      }
     }
 
     function showToast(msg, type) {
@@ -2350,6 +2508,44 @@
         t.style.opacity = '0';
         setTimeout(function() { t.remove(); }, 300);
       }, 3500);
+    }
+    function actualizarIndicadorSincro(estado, detalle) {
+      var badge = document.getElementById('syncStatusBadge');
+      var texto = document.getElementById('syncStatusText');
+      if (!badge || !texto) return;
+
+      badge.classList.remove('online', 'syncing', 'offline');
+      if (estado === 'online') {
+        badge.classList.add('online');
+        var hora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: true });
+        texto.textContent = detalle || ('Al día · ' + hora);
+      } else if (estado === 'offline') {
+        badge.classList.add('offline');
+        texto.textContent = detalle || 'Sin conexión';
+      } else {
+        badge.classList.add('syncing');
+        texto.textContent = detalle || 'Sincronizando...';
+      }
+    }
+
+    function setBotonEnProceso(btnOrId, procesando, textoProcesando) {
+      var btn = (typeof btnOrId === 'string') ? document.getElementById(btnOrId) : btnOrId;
+      if (!btn) return;
+      if (procesando) {
+        if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.style.pointerEvents = 'none';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (textoProcesando || 'Procesando...');
+      } else {
+        btn.disabled = false;
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+        if (btn.dataset.originalHtml) {
+          btn.innerHTML = btn.dataset.originalHtml;
+          delete btn.dataset.originalHtml;
+        }
+      }
     }
 
 /* =========================================================================
@@ -2763,6 +2959,7 @@
       } catch (e) {
         erroresSincroConsecutivos++;
         intervaloSincroActual = Math.min(15000, Math.round(5000 * Math.pow(1.4, erroresSincroConsecutivos)));
+        actualizarIndicadorSincro('offline', 'Reconectando...');
       } finally {
         sincronizandoEnCurso = false;
       }
@@ -2813,6 +3010,7 @@
       try {
         var result = await callBackend('busquedaAutomatica', { soloMesActual: filterOnlyCurrentMonth });
         if (mostrarCargador) hideLoading();
+        actualizarIndicadorSincro('syncing', 'Actualizando...');
         if (result.error) { showToast(result.error, 'error'); return; }
 
         allData = result.datos || [];
@@ -2835,13 +3033,14 @@
           }
           cantidadRadicadosPrevios = misServicios.length;
         }
-
+        actualizarIndicadorSincro('online');
         updateStats();
         renderTable();
         if (mostrarCargador && currentUser) { showToast('Bienvenido, Datos Sincronizados correctamente', 'info'); }
       } catch (err) {
         if (mostrarCargador) hideLoading();
         showToast(err.message, 'error');
+        actualizarIndicadorSincro('offline', 'Sin conexión');
       }
     }
 
