@@ -1343,6 +1343,14 @@
   .stats-dual-wrapper {
     grid-template-columns: 3fr 1fr;
     align-items: end;
+    gap: 10px;
+  }
+  .stats-dual-wrapper .stats-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+  .stats-dual-wrapper .stats-grid-mat {
+    margin-bottom: 0;
   }
 }
 .stats-group-title {
@@ -1380,7 +1388,7 @@
     <div class="login-box">
       <div class="login-logo">
         <div class="logo-icon">
-          <img src="icon.png" alt="ManttUx">
+          <img src="https://mantenimientosm.github.io/ManttUx/icon.png" alt="ManttUx">
         </div>
         <h1>ManttUx PIMO</h1>
         <p>Mantenimiento Olímpica</p>
@@ -1435,7 +1443,7 @@
       <div class="nav-brand">
         <div style="display: flex; align-items: center; gap: 10px; min-width:0;">
           <div class="brand-icon">
-            <img src="icon.png" alt="ManttUx">
+            <img src="https://mantenimientosm.github.io/ManttUx/icon.png" alt="ManttUx">
           </div>
           <div style="min-width:0;">
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -1469,7 +1477,7 @@
               <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
               <div class="stat-info">
                 <div class="stat-number" id="statTotalMes">0</div>
-                <div class="stat-label">Total Mes</div>
+                <div class="stat-label">Total Serv. Mes</div>
               </div>
             </div>
             <div class="stat-card abiertos" onclick="filterByStatus('abiertos', this)">
@@ -1497,11 +1505,11 @@
               <div class="stat-icon"><i class="fas fa-box-open"></i></div>
               <div class="stat-info">
                 <div class="stat-number" id="statRequisicion">0</div>
-                <div class="stat-label">Req. Mat.</div>
+                <div class="stat-label">Requisición Mat.</div>
               </div>
             </div>
             <div class="stat-card cerrados" onclick="filterByStatus('CERRADO', this)">
-              <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="stat-icon" style="background:#DCFCE7; color:#15803D;"><i class="fas fa-check-double"></i></div>
               <div class="stat-info">
                 <div class="stat-number" id="statCerrados">0</div>
                 <div class="stat-label">Cerrados</div>
@@ -1511,18 +1519,18 @@
         </div>
 
         <!-- Bloque 2: Materiales (Hoja Materiales) -->
-        <div class="stats-group">
+        <div class="stats-group" id="statsGroupMateriales">
           <div class="stats-group-title" style="color:#7E22CE;"><i class="fas fa-boxes-stacked"></i> Materiales</div>
-          <div class="stats-grid-mat" id="statsGridMat">
-            <div class="stat-card mat-total" onclick="filterByStatus('Requisición de materiales', this)">
+           <div class="stats-grid-mat" id="statsGridMat">
+            <div class="stat-card mat-total" onclick="filterByStatus('mat_total', this)">
               <div class="stat-icon" style="background:#F3E8FF; color:#7E22CE;"><i class="fas fa-cubes"></i></div>
               <div class="stat-info">
                 <div class="stat-number" id="statMatTotal">0</div>
                 <div class="stat-label">Total Mat.</div>
               </div>
             </div>
-            <div class="stat-card mat-cerrados" onclick="filterByStatus('CERRADO', this)">
-              <div class="stat-icon" style="background:#DCFCE7; color:#15803D;"><i class="fas fa-box-check"></i></div>
+            <div class="stat-card mat-cerrados" onclick="filterByStatus('mat_cerrados', this)">
+              <div class="stat-icon" style="background:#DCFCE7; color:#15803D;"><i class="fas fa-check-double"></i></div>
               <div class="stat-info">
                 <div class="stat-number" id="statMatCerrados">0</div>
                 <div class="stat-label">Mat. Cerrados</div>
@@ -1530,7 +1538,6 @@
             </div>
           </div>
         </div>
-      </div>
       </div>
 
       <div class="section-header">
@@ -1730,6 +1737,24 @@
       <div class="modal-actions">
         <button class="btn-modal-confirm" onclick="confirmarProveedor()">Asignar y Pasar a Requisición</button>
         <button class="btn-modal-cancel" onclick="cerrarModal('modalProveedor')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalEditarMaterialDirecto" onclick="if(event.target === this) cerrarModal('modalEditarMaterialDirecto')">
+    <div class="modal modal-frosted-rgba">
+      <div class="modal-glass-header">
+        <h2><i class="fas fa-pen" style="color:var(--secondary)"></i> Editar Material</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalEditarMaterialDirecto')"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-subtitle" id="modalEditarMaterialSubtitle"></p>
+      <div class="form-group">
+        <label>Descripción del Material (Columna E — Hoja Materiales)</label>
+        <textarea id="inputEditarMaterialTexto" rows="4" placeholder="Escribe o corrige la descripción del material..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-confirm" onclick="confirmarEdicionMaterialDirecta()">Guardar Cambios</button>
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalEditarMaterialDirecto')">Cancelar</button>
       </div>
     </div>
   </div>
@@ -2034,6 +2059,8 @@
 
     var currentUser = null;
     var allData = [];
+    var allMaterialesData = [];
+    var selectedMaterialFila = null;
     var currentFilter = 'todos';
     var filterOnlyCurrentMonth = true;
     var selectedFila = null;
@@ -2439,12 +2466,16 @@
       actualizarVisibilidadFormularioTransporte();
 
       var tabSinAsignar = document.getElementById('tabSinAsignar');
+      var grpMat = document.getElementById('statsGroupMateriales');
       if (isCoordinador) {
+        if (grpMat) grpMat.style.display = 'block';
         document.getElementById('colTecnico').style.display = 'table-cell';
         document.getElementById('statSinAsignarCard').style.display = 'flex';
         if (tabSinAsignar) tabSinAsignar.style.display = 'inline-block';
         solicitarPermisoNotificacionCoordinadorPC();
       } else {
+        if (grpMat) grpMat.style.display = 'none';
+        if (esVistaMateriales()) currentFilter = 'todos';
         document.getElementById('colTecnico').style.display = 'none';
         document.getElementById('statSinAsignarCard').style.display = 'none';
         if (tabSinAsignar) tabSinAsignar.style.display = 'none';
@@ -2517,8 +2548,8 @@
         try {
           var notif = new Notification('🆕 ' + rad + ' · Tienda ' + tienda, {
             body: servicio,
-            icon: 'icon.png',
-            badge: 'icon.png',
+            icon: 'https://mantenimientosm.github.io/ManttUx/icon.png',
+            badge: 'https://mantenimientosm.github.io/ManttUx/icon.png',
             tag: 'nuevo-radicado-' + rad,
             renotify: true
           });
@@ -2551,8 +2582,8 @@
         try {
           var notif = new Notification('🆕 ' + total + ' nuevos radicados en ManttUx', {
             body: 'Radicados: ' + primeros + resto + '\nClic para revisar el panel.',
-            icon: 'icon.png',
-            badge: 'icon.png',
+            icon: 'https://mantenimientosm.github.io/ManttUx/icon.png',
+            badge: 'https://mantenimientosm.github.io/ManttUx/icon.png',
             tag: 'manttux-resumen-nuevos',
             renotify: true
           });
@@ -2607,8 +2638,8 @@
       if (esDispositivoMovil() && 'Notification' in window && Notification.permission === 'granted') {
         var opciones = {
           body: mensaje,
-          icon: 'icon.png',
-          badge: 'icon.png',
+          icon: 'https://mantenimientosm.github.io/ManttUx/icon.png',
+          badge: 'https://mantenimientosm.github.io/ManttUx/icon.png',
           vibrate: [200, 100, 200],
           tag: 'asignacion-servicios',
           renotify: true
@@ -2786,6 +2817,7 @@
 
         allData = result.datos || [];
         var resMat = result.resumenMateriales || { total: 0, cerrados: 0 };
+        allMaterialesData = Array.isArray(resMat.items) ? resMat.items : [];
         var elMatTotal = document.getElementById('statMatTotal');
         var elMatCerrados = document.getElementById('statMatCerrados');
         if (elMatTotal) elMatTotal.textContent = resMat.total || 0;
@@ -2869,10 +2901,96 @@
       return pendientesSinReq.length > 0;
     }
 
-    function renderTable() {
+    function esVistaMateriales() {
+      if (!esCoordinadorWeb()) return false;
+      return currentFilter === 'mat_total' || currentFilter === 'mat_cerrados';
+    }
+
+    function actualizarEncabezadoTabla(isCoordinador) {
+      var theadTr = document.querySelector('.data-table thead tr');
+      if (!theadTr) return;
+
+      if (esVistaMateriales()) {
+        theadTr.innerHTML =
+          '<th>Fecha</th>' +
+          '<th>Tienda</th>' +
+          '<th>Radicado</th>' +
+          '<th>Material</th>' +
+          '<th>Estado</th>' +
+          '<th>Técnico / Proveedor</th>' +
+          '<th>Gestionar</th>';
+      } else {
+        theadTr.innerHTML =
+          '<th>Fecha</th>' +
+          '<th>Tienda</th>' +
+          '<th>Radicado</th>' +
+          '<th>Servicio</th>' +
+          '<th>Área</th>' +
+          '<th>Equipo</th>' +
+          '<th>Estado</th>' +
+          '<th id="colTecnico" style="display:' + (isCoordinador ? 'table-cell' : 'none') + '">Técnico</th>' +
+          '<th>Gestionar</th>';
+      }
+    }
+
+    function getFilteredMaterialesData() {
+      var lista = Array.isArray(allMaterialesData) ? allMaterialesData.slice() : [];
+      if (currentFilter === 'mat_cerrados') {
+        lista = lista.filter(function(m) { return Boolean(m.esCerrado); });
+      }
+      var searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (searchTerm) {
+        lista = lista.filter(function(m) {
+          return String(m.radicado || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(m.tienda || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(m.material || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(m.tecnico || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(m.proveedor || '').toLowerCase().indexOf(searchTerm) !== -1 ||
+                 String(m.estado || '').toLowerCase().indexOf(searchTerm) !== -1;
+        });
+      }
+      return lista;
+    }
+
+function renderTable() {
       var tbody = document.getElementById('tableBody');
-      var filtered = getFilteredData();
       var isCoordinador = esCoordinadorWeb();
+      actualizarEncabezadoTabla(isCoordinador);
+
+      // VISTA MATERIALES (TOTAL MAT. / MAT. CERRADOS)
+      if (esVistaMateriales()) {
+        var matList = getFilteredMaterialesData();
+        if (matList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-muted);">Sin registros de materiales</td></tr>';
+          return;
+        }
+        var htmlMat = '';
+        for (var m = 0; m < matList.length; m++) {
+          var mat = matList[m];
+          var radJsM = escapeJsString(String(mat.radicado || ''));
+          var estClass = mat.esCerrado ? 'cerrado' : (mat.enRequisicion ? 'requisicion' : 'en-proceso');
+          var matDesc = escapeHtml(mat.material || 'Sin descripción');
+
+          htmlMat += '<tr>';
+          htmlMat += '<td>' + escapeHtml(mat.fecha || mat.fechaDia || '—') + '</td>';
+          htmlMat += '<td>' + escapeHtml(mat.tienda || '—') + '</td>';
+          htmlMat += '<td><strong>' + escapeHtml(mat.radicado || '—') + '</strong></td>';
+          htmlMat += '<td class="servicio-cell" title="' + matDesc + '" style="max-width:280px; white-space:normal; line-height:1.3;">' + matDesc + '</td>';
+          htmlMat += '<td><span class="estado-badge ' + estClass + '">' + escapeHtml(mat.estado || '—') + '</span></td>';
+          htmlMat += '<td style="font-size:11px; line-height:1.35;">' +
+                     '<div><b style="color:var(--secondary);">Téc:</b> ' + escapeHtml(mat.tecnico || '—') + '</div>' +
+                     '<div><b style="color:#7E22CE;">Prov:</b> ' + escapeHtml(mat.proveedor || 'Sin proveedor') + '</div>' +
+                     '</td>';
+          htmlMat += '<td><div class="acciones-cell">' +
+                     '<button type="button" class="btn-action btn-tracking" title="Gestionar Material" onclick="abrirModalAccionesMaterial(' + mat.fila + ',\'' + radJsM + '\')">Gestionar <i class="fas fa-ellipsis-v"></i></button>' +
+                     '</div></td></tr>';
+        }
+        tbody.innerHTML = htmlMat;
+        return;
+      }
+
+      // VISTA SERVICIOS NORMAL
+      var filtered = getFilteredData();
       var colSpanCount = isCoordinador ? 9 : 8;
 
       if (filtered.length === 0) {
@@ -2881,7 +2999,6 @@
       }
 
       var html = '';
-
       for (var i = 0; i < filtered.length; i++) {
         var item = filtered[i];
         var rad = escapeHtml(item.radicado);
@@ -2890,7 +3007,7 @@
         var equipoVal = escapeHtml(item.equipo || '—');
         var mostrarAlertaMaterial = isCoordinador && esRadicadoEnProcesoConMaterialSinReq(item);
         var listaMat = Array.isArray(item.materialesDetalle) ? item.materialesDetalle : [];
-        var cantPendientes = listaMat.filter(function(m) { return !m.enRequisicion; }).length || (item.materialesPendientesProveedor || 1);
+        var cantPendientes = listaMat.filter(function(x) { return !x.enRequisicion; }).length || (item.materialesPendientesProveedor || 1);
 
         var rowClass = mostrarAlertaMaterial ? ' class="row-material-en-proceso"' : '';
         html += '<tr' + rowClass + '>';
@@ -2917,6 +3034,104 @@
         html += '</div></td></tr>';
       }
       tbody.innerHTML = html;
+    }
+function abrirModalAccionesMaterial(filaMaterial, radicado) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
+      var mat = allMaterialesData.find(function(m) { return Number(m.fila) === Number(filaMaterial); });
+      if (!mat) {
+        showToast('No se encontró la información del material.', 'warning');
+        return;
+      }
+      selectedMaterialFila = filaMaterial;
+      selectedRadicado = radicado;
+      selectedFila = mat.filaServicio || 0;
+
+      var isCoordinador = esCoordinadorWeb();
+      var estClass = mat.esCerrado ? 'cerrado' : (mat.enRequisicion ? 'requisicion' : 'en-proceso');
+
+      document.getElementById('modalAccionesSubtitle').innerHTML =
+        '<i class="fas fa-boxes-stacked" style="color:#7E22CE"></i> ' + escapeHtml(mat.radicado || '') + ' • ' + escapeHtml(mat.tienda || 'Sin tienda');
+
+      document.getElementById('modalAccionesResumen').innerHTML =
+        '<div class="action-modal-summary-top">' +
+          '<span><span class="estado-badge ' + estClass + '">' + escapeHtml(mat.estado || '—') + '</span></span>' +
+          '<span style="font-size:11px; color:var(--secondary); font-weight:700;">' + escapeHtml(mat.fecha || '') + '</span>' +
+        '</div>' +
+        '<div class="action-modal-service">' + escapeHtml(mat.material || 'Sin descripción') + '</div>' +
+        '<div style="margin-top:4px; font-size:11px; color:var(--text-secondary);"><b>Técnico:</b> ' + escapeHtml(mat.tecnico || '—') + ' • <b>Proveedor:</b> ' + escapeHtml(mat.proveedor || 'Sin proveedor') + '</div>';
+
+      var tiles = '';
+      if (isCoordinador) {
+        tiles +=
+          '<button type="button" class="action-tile tile-supplier" onclick="cerrarModal(\'modalAcciones\'); abrirModalProveedor(' + (mat.filaServicio || 0) + ', \'' + escapeJsString(mat.radicado || '') + '\')">' +
+            '<i class="fas fa-truck"></i>' +
+            '<span>Asignar Proveedor</span>' +
+          '</button>' +
+          '<button type="button" class="action-tile tile-assign" onclick="cerrarModal(\'modalAcciones\'); abrirModalEditarMaterialDirecto(' + mat.fila + ')">' +
+            '<i class="fas fa-pen"></i>' +
+            '<span>Editar Material</span>' +
+          '</button>';
+        if (!mat.esCerrado) {
+          tiles +=
+            '<button type="button" class="action-tile tile-close" onclick="cerrarModal(\'modalAcciones\'); confirmarCierreMaterial(\'' + escapeJsString(mat.radicado || '') + '\', ' + mat.fila + ', false)">' +
+              '<i class="fas fa-check"></i>' +
+              '<span>Cerrar Material</span>' +
+            '</button>';
+        }
+      }
+      if (mat.filaServicio) {
+        tiles +=
+          '<button type="button" class="action-tile tile-tracking" onclick="cerrarModal(\'modalAcciones\'); abrirModalSeguimiento(' + mat.filaServicio + ', \'' + escapeJsString(mat.radicado || '') + '\')">' +
+            '<i class="fas fa-book"></i>' +
+            '<span>Ver Detalle</span>' +
+          '</button>';
+      }
+
+      document.getElementById('modalAccionesGrid').innerHTML = tiles;
+      document.getElementById('modalAcciones').classList.add('active');
+    }
+
+    function abrirModalEditarMaterialDirecto(filaMaterial) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
+      var mat = allMaterialesData.find(function(m) { return Number(m.fila) === Number(filaMaterial); });
+      if (!mat) {
+        showToast('No se encontró el material.', 'warning');
+        return;
+      }
+      selectedMaterialFila = filaMaterial;
+      document.getElementById('modalEditarMaterialSubtitle').textContent =
+        'Radicado: ' + (mat.radicado || '') + ' • Tienda: ' + (mat.tienda || '—');
+      document.getElementById('inputEditarMaterialTexto').value = mat.material || '';
+      document.getElementById('modalEditarMaterialDirecto').classList.add('active');
+    }
+
+    async function confirmarEdicionMaterialDirecta() {
+      var nuevoTexto = document.getElementById('inputEditarMaterialTexto').value.trim();
+      if (!nuevoTexto) {
+        showToast('La descripción del material no puede estar vacía.', 'warning');
+        return;
+      }
+      cerrarModal('modalEditarMaterialDirecto');
+      showLoading('Guardando material en la hoja Materiales...');
+      try {
+        var res = await callBackend('editarMaterialRadicado', {
+          filaMaterial: selectedMaterialFila,
+          nuevoTexto: nuevoTexto,
+          emailSolicitante: currentUser ? currentUser.email : ''
+        });
+        hideLoading();
+        showToast((res && res.mensaje) || 'Material actualizado.', res && res.exito ? 'success' : 'warning');
+        refrescarTrasAccionInmediata();
+      } catch (err) {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
+      }
     }
 
     function filterTableDebounced() {
@@ -2972,7 +3187,11 @@
       return 'sin-asignar';
     }
 
-    function filterByStatus(s, cardElem) {
+      function filterByStatus(s, cardElem) {
+      if ((s === 'mat_total' || s === 'mat_cerrados' || s === 'Sin asignar') && !esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
       currentFilter = s;
       var cards = document.querySelectorAll('.stat-card');
       for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active-filter');
@@ -3295,6 +3514,10 @@
     }
 
     async function confirmarCierreMaterial(radicado, filaMaterial, cerrarServicioCompleto) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
       var textoConfirmacion = cerrarServicioCompleto
         ? '¿Confirmas que deseas CERRAR COMPLETAMENTE el radicado ' + radicado + ' y sus materiales?'
         : '¿Confirmas cerrar únicamente este material? Los demás materiales y el radicado seguirán abiertos.';
@@ -4335,6 +4558,7 @@
 
 <script>
 function activarEdicionMaterial(filaMat) {
+if (!esCoordinadorWeb()) return;
   var txt = document.getElementById('txtMat_' + filaMat);
   var inp = document.getElementById('editMat_' + filaMat);
   var act = document.getElementById('accionesEditMat_' + filaMat);
@@ -4344,6 +4568,10 @@ function activarEdicionMaterial(filaMat) {
 }
 
 function cancelarEdicionMaterial(filaMat) {
+  if (!esCoordinadorWeb()) {
+    showToast('Acceso restringido al rol Coordinador.', 'warning');
+    return;
+  }
   var txt = document.getElementById('txtMat_' + filaMat);
   var inp = document.getElementById('editMat_' + filaMat);
   var act = document.getElementById('accionesEditMat_' + filaMat);
@@ -4370,14 +4598,28 @@ async function guardarEdicionMaterial(radicado, filaMat) {
     });
     hideLoading();
     if (res && res.exito) {
+      // 1. Actualizar en allData (vista Servicios / modal Seguimiento)
       var item = allData.find(function(d) { return String(d.radicado) === String(radicado); });
       if (item && Array.isArray(item.materialesDetalle)) {
         var mat = item.materialesDetalle.find(function(m) { return Number(m.fila) === Number(filaMat); });
         if (mat) mat.material = nuevoTexto;
       }
+
+      // 2. Actualizar en allMaterialesData (vista Materiales)
+      if (Array.isArray(allMaterialesData)) {
+        var matGlobal = allMaterialesData.find(function(m) { return Number(m.fila) === Number(filaMat); });
+        if (matGlobal) matGlobal.material = nuevoTexto;
+      }
+
+      // 3. Actualizar el texto visible en el modal y volver a renderizar la tabla si está en vista Materiales
       var txt = document.getElementById('txtMat_' + filaMat);
       if (txt) txt.textContent = nuevoTexto;
       cancelarEdicionMaterial(filaMat);
+
+      if (esVistaMateriales()) {
+        renderTable();
+      }
+
       showToast(res.mensaje || 'Material actualizado.', 'success');
     } else {
       showToast((res && res.mensaje) || 'No se pudo actualizar el material.', 'warning');
