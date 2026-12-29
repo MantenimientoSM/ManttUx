@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
+
   <style>
+
+ 
     /* =========================================================================
        1. VARIABLES DE TEMA Y BASE
        ========================================================================= */
@@ -86,6 +89,205 @@
       background-position: center;
       background-repeat: no-repeat;
     }
+
+    /* =========================================================================
+   BARRA DE BÚSQUEDA COMPACTA + BOTÓN MENÚ DESPLEGABLE (UNIFICADO EN AZUL)
+   ========================================================================= */
+.search-compact {
+  width: 210px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px !important;
+  border-radius: 9px;
+  font-size: 12px !important;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, width 0.2s ease;
+}
+.search-compact:focus {
+  outline: none;
+  border-color: #0050A0;
+  box-shadow: 0 0 0 3px rgba(0, 80, 160, 0.12);
+  width: 250px;
+}
+
+.pimo-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pimo-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón principal "Menú" en azul corporativo */
+.btn-pimo-menu {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0050A0, #0066CC);
+  color: #FFFFFF;
+  border: 1px solid #003E7E;
+  box-shadow: 0 4px 10px rgba(0, 80, 160, 0.22);
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+.btn-pimo-menu:hover {
+  background: linear-gradient(135deg, #0284C7, #38BDF8);
+  border-color: #0284C7;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+}
+
+/* Panel desplegable */
+.pimo-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 230px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.pimo-dropdown-panel.open {
+  display: flex;
+  animation: pimoDropFade 0.16s ease-out;
+}
+@keyframes pimoDropFade {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Sub-botones unificados: azul fijo + azul claro al pasar el mouse */
+.pimo-dropdown-item {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #0050A0;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.pimo-dropdown-item i {
+  width: 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #FFFFFF;
+  transition: color 0.15s ease;
+}
+.pimo-dropdown-item:hover {
+  background: #38BDF8; /* Azul claro al pasar el mouse */
+  color: #0F172A;
+  border-color: #0284C7;
+  transform: translateX(2px);
+}
+.pimo-dropdown-item:hover i {
+  color: #0050A0;
+}
+
+.pimo-dropdown-divider {
+  height: 1px;
+  background: #E2E8F0;
+  margin: 3px 4px;
+}
+
+.btn-cerrar-sesion-header {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #D30617;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+  transition: color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+}
+.btn-cerrar-sesion-header i {
+  font-size: 14.5px;
+  color: #D30617;
+}
+.btn-cerrar-sesion-header:hover {
+  color: #991B1B;
+  transform: translateY(-1px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn-cerrar-sesion-header:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* Menú desplegable abre hacia la derecha cuando está en el lado izquierdo */
+.pimo-dropdown-panel {
+  left: 0;
+  right: auto;
+}
+
+/* Espacio a la derecha para el botón X dentro del buscador */
+.search-compact {
+  padding: 0 32px 0 34px !important;
+}
+
+/* Botón X para limpiar búsqueda */
+.btn-clear-search {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  font-size: 11px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-clear-search:hover {
+  background: #CBD5E1;
+  color: #0F172A;
+}
 
     /* =========================================================================
        2. PANTALLA DE LOGIN
@@ -1446,6 +1648,279 @@
   color: #64748B;
 }
 
+
+/* =========================================================================
+       DISCO VIRTUAL DE ACTAS E INFORMES PDF
+   ========================================================================= */
+    .btn-panel-actas {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      background: linear-gradient(135deg, #B91C1C, #DC2626);
+      color: #FFFFFF;
+      border: 1px solid #991B1B;
+      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.22);
+    }
+    .btn-panel-actas:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.98);
+    }
+
+    /* Contenedor del modal sin scroll externo en el disco virtual */
+    #modalActasPDF .modal {
+      display: flex;
+      flex-direction: column;
+      height: 86vh;
+      max-height: 86vh;
+      overflow: hidden;
+    }
+
+    .vd-shell {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 720px) {
+      #modalActasPDF .modal {
+        height: 92vh;
+        max-height: 92vh;
+      }
+      .vd-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+    }
+
+    .vd-sidebar {
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .vd-nav-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .vd-nav-btn:hover { background: #E2E8F0; }
+    .vd-nav-btn.active {
+      background: #EFF6FF;
+      color: var(--secondary);
+      border-color: #BFDBFE;
+      font-weight: 700;
+    }
+    .vd-storage-box {
+      margin-top: auto;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 11px;
+    }
+    .vd-storage-bar {
+      width: 100%;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .vd-storage-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .vd-main {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .vd-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      flex-shrink: 0;
+    }
+    .vd-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--secondary);
+      flex-wrap: wrap;
+    }
+    .vd-breadcrumb span {
+      cursor: pointer;
+    }
+    .vd-breadcrumb span:hover { text-decoration: underline; }
+    .vd-view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #F8FAFC;
+    }
+    .vd-view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .vd-view-toggle button.active {
+      background: var(--secondary);
+      color: #FFFFFF;
+    }
+
+    .vd-dropzone {
+      background: #F8FAFC;
+      border: 1.5px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .vd-dropzone.drag-over {
+      border-color: var(--primary);
+      background: #FEF2F2;
+      box-shadow: 0 0 0 3px rgba(211, 6, 23, 0.12);
+    }
+
+    .vd-content-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 6px 8px 2px;
+    }
+
+    /* Vista Cuadrícula */
+    .vd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .vd-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+    .vd-card:hover {
+      transform: translateY(-2px);
+      border-color: #93C5FD;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .vd-card-icon {
+      font-size: 32px;
+      margin-bottom: 2px;
+    }
+    .vd-card-icon.folder { color: #F59E0B; }
+    .vd-card-icon.pdf { color: #DC2626; }
+    .vd-card-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .vd-card-meta {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+    .vd-card-actions {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Vista Lista */
+    .vd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .acta-pdf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid #DC2626;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .acta-pdf-item.folder-item {
+      border-left-color: #F59E0B;
+      cursor: pointer;
+    }
+    .acta-pdf-item.folder-item:hover { background: #FFFBEB; }
+    .acta-pdf-info { flex: 1; min-width: 180px; }
+    .acta-pdf-nombre { font-size: 12px; font-weight: 700; color: var(--text-primary); word-break: break-word; }
+    .acta-pdf-meta { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+    .acta-pdf-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
 /* 3. Mini spinner para botones (Asignar técnico/proveedor) */
 .btn-spinner {
   display: inline-block;
@@ -1457,6 +1932,180 @@
   animation: spinPimo 0.65s linear infinite;
   vertical-align: middle;
   margin-right: 6px;
+}
+
+/* =========================================================================
+   ACABADO PROFESIONAL / EJECUTIVO MANTTUX PIMO (SOLO ESTILO — CERO CAMBIOS JS)
+   ========================================================================= */
+
+/* 1. Fondo general más limpio y corporativo */
+.dashboard {
+  background:
+    radial-gradient(circle at 96% 8%, rgba(211, 6, 23, 0.10) 0%, transparent 38%),
+    radial-gradient(circle at 4% 96%, rgba(0, 80, 160, 0.08) 0%, transparent 42%),
+    #F1F5F9;
+}
+
+/* 2. Top Nav con acento corporativo inferior */
+.top-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow:
+    0 2px 10px rgba(15, 23, 42, 0.05),
+    inset 0 -2px 0 rgba(0, 80, 160, 0.10);
+}
+
+.datetime-container {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.clock-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+/* 3. Tarjetas KPI más nítidas y profesionales */
+.stats-group-title {
+  font-size: 9.5px;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 9px 11px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card.active-filter {
+  border: 1.5px solid #0050A0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FF 100%);
+  box-shadow: 0 0 0 3px rgba(0, 80, 160, 0.10), 0 6px 14px rgba(0, 80, 160, 0.12);
+}
+
+.stat-card .stat-number {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.stat-card .stat-label {
+  font-size: 9px;
+  letter-spacing: 0.35px;
+  color: #64748B;
+}
+
+/* 4. Barra de herramientas (Menú + Sincronizar + Buscador) */
+.section-header {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.btn-pimo-menu {
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 80, 160, 0.22);
+  letter-spacing: 0.15px;
+}
+
+.search-compact {
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  font-weight: 500;
+}
+
+.search-compact:focus {
+  background: #FFFFFF;
+  border-color: #0050A0;
+  box-shadow: 0 0 0 3px rgba(0, 80, 160, 0.12);
+}
+
+/* 5. Contenedor y tabla de radicados estilo ejecutivo */
+.table-container {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.data-table thead th {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 10px;
+  letter-spacing: 0.55px;
+  border-bottom: 1.5px solid #E2E8F0;
+  padding: 11px 10px;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid #F1F5F9;
+  transition: background-color 0.12s ease;
+}
+
+.data-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.data-table tbody td {
+  padding: 11px 10px;
+  font-size: 12px;
+}
+
+/* Botón Gestionar más limpio y consistente */
+.btn-action.btn-tracking {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  min-height: 32px;
+  padding: 4px 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.btn-action.btn-tracking:hover {
+  background: #F0F7FF;
+  border-color: #0050A0;
+  color: #0050A0;
+}
+
+/* Badges de estado con borde sutil para mejor lectura */
+.estado-badge {
+  border: 1px solid transparent;
+  letter-spacing: 0.15px;
+}
+.estado-badge.sin-asignar { border-color: #FECACA; }
+.estado-badge.en-proceso { border-color: #FDE68A; }
+.estado-badge.requisicion { border-color: #BAE6FD; }
+.estado-badge.cerrado { border-color: #BBF7D0; }
+
+/* 6. Refinamiento suave en modales (sin alterar su dinámica) */
+.modal {
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
+}
+
+.modal-overlay {
+  background: rgba(15, 23, 42, 0.38);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 </style>
@@ -1552,7 +2201,10 @@
           <button type="button" class="btn-logout" style="background:#EFF6FF; border-color:#BFDBFE; color:var(--secondary);" onclick="abrirModalCambiarClave()">
             <i class="fas fa-key"></i> Clave
           </button>
-          <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+          <button type="button" class="btn-cerrar-sesion-header" onclick="logout()" title="Cerrar Sesión">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Cerrar Sesión</span>
+          </button>
         </div>
       </div>
 
@@ -1639,45 +2291,73 @@
         </div>
       </div>
 
-      <div class="section-header">
-        <div class="search-toolbar">
-          <div class="search-bar">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Buscar radicado, tienda, área o equipo..." oninput="filterTableDebounced()">
+<div class="section-header">
+        <div class="pimo-toolbar-row">
+          <!-- IZQUIERDA: Menú desplegable unificado + botón Sincronizar -->
+          <div class="pimo-menu-wrap" id="pimoMenuWrap">
+            <button type="button" class="btn-pimo-menu" onclick="togglePimoMenu(event)">
+              <i class="fas fa-bars"></i>
+              <span>Menú</span>
+              <i class="fas fa-chevron-down" id="pimoMenuArrow" style="font-size:10px; transition:transform 0.15s ease;"></i>
+            </button>
+
+            <div class="pimo-dropdown-panel" id="pimoDropdownPanel">
+              <button type="button" class="pimo-dropdown-item" id="btnFilterMonth" onclick="togglePimoMenu(); toggleMonthFilter();">
+                <i class="fas fa-calendar-check"></i> Mes Actual
+              </button>
+
+              <button type="button" class="pimo-dropdown-item" id="btnPanelUsuariosPIMO" style="display:none;" onclick="togglePimoMenu(); abrirModalGestionUsuariosPIMO();">
+                <i class="fas fa-users-cog"></i> Usuarios
+              </button>
+
+              <button type="button" class="pimo-dropdown-item" id="btnAbrirFormularioTransporte" style="display:none;" onclick="togglePimoMenu(); abrirModalFormularioTransporte();">
+                <i class="fas fa-bus"></i> Transporte
+              </button>
+
+              <div class="pimo-dropdown-divider"></div>
+
+              <button type="button" class="pimo-dropdown-item" id="btnAbrirFormularioServicio" style="display:none;" onclick="togglePimoMenu(); abrirModalFormularioServicio();">
+                <i class="fas fa-tools"></i> Sol. Servicio
+              </button>
+
+              <button type="button" class="pimo-dropdown-item" id="btnAbrirFormularioMateriales" style="display:none;" onclick="togglePimoMenu(); abrirModalFormularioMateriales();">
+                <i class="fas fa-boxes-stacked"></i> Sol. Materiales
+              </button>
+
+              <div class="pimo-dropdown-divider"></div>
+
+              <button type="button" class="pimo-dropdown-item" id="btnPanelInformePDF" style="display:none;" onclick="togglePimoMenu(); abrirModalInformeDesdePanel();">
+                <i class="fas fa-file-pdf"></i> Informe / Acta PDF
+              </button>
+
+              <button type="button" class="pimo-dropdown-item" id="btnPanelActasPDF" style="display:none;" onclick="togglePimoMenu(); abrirModalActasPDF();">
+                <i class="fas fa-folder-open"></i> Disco ManttUx
+              </button>
+            </div>
+
+            <button type="button" class="btn-action btn-refresh" style="height:36px; min-height:36px; width:36px; padding:0; margin:0;" title="Sincronizar Datos" onclick="refreshData(true)">
+              <i class="fas fa-sync-alt"></i>
+            </button>
           </div>
 
-          <button type="button" class="btn-month-toggle" id="btnFilterMonth" onclick="toggleMonthFilter()" title="Cambiar rango entre Mes Actual y Últimos 2 Meses">
-            <i class="fas fa-calendar-check"></i> Mes Actual
-          </button>
-
-          <button type="button" class="btn-panel-usuarios" id="btnPanelUsuariosPIMO" style="display:none;" title="Gestión centralizada de usuarios PIMO" onclick="abrirModalGestionUsuariosPIMO()">
-            <i class="fas fa-users-cog"></i>
-            <span class="usuarios-label-text">Usuarios</span>
-          </button>
-
-          <button type="button" class="btn-panel-transporte" id="btnAbrirFormularioTransporte" style="display:none;" title="Relación de transporte de los técnicos" onclick="abrirModalFormularioTransporte()">
-            <i class="fas fa-bus"></i>
-            <span class="transporte-label-text">Transporte</span>
-          </button>
-
-          <button type="button" class="btn-panel-servicio" id="btnAbrirFormularioServicio" style="display:none;" title="Solicitud de servicio - Montería/Sincelejo" onclick="abrirModalFormularioServicio()">
-            <i class="fas fa-tools"></i>
-            <span class="servicio-label-text">Sol. Servicio</span>
-          </button>
-
-          <button type="button" class="btn-panel-materiales" id="btnAbrirFormularioMateriales" style="display:none;" title="Solicitud de materiales - Montería/Sincelejo" onclick="abrirModalFormularioMateriales()">
-            <i class="fas fa-boxes-stacked"></i>
-            <span class="materiales-label-text">Sol. Materiales</span>
-          </button>
-
-          <button type="button" class="btn-panel-informe" id="btnPanelInformePDF" style="display:none;" title="Abrir Informe / Acta PDF" onclick="abrirModalInformeDesdePanel()">
-            <i class="fas fa-file-pdf"></i>
-            <span class="informe-label-text">Informe / Acta PDF</span>
-          </button>
-
-          <button type="button" class="btn-action btn-refresh" style="height:36px; min-height:36px; margin:0;" title="Sincronizar Datos" onclick="refreshData(true)">
-            <i class="fas fa-sync-alt"></i>
-          </button>
+          <!-- DERECHA: Búsqueda compacta con botón X -->
+          <div style="position:relative; display:inline-flex; align-items:center;">
+            <i class="fas fa-search" style="position:absolute; left:11px; color:#64748B; font-size:12px; pointer-events:none;"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-compact"
+              placeholder="Buscar radicado o tienda..."
+              oninput="actualizarBotonLimpiarBusqueda(); filterTableDebounced();">
+            <button
+              type="button"
+              id="btnClearSearch"
+              class="btn-clear-search"
+              title="Limpiar búsqueda"
+              onclick="limpiarBusquedaPanel()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1703,6 +2383,8 @@
       </div>
     </div>
   </div>
+
+  
 
   <!-- =======================================================================
        11. MODALES DE ACCESO, AUTOSERVICIO Y GESTIÓN CENTRALIZADA PIMO
@@ -2147,6 +2829,105 @@
     </div>
   </div>
 
+
+<!-- =======================================================================
+       17B. DISCO VIRTUAL DE ACTAS E INFORMES PDF (ROL COORDINADOR)
+       ======================================================================= -->
+  <div class="modal-overlay" id="modalActasPDF" onclick="if(event.target === this) cerrarModal('modalActasPDF')">
+    <div class="modal modal-frosted-rgba" style="max-width: 1020px; width: 96%; padding: 16px 18px;">
+      <div class="modal-glass-header">
+        <h2><i class="fas fa-hard-drive" style="color:#0050A0"></i>Disco Virtual</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarModal('modalActasPDF')"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-subtitle" style="margin-bottom:10px;">Organiza, arrastra, previsualiza o elimina documentos almacenados en Google Drive.</p>
+
+      <div class="vd-shell">
+        <!-- Panel Izquierdo -->
+        <aside class="vd-sidebar">
+          <button type="button" class="vd-nav-btn active" id="vdNavTodos" onclick="navegarCarpetaVD('')">
+            <i class="fas fa-folder-tree" style="color:#0050A0;"></i> Todos los archivos
+          </button>
+          <button type="button" class="vd-nav-btn" id="vdNavRecientes" onclick="navegarCarpetaVD('__RECIENTES__')">
+            <i class="fas fa-clock" style="color:#D97706;"></i> Recientes
+          </button>
+          <div style="font-size:10px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin:4px 0 0 6px;">Carpetas</div>
+          <div id="vdListaCarpetasSidebar" style="display:flex; flex-direction:column; gap:4px; max-height:190px; overflow-y:auto;"></div>
+
+          <div class="vd-storage-box">
+            <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--text-primary);">
+              <span><i class="fas fa-database" style="color:var(--secondary);"></i> Espacio</span>
+              <span id="vdStorageCount">0 PDFs</span>
+            </div>
+            <div class="vd-storage-bar"><div class="vd-storage-fill" id="vdStorageFill"></div></div>
+            <div style="font-size:10px; color:var(--text-secondary);" id="vdStorageText">0 KB usados</div>
+          </div>
+        </aside>
+
+        <!-- Área Principal -->
+        <section class="vd-main">
+          <!-- Toolbar -->
+          <div class="vd-toolbar">
+            <div class="vd-breadcrumb" id="vdBreadcrumb">
+              <span onclick="navegarCarpetaVD('')"><i class="fas fa-hdd"></i> Disco Virtual</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="filtroActasPDF" placeholder="Buscar acta o radicado..." oninput="renderListaActasPDF()" style="width:190px; padding:6px 10px; font-size:11.5px;">
+              <div class="vd-view-toggle" title="Cambiar vista">
+                <button type="button" id="vdBtnGrid" class="active" onclick="cambiarVistaVD('grid')"><i class="fas fa-th-large"></i></button>
+                <button type="button" id="vdBtnList" onclick="cambiarVistaVD('list')"><i class="fas fa-list"></i></button>
+              </div>
+              <button type="button" class="btn-action btn-reprogram" style="margin:0; min-height:32px; padding:0 10px; font-size:11px;" onclick="cargarListaActasPDF()">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Zona Drag & Drop + Subida -->
+          <div class="vd-dropzone" id="vdDropzone">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="font-size:11px; font-weight:700; color:#334155;">
+                <i class="fas fa-cloud-upload-alt" style="color:var(--primary);"></i> Arrastra un PDF aquí o selecciona:
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; flex:1; justify-content:flex-end;">
+                <input type="text" id="inputNombreActaPDF" placeholder="Nombre opcional (ej: Acta_RAD123)" style="max-width:190px; padding:6px 8px; font-size:11.5px;">
+                <input type="file" id="inputArchivoActaPDF" accept="application/pdf,.pdf" style="max-width:210px; font-size:11px; background:#FFFFFF; padding:4px; border:1px solid var(--border); border-radius:6px;">
+                <button type="button" class="btn-action btn-close" style="margin:0; min-height:32px; padding:0 12px; font-size:11px;" onclick="subirNuevaActaPDF()">
+                  <i class="fas fa-upload"></i> Subir
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenedor de carpetas y archivos -->
+          <div class="vd-content-scroll" id="listaActasPDF">
+            <div style="text-align:center; padding:24px; font-size:12px; color:var(--text-secondary);">Cargando disco virtual...</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-actions" style="margin-top:12px;">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalActasPDF')">Cerrar Disco Virtual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor Interno de PDF del Disco Virtual -->
+  <div class="modal-overlay" id="modalVisorActaVD" onclick="if(event.target === this) cerrarVisorActaVD()">
+    <div class="modal modal-frosted-rgba" style="max-width: 900px; width: 95%; padding: 14px;">
+      <div class="modal-glass-header">
+        <h2 id="visorActaVDTitulo" style="font-size:14px;"><i class="fas fa-file-pdf" style="color:#DC2626"></i> Vista Previa</h2>
+        <button type="button" class="btn-close-x" title="Cerrar" onclick="cerrarVisorActaVD()"><i class="fas fa-times"></i></button>
+      </div>
+      <div style="width:100%; height:65vh; background:#334155; border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+        <iframe id="iframeVisorActaVD" src="about:blank" style="width:100%; height:100%; border:0;"></iframe>
+      </div>
+      <div class="modal-actions" style="margin-top:10px;">
+        <a id="enlaceVisorActaVDExterno" href="#" target="_blank" rel="noopener" class="btn-action btn-tracking" style="flex:1; margin:0; text-decoration:none;"><i class="fas fa-up-right-from-square"></i> Abrir en Drive</a>
+        <button type="button" class="btn-modal-cancel" style="flex:1;" onclick="cerrarVisorActaVD()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        18. CONFIGURACIÓN Y ESTADO GLOBAL
@@ -2586,9 +3367,11 @@ var _barraTimer = null;
       radicadosConocidos = new Set();
       cargaInicialCompleta = false;
       var btnInf = document.getElementById('btnPanelInformePDF');
+      var btnActas = document.getElementById('btnPanelActasPDF');
       var btnUsr = document.getElementById('btnPanelUsuariosPIMO');
       if (btnUsr) btnUsr.style.display = 'none';
       if (btnInf) btnInf.style.display = 'none';
+      if (btnActas) btnActas.style.display = 'none';
       var btnTrans = document.getElementById('btnAbrirFormularioTransporte');
       if (btnTrans) btnTrans.style.display = 'none';
       var iframe = document.getElementById('iframeFormularioTransporte');
@@ -2626,6 +3409,10 @@ var _barraTimer = null;
 
       if (btnInfPanel) {
         btnInfPanel.style.display = isCoordinador ? 'inline-flex' : 'none';
+      }
+      var btnActasPanel = document.getElementById('btnPanelActasPDF');
+      if (btnActasPanel) {
+        btnActasPanel.style.display = isCoordinador ? 'inline-flex' : 'none';
       }
       var btnUsrPanel = document.getElementById('btnPanelUsuariosPIMO');
       if (btnUsrPanel) {
@@ -4800,6 +5587,382 @@ async function guardarEdicionMaterial(radicado, filaMat) {
     showToast('Error: ' + err.message, 'error');
   }
 }
+
+/* =========================================================================
+       25. DISCO VIRTUAL DE ACTAS E INFORMES PDF (DRIVE) — SOLO COORDINADOR
+       ========================================================================= */
+    var cacheActasPDF = [];
+    var vistaActualVD = 'grid'; // 'grid' | 'list'
+    var carpetaActualVD = '';   // '' = raíz, '__RECIENTES__', o nombre de carpeta
+
+    async function abrirModalActasPDF() {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido: Disco Virtual es exclusivo para rol Coordinador.', 'warning');
+        return;
+      }
+      document.getElementById('modalActasPDF').classList.add('active');
+      inicializarDragDropVD();
+      await cargarListaActasPDF();
+    }
+
+    function cambiarVistaVD(modo) {
+      vistaActualVD = modo;
+      var btnG = document.getElementById('vdBtnGrid');
+      var btnL = document.getElementById('vdBtnList');
+      if (btnG) btnG.classList.toggle('active', modo === 'grid');
+      if (btnL) btnL.classList.toggle('active', modo === 'list');
+      renderListaActasPDF();
+    }
+
+    function navegarCarpetaVD(carpeta) {
+      carpetaActualVD = carpeta || '';
+      var navTodos = document.getElementById('vdNavTodos');
+      var navRec = document.getElementById('vdNavRecientes');
+      if (navTodos) navTodos.classList.toggle('active', carpetaActualVD === '');
+      if (navRec) navRec.classList.toggle('active', carpetaActualVD === '__RECIENTES__');
+      renderSidebarCarpetasVD();
+      renderBreadcrumbVD();
+      renderListaActasPDF();
+    }
+
+    function obtenerCarpetaDeActa(a) {
+      if (a && a.carpeta) return String(a.carpeta).trim();
+      var fecha = String((a && a.fecha) || '');
+      var m = fecha.match(/(\d{4})[-/](\d{2})/);
+      if (m) return m[1] + '-' + m[2];
+      return 'General';
+    }
+
+    function renderSidebarCarpetasVD() {
+      var cont = document.getElementById('vdListaCarpetasSidebar');
+      if (!cont) return;
+      var mapa = {};
+      cacheActasPDF.forEach(function(a) {
+        var c = obtenerCarpetaDeActa(a);
+        mapa[c] = (mapa[c] || 0) + 1;
+      });
+      var nombres = Object.keys(mapa).sort().reverse();
+      cont.innerHTML = nombres.map(function(c) {
+        var cEsc = escapeJsString(c);
+        var act = (carpetaActualVD === c) ? ' active' : '';
+        return '<button type="button" class="vd-nav-btn' + act + '" onclick="navegarCarpetaVD(\'' + cEsc + '\')">' +
+          '<i class="fas fa-folder" style="color:#F59E0B;"></i>' +
+          '<span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escapeHtml(c) + '</span>' +
+          '<span style="font-size:10px; color:var(--text-muted);">' + mapa[c] + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderBreadcrumbVD() {
+      var bc = document.getElementById('vdBreadcrumb');
+      if (!bc) return;
+      var html = '<span onclick="navegarCarpetaVD(\'\')"><i class="fas fa-hdd"></i> Disco Virtual</span>';
+      if (carpetaActualVD === '__RECIENTES__') {
+        html += ' <i class="fas fa-chevron-right" style="font-size:9px; color:var(--text-muted);"></i> <span>Recientes</span>';
+      } else if (carpetaActualVD) {
+        html += ' <i class="fas fa-chevron-right" style="font-size:9px; color:var(--text-muted);"></i> <span>' + escapeHtml(carpetaActualVD) + '</span>';
+      }
+      bc.innerHTML = html;
+    }
+
+    function actualizarBarraEspacioVD() {
+      var totalBytes = 0;
+      cacheActasPDF.forEach(function(a) { totalBytes += Number(a.tamano || 0); });
+      var mb = totalBytes / (1024 * 1024);
+      var pct = Math.min(100, Math.max(cacheActasPDF.length ? 4 : 0, Math.round((mb / 100) * 100)));
+      var txt = mb >= 1 ? mb.toFixed(2) + ' MB' : Math.max(0, Math.round(totalBytes / 1024)) + ' KB';
+
+      var elCount = document.getElementById('vdStorageCount');
+      var elFill = document.getElementById('vdStorageFill');
+      var elText = document.getElementById('vdStorageText');
+      if (elCount) elCount.textContent = cacheActasPDF.length + ' PDF' + (cacheActasPDF.length === 1 ? '' : 's');
+      if (elFill) elFill.style.width = pct + '%';
+      if (elText) elText.textContent = txt + ' en Drive (ref. 100 MB)';
+    }
+
+    async function cargarListaActasPDF() {
+      if (!esCoordinadorWeb()) return;
+      var cont = document.getElementById('listaActasPDF');
+      if (cont) cont.innerHTML = '<div style="text-align:center; padding:24px; font-size:12px; color:var(--text-secondary);"><i class="fas fa-spinner fa-spin"></i> Sincronizando Disco Virtual...</div>';
+
+      try {
+        var res = await callBackend('listarActasPDF', {
+          emailSolicitante: currentUser ? currentUser.email : ''
+        });
+        if (res && res.exito && Array.isArray(res.archivos)) {
+          cacheActasPDF = res.archivos;
+          actualizarBarraEspacioVD();
+          renderSidebarCarpetasVD();
+          renderBreadcrumbVD();
+          renderListaActasPDF();
+        } else {
+          if (cont) cont.innerHTML = '<div style="text-align:center; padding:20px; font-size:12px; color:#DC2626;">' + escapeHtml((res && res.mensaje) || 'No se pudieron cargar las actas.') + '</div>';
+        }
+      } catch (err) {
+        if (cont) cont.innerHTML = '<div style="text-align:center; padding:20px; font-size:12px; color:#DC2626;">Error: ' + escapeHtml(err.message) + '</div>';
+      }
+    }
+
+    function renderListaActasPDF() {
+      var cont = document.getElementById('listaActasPDF');
+      if (!cont) return;
+      var q = (document.getElementById('filtroActasPDF').value || '').toLowerCase().trim();
+
+      var filtrados = cacheActasPDF.filter(function(a) {
+        if (carpetaActualVD && carpetaActualVD !== '__RECIENTES__') {
+          if (obtenerCarpetaDeActa(a) !== carpetaActualVD) return false;
+        }
+        if (!q) return true;
+        return String(a.nombre || '').toLowerCase().indexOf(q) !== -1 ||
+               obtenerCarpetaDeActa(a).toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (carpetaActualVD === '__RECIENTES__') {
+        filtrados = filtrados.slice(0, 12);
+      }
+
+      // Mostrar subcarpetas en la raíz cuando no hay búsqueda activa
+      var htmlCarpetas = '';
+      if (carpetaActualVD === '' && !q) {
+        var conteo = {};
+        cacheActasPDF.forEach(function(a) {
+          var c = obtenerCarpetaDeActa(a);
+          conteo[c] = (conteo[c] || 0) + 1;
+        });
+        Object.keys(conteo).sort().reverse().forEach(function(c) {
+          var cEsc = escapeJsString(c);
+          if (vistaActualVD === 'grid') {
+            htmlCarpetas +=
+              '<div class="vd-card" onclick="navegarCarpetaVD(\'' + cEsc + '\')">' +
+                '<div class="vd-card-icon folder"><i class="fas fa-folder"></i></div>' +
+                '<div class="vd-card-name">' + escapeHtml(c) + '</div>' +
+                '<div class="vd-card-meta">' + conteo[c] + ' archivo(s)</div>' +
+              '</div>';
+          } else {
+            htmlCarpetas +=
+              '<div class="acta-pdf-item folder-item" onclick="navegarCarpetaVD(\'' + cEsc + '\')">' +
+                '<div class="acta-pdf-info">' +
+                  '<div class="acta-pdf-nombre"><i class="fas fa-folder" style="color:#F59E0B; margin-right:6px;"></i>' + escapeHtml(c) + '</div>' +
+                  '<div class="acta-pdf-meta">' + conteo[c] + ' archivo(s) PDF</div>' +
+                '</div>' +
+                '<div class="acta-pdf-actions"><span style="font-size:11px; color:var(--secondary); font-weight:700;">Abrir <i class="fas fa-chevron-right"></i></span></div>' +
+              '</div>';
+          }
+        });
+      }
+
+      if (filtrados.length === 0 && !htmlCarpetas) {
+        cont.innerHTML = '<div style="text-align:center; padding:30px; font-size:12px; color:var(--text-muted);"><i class="fas fa-folder-open" style="font-size:28px; display:block; margin-bottom:6px; opacity:0.5;"></i>No hay actas PDF en esta vista.</div>';
+        return;
+      }
+
+      var htmlArchivos = filtrados.map(function(a) {
+        var idEsc = escapeJsString(String(a.id || ''));
+        var nomEsc = escapeJsString(String(a.nombre || 'Acta.pdf'));
+        var urlEsc = escapeJsString(String(a.url || ''));
+        var tamKB = a.tamano ? Math.max(1, Math.round(Number(a.tamano) / 1024)) + ' KB' : '—';
+
+        if (vistaActualVD === 'grid') {
+          return '<div class="vd-card" ondblclick="abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')">' +
+            '<div class="vd-card-icon pdf"><i class="fas fa-file-pdf"></i></div>' +
+            '<div class="vd-card-name" title="' + escapeHtml(a.nombre || 'Sin nombre') + '">' + escapeHtml(a.nombre || 'Sin nombre') + '</div>' +
+            '<div class="vd-card-meta">' + escapeHtml(a.fecha || '—') + ' • ' + escapeHtml(tamKB) + '</div>' +
+            '<div class="vd-card-actions">' +
+              '<button type="button" class="btn-action btn-tracking" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px;" title="Vista previa" onclick="event.stopPropagation(); abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')"><i class="fas fa-eye"></i></button>' +
+              '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px; text-decoration:none;" title="Abrir en Drive" onclick="event.stopPropagation();"><i class="fas fa-external-link-alt"></i></a>' +
+              '<button type="button" class="btn-action" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px; background:#FEE2E2; border-color:#FCA5A5; color:#DC2626;" title="Eliminar" onclick="event.stopPropagation(); eliminarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-trash"></i></button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        return '<div class="acta-pdf-item">' +
+          '<div class="acta-pdf-info">' +
+            '<div class="acta-pdf-nombre"><i class="fas fa-file-pdf" style="color:#DC2626; margin-right:6px;"></i>' + escapeHtml(a.nombre || 'Sin nombre') + '</div>' +
+            '<div class="acta-pdf-meta">Carpeta: ' + escapeHtml(obtenerCarpetaDeActa(a)) + ' • Fecha: ' + escapeHtml(a.fecha || '—') + ' • Tamaño: ' + escapeHtml(tamKB) + '</div>' +
+          '</div>' +
+          '<div class="acta-pdf-actions">' +
+            '<button type="button" class="btn-action btn-tracking" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px;" onclick="abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')"><i class="fas fa-eye"></i> Ver</button>' +
+            '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> Drive</a>' +
+            '<button type="button" class="btn-action" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px; background:#FEE2E2; border-color:#FCA5A5; color:#DC2626;" onclick="eliminarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-trash"></i></button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      cont.innerHTML = '<div class="' + (vistaActualVD === 'grid' ? 'vd-grid' : 'vd-list') + '">' + htmlCarpetas + htmlArchivos + '</div>';
+    }
+
+    function abrirVisorActaVD(fileId, nombre, urlOriginal) {
+      var titulo = document.getElementById('visorActaVDTitulo');
+      var iframe = document.getElementById('iframeVisorActaVD');
+      var ext = document.getElementById('enlaceVisorActaVDExterno');
+      if (titulo) titulo.innerHTML = '<i class="fas fa-file-pdf" style="color:#DC2626"></i> ' + escapeHtml(nombre || 'Acta PDF');
+      var previewUrl = fileId ? ('https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview') : urlOriginal;
+      if (iframe) iframe.src = previewUrl;
+      if (ext) ext.href = urlOriginal || previewUrl;
+      document.getElementById('modalVisorActaVD').classList.add('active');
+    }
+
+    function cerrarVisorActaVD() {
+      var iframe = document.getElementById('iframeVisorActaVD');
+      if (iframe) iframe.src = 'about:blank';
+      cerrarModal('modalVisorActaVD');
+    }
+
+    function inicializarDragDropVD() {
+      var dz = document.getElementById('vdDropzone');
+      if (!dz || dz.dataset.ddReady) return;
+      dz.dataset.ddReady = '1';
+
+      ['dragenter', 'dragover'].forEach(function(evt) {
+        dz.addEventListener(evt, function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.add('drag-over');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function(evt) {
+        dz.addEventListener(evt, function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dz.classList.remove('drag-over');
+        });
+      });
+      dz.addEventListener('drop', function(e) {
+        var files = e.dataTransfer && e.dataTransfer.files;
+        if (!files || !files[0]) return;
+        subirArchivoActaPDFDirecto(files[0]);
+      });
+    }
+
+    function subirNuevaActaPDF() {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
+      var inputFile = document.getElementById('inputArchivoActaPDF');
+      if (!inputFile || !inputFile.files || !inputFile.files[0]) {
+        showToast('Selecciona o arrastra un archivo PDF para subir.', 'warning');
+        return;
+      }
+      subirArchivoActaPDFDirecto(inputFile.files[0]);
+    }
+
+    function subirArchivoActaPDFDirecto(file) {
+      if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+        showToast('El archivo debe ser un PDF válido.', 'warning');
+        return;
+      }
+      var inputFile = document.getElementById('inputArchivoActaPDF');
+      var inputNombre = document.getElementById('inputNombreActaPDF');
+      var nombreFinal = (inputNombre && inputNombre.value.trim()) ? inputNombre.value.trim() : file.name;
+      if (!nombreFinal.toLowerCase().endsWith('.pdf')) nombreFinal += '.pdf';
+
+      showLoading('Subiendo acta PDF al Disco Virtual...');
+      var reader = new FileReader();
+      reader.onload = async function(ev) {
+        try {
+          var base64Data = String(ev.target.result || '');
+          var res = await callBackend('subirActaPDF', {
+            nombre: nombreFinal,
+            base64Data: base64Data,
+            emailSolicitante: currentUser ? currentUser.email : ''
+          });
+          hideLoading();
+          if (res && res.exito) {
+            showToast(res.mensaje || 'Acta PDF subida correctamente.', 'success');
+            if (inputFile) inputFile.value = '';
+            if (inputNombre) inputNombre.value = '';
+            await cargarListaActasPDF();
+          } else {
+            showToast((res && res.mensaje) || 'No se pudo subir el PDF.', 'warning');
+          }
+        } catch (err) {
+          hideLoading();
+          showToast('Error al subir PDF: ' + err.message, 'error');
+        }
+      };
+      reader.onerror = function() {
+        hideLoading();
+        showToast('No se pudo leer el archivo seleccionado.', 'error');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function eliminarActaPDFItem(fileId, nombre) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
+      if (!confirm('¿Estás seguro de eliminar el acta PDF "' + nombre + '"?')) return;
+
+      showLoading('Eliminando acta PDF...');
+      try {
+        var res = await callBackend('eliminarActaPDF', {
+          fileId: fileId,
+          emailSolicitante: currentUser ? currentUser.email : ''
+        });
+        hideLoading();
+        if (res && res.exito) {
+          showToast(res.mensaje || 'Acta PDF eliminada.', 'success');
+          await cargarListaActasPDF();
+        } else {
+          showToast((res && res.mensaje) || 'No se pudo eliminar el PDF.', 'warning');
+        }
+      } catch (err) {
+        hideLoading();
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+/* =========================================================================
+       26. CONTROL DEL MENÚ DESPLEGABLE DE ACCIONES (PIMO)
+       ========================================================================= */
+    function togglePimoMenu(e) {
+      if (e) e.stopPropagation();
+      var panel = document.getElementById('pimoDropdownPanel');
+      var arrow = document.getElementById('pimoMenuArrow');
+      if (!panel) return;
+      var estaAbierto = panel.classList.toggle('open');
+      if (arrow) arrow.style.transform = estaAbierto ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    document.addEventListener('click', function(e) {
+      var wrap = document.getElementById('pimoMenuWrap');
+      var panel = document.getElementById('pimoDropdownPanel');
+      var arrow = document.getElementById('pimoMenuArrow');
+      if (wrap && panel && !wrap.contains(e.target)) {
+        panel.classList.remove('open');
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var panel = document.getElementById('pimoDropdownPanel');
+        var arrow = document.getElementById('pimoMenuArrow');
+        if (panel) panel.classList.remove('open');
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+      }
+    });
+
+function actualizarBotonLimpiarBusqueda() {
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('btnClearSearch');
+  if (!input || !btn) return;
+  btn.style.display = input.value.trim().length > 0 ? 'inline-flex' : 'none';
+}
+
+function limpiarBusquedaPanel() {
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('btnClearSearch');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  if (btn) btn.style.display = 'none';
+  renderTable();
+}
+
 </script>
 </body>
-</html>
+</html>    
