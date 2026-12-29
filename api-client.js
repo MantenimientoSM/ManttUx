@@ -1,5 +1,5 @@
 // Constante con la URL de despliegue de Apps Script
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9bOhLwEys51JdSYCdnSgdGkymzzJQzLx6wygaJ7VUWeUqMzScCr2TevMm2XpDjmwcuA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfaMDFzqORRDvALjWD6A7pbajatRVmStt-YpmDN6o3nGVw3yWUj0QNXmztB6Stxg8/exec";
 
 // Configuración de sincronización segura (solo afecta al cliente Web)
 const DEFAULT_TIMEOUT_MS = 25000;
