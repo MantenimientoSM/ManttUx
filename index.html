@@ -2922,6 +2922,9 @@
         <iframe id="iframeVisorActaVD" src="about:blank" style="width:100%; height:100%; border:0;"></iframe>
       </div>
       <div class="modal-actions" style="margin-top:10px;">
+        <button type="button" id="btnDescargarVisorActaVD" class="btn-action btn-copy" style="flex:1; margin:0;" onclick="descargarActaPDFDesdeVisor()">
+          <i class="fas fa-download"></i> Descargar
+        </button>
         <a id="enlaceVisorActaVDExterno" href="#" target="_blank" rel="noopener" class="btn-action btn-tracking" style="flex:1; margin:0; text-decoration:none;"><i class="fas fa-up-right-from-square"></i> Abrir en Drive</a>
         <button type="button" class="btn-modal-cancel" style="flex:1;" onclick="cerrarVisorActaVD()">Cerrar</button>
       </div>
@@ -5090,6 +5093,60 @@ function abrirModalAccionesMaterial(filaMaterial, radicado) {
         contenedor.innerHTML = '<div style="color:#FCA5A5; font-size:12px; padding:16px;">No se pudo dibujar la vista previa (' + escapeHtml(err.message) + '). Usa <b>Abrir en Pestaña</b> o <b>Descargar en PC</b>.</div>';
       }
     }
+    
+    var actaVisorActualVD = { id: '', nombre: '' };
+
+    function abrirVisorActaVD(fileId, nombre, urlOriginal) {
+      actaVisorActualVD = { id: fileId || '', nombre: nombre || 'Acta.pdf' };
+      var titulo = document.getElementById('visorActaVDTitulo');
+      var iframe = document.getElementById('iframeVisorActaVD');
+      var ext = document.getElementById('enlaceVisorActaVDExterno');
+      if (titulo) titulo.innerHTML = '<i class="fas fa-file-pdf" style="color:#DC2626"></i> ' + escapeHtml(nombre || 'Acta PDF');
+      var previewUrl = fileId ? ('https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview') : urlOriginal;
+      if (iframe) iframe.src = previewUrl;
+      if (ext) ext.href = urlOriginal || previewUrl;
+      document.getElementById('modalVisorActaVD').classList.add('active');
+    }
+
+    function descargarActaPDFDesdeVisor() {
+      if (!actaVisorActualVD || !actaVisorActualVD.id) {
+        showToast('No hay archivo seleccionado para descargar.', 'warning');
+        return;
+      }
+      descargarActaPDFItem(actaVisorActualVD.id, actaVisorActualVD.nombre);
+    }
+
+    async function descargarActaPDFItem(fileId, nombre) {
+      if (!esCoordinadorWeb()) {
+        showToast('Acceso restringido al rol Coordinador.', 'warning');
+        return;
+      }
+      showLoading('Preparando descarga del PDF...');
+      try {
+        var res = await callBackend('descargarActaPDF', {
+          fileId: fileId,
+          emailSolicitante: currentUser ? currentUser.email : ''
+        });
+        hideLoading();
+        if (res && res.exito && res.base64) {
+          var blob = base64ToPdfBlob(res.base64);
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = res.nombre || nombre || 'Acta.pdf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+          showToast('Descarga iniciada: ' + a.download, 'success');
+        } else {
+          showToast((res && res.mensaje) || 'No se pudo descargar el PDF.', 'warning');
+        }
+      } catch (err) {
+        hideLoading();
+        showToast('Error al descargar PDF: ' + err.message, 'error');
+      }
+    }
 
     function abrirPdfEnNuevaPestana() {
       var base64 = ultimoPdfGenerado && ultimoPdfGenerado.pdfBase64;
@@ -5759,8 +5816,9 @@ async function guardarEdicionMaterial(radicado, filaMat) {
       var htmlArchivos = filtrados.map(function(a) {
         var idEsc = escapeJsString(String(a.id || ''));
         var nomEsc = escapeJsString(String(a.nombre || 'Acta.pdf'));
-        var urlEsc = escapeJsString(String(a.url || ''));
-        var tamKB = a.tamano ? Math.max(1, Math.round(Number(a.tamano) / 1024)) + ' KB' : '—';
+        var urlArchivo = a.urlVer || a.url || '#';
+        var urlEsc = escapeJsString(String(urlArchivo));
+        var tamKB = a.tamano ? Math.max(1, Math.round(Number(a.tamano) / 1024)) + ' KB' : (a.tamanoKB ? a.tamanoKB + ' KB' : '—');
 
         if (vistaActualVD === 'grid') {
           return '<div class="vd-card" ondblclick="abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')">' +
@@ -5768,9 +5826,10 @@ async function guardarEdicionMaterial(radicado, filaMat) {
             '<div class="vd-card-name" title="' + escapeHtml(a.nombre || 'Sin nombre') + '">' + escapeHtml(a.nombre || 'Sin nombre') + '</div>' +
             '<div class="vd-card-meta">' + escapeHtml(a.fecha || '—') + ' • ' + escapeHtml(tamKB) + '</div>' +
             '<div class="vd-card-actions">' +
-              '<button type="button" class="btn-action btn-tracking" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px;" title="Vista previa" onclick="event.stopPropagation(); abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')"><i class="fas fa-eye"></i></button>' +
-              '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px; text-decoration:none;" title="Abrir en Drive" onclick="event.stopPropagation();"><i class="fas fa-external-link-alt"></i></a>' +
-              '<button type="button" class="btn-action" style="margin:0; min-height:26px; min-width:26px; padding:2px 7px; font-size:10px; background:#FEE2E2; border-color:#FCA5A5; color:#DC2626;" title="Eliminar" onclick="event.stopPropagation(); eliminarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-trash"></i></button>' +
+              '<button type="button" class="btn-action btn-tracking" style="margin:0; min-height:26px; min-width:26px; padding:2px 6px; font-size:10px;" title="Vista previa" onclick="event.stopPropagation(); abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')"><i class="fas fa-eye"></i></button>' +
+              '<button type="button" class="btn-action btn-reprogram" style="margin:0; min-height:26px; min-width:26px; padding:2px 6px; font-size:10px;" title="Descargar PDF" onclick="event.stopPropagation(); descargarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-download"></i></button>' +
+              '<a href="' + escapeHtml(urlArchivo) + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:26px; min-width:26px; padding:2px 6px; font-size:10px; text-decoration:none;" title="Abrir en Drive" onclick="event.stopPropagation();"><i class="fas fa-external-link-alt"></i></a>' +
+              '<button type="button" class="btn-action" style="margin:0; min-height:26px; min-width:26px; padding:2px 6px; font-size:10px; background:#FEE2E2; border-color:#FCA5A5; color:#DC2626;" title="Eliminar" onclick="event.stopPropagation(); eliminarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-trash"></i></button>' +
             '</div>' +
           '</div>';
         }
@@ -5782,24 +5841,14 @@ async function guardarEdicionMaterial(radicado, filaMat) {
           '</div>' +
           '<div class="acta-pdf-actions">' +
             '<button type="button" class="btn-action btn-tracking" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px;" onclick="abrirVisorActaVD(\'' + idEsc + '\', \'' + nomEsc + '\', \'' + urlEsc + '\')"><i class="fas fa-eye"></i> Ver</button>' +
-            '<a href="' + escapeHtml(a.url || '#') + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> Drive</a>' +
+            '<button type="button" class="btn-action btn-reprogram" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px;" onclick="descargarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-download"></i> Descargar</button>' +
+            '<a href="' + escapeHtml(urlArchivo) + '" target="_blank" rel="noopener" class="btn-action btn-copy" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px; text-decoration:none;"><i class="fas fa-external-link-alt"></i> Drive</a>' +
             '<button type="button" class="btn-action" style="margin:0; min-height:28px; padding:3px 9px; font-size:10.5px; background:#FEE2E2; border-color:#FCA5A5; color:#DC2626;" onclick="eliminarActaPDFItem(\'' + idEsc + '\', \'' + nomEsc + '\')"><i class="fas fa-trash"></i></button>' +
           '</div>' +
         '</div>';
       }).join('');
 
       cont.innerHTML = '<div class="' + (vistaActualVD === 'grid' ? 'vd-grid' : 'vd-list') + '">' + htmlCarpetas + htmlArchivos + '</div>';
-    }
-
-    function abrirVisorActaVD(fileId, nombre, urlOriginal) {
-      var titulo = document.getElementById('visorActaVDTitulo');
-      var iframe = document.getElementById('iframeVisorActaVD');
-      var ext = document.getElementById('enlaceVisorActaVDExterno');
-      if (titulo) titulo.innerHTML = '<i class="fas fa-file-pdf" style="color:#DC2626"></i> ' + escapeHtml(nombre || 'Acta PDF');
-      var previewUrl = fileId ? ('https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview') : urlOriginal;
-      if (iframe) iframe.src = previewUrl;
-      if (ext) ext.href = urlOriginal || previewUrl;
-      document.getElementById('modalVisorActaVD').classList.add('active');
     }
 
     function cerrarVisorActaVD() {
@@ -5863,9 +5912,10 @@ async function guardarEdicionMaterial(radicado, filaMat) {
         try {
           var base64Data = String(ev.target.result || '');
           var res = await callBackend('subirActaPDF', {
+            emailSolicitante: currentUser ? currentUser.email : '',
             nombre: nombreFinal,
-            base64Data: base64Data,
-            emailSolicitante: currentUser ? currentUser.email : ''
+            mimeType: 'application/pdf',
+            base64: base64Data
           });
           hideLoading();
           if (res && res.exito) {
